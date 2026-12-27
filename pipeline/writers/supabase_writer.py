@@ -31,8 +31,6 @@ try:
         transform_dti_lti_data,
         transform_ltv_data,
         transform_countries,
-        transform_snapshots,
-        transform_trends,
     )
 except ImportError:
     logger.warning("supabase_migration module not found in archive. Some features may not work.")
@@ -44,8 +42,6 @@ except ImportError:
     transform_dti_lti_data = None
     transform_ltv_data = None
     transform_countries = None
-    transform_snapshots = None
-    transform_trends = None
 
 logger = logging.getLogger(__name__)
 
@@ -119,18 +115,25 @@ class SupabaseWriter:
         """Check if Supabase writing is enabled."""
         return self.enabled and self.client is not None
     
+    def _replace_rows(self, table: str, records: List[Dict[str, Any]]) -> int:
+        """
+        Make `records` the full content of a table that has no natural key.
+
+        New rows go in first and older ones are removed only after that succeeds,
+        so a failed insert leaves the previous data in place.
+        """
+        inserted = self.client.table(table).insert(records).execute().data or []
+        if len(inserted) != len(records):
+            raise RuntimeError(f"{table}: inserted {len(inserted)} of {len(records)} rows; old rows kept")
+        self.client.table(table).delete().lt("id", min(row["id"] for row in inserted)).execute()
+        return len(inserted)
+
     def write_etl_data(
         self,
         ccyb_df: Optional[pd.DataFrame] = None,
         syrb_df: Optional[pd.DataFrame] = None,
         bbm_df: Optional[pd.DataFrame] = None,
         osii_df: Optional[pd.DataFrame] = None,
-        latest_ccyb_df: Optional[pd.DataFrame] = None,
-        latest_syrb_df: Optional[pd.DataFrame] = None,
-        latest_osii_df: Optional[pd.DataFrame] = None,
-        ccyb_trend_df: Optional[pd.DataFrame] = None,
-        syrb_trend_df: Optional[pd.DataFrame] = None,
-        bbm_trend_df: Optional[pd.DataFrame] = None,
     ) -> Dict[str, int]:
         """
         Write ETL data to Supabase.
@@ -184,8 +187,7 @@ class SupabaseWriter:
                 syrb_records = transform_syrb_data(syrb_df)
                 if syrb_records:
                     records = _sanitize_for_json(pd.DataFrame(syrb_records).to_dict('records'))
-                    response = self.client.table("syrb_measures").upsert(records).execute()
-                    results['syrb'] = len(response.data) if response.data else len(records)
+                    results['syrb'] = self._replace_rows("syrb_measures", records)
                     logger.info(f"  -> {results['syrb']} SyRB measures written")
             
             # 4. BBM Measures
@@ -194,8 +196,7 @@ class SupabaseWriter:
                 bbm_records = transform_bbm_data(bbm_df)
                 if bbm_records:
                     records = _sanitize_for_json(pd.DataFrame(bbm_records).to_dict('records'))
-                    response = self.client.table("bbm_measures").upsert(records).execute()
-                    results['bbm'] = len(response.data) if response.data else len(records)
+                    results['bbm'] = self._replace_rows("bbm_measures", records)
                     logger.info(f"  -> {results['bbm']} BBM measures written")
             
             # 5. OSII Banks
@@ -204,98 +205,12 @@ class SupabaseWriter:
                 osii_records = transform_osii_data(osii_df)
                 if osii_records:
                     records = _sanitize_for_json(pd.DataFrame(osii_records).to_dict('records'))
-                    response = self.client.table("osii_banks").upsert(records).execute()
-                    results['osii'] = len(response.data) if response.data else len(records)
+                    results['osii'] = self._replace_rows("osii_banks", records)
                     logger.info(f"  -> {results['osii']} OSII banks written")
             
-            # 6. Snapshots
-            snapshots = {}
-            if latest_ccyb_df is not None and not latest_ccyb_df.empty:
-                snapshots['ccyb'] = latest_ccyb_df
-            if latest_syrb_df is not None and not latest_syrb_df.empty:
-                snapshots['syrb'] = latest_syrb_df
-            if latest_osii_df is not None and not latest_osii_df.empty:
-                snapshots['osii'] = latest_osii_df
-            
-            # Note: Snapshot tables are now Materialized Views (mv_latest_*_snapshot)
-            # They are automatically refreshed when source data (ccyb_decisions, syrb_measures, osii_banks) changes.
-            # We no longer write directly to snapshot tables - they are computed views.
-            # Keeping this code for backward compatibility, but it will fail if old tables don't exist.
-            # TODO: Remove snapshot writing after migration to Materialized Views is complete.
-            if snapshots:
-                logger.info("Writing snapshots to Supabase...")
-                logger.warning("Note: Snapshot tables are now Materialized Views. This write may fail if old tables are dropped.")
-                snapshot_records = transform_snapshots(snapshots)
-                for table_name, records in snapshot_records.items():
-                    if records:
-                        # Remove duplicates
-                        df = pd.DataFrame(records)
-                        if table_name == 'ccyb':
-                            df = df.drop_duplicates(subset=['country_iso2'])
-                        elif table_name == 'syrb':
-                            df = df.drop_duplicates(subset=['country_iso2'])
-                        elif table_name == 'osii':
-                            df = df.drop_duplicates(subset=['country_iso2'])
-                        records_clean = _sanitize_for_json(df.to_dict('records'))
-                        
-                        # Old table names (will be removed after migration)
-                        table_map = {
-                            'ccyb': 'latest_ccyb_snapshot',
-                            'syrb': 'latest_syrb_snapshot',
-                            'osii': 'latest_osii_snapshot'
-                        }
-                        try:
-                            response = self.client.table(table_map[table_name]).upsert(
-                                records_clean,
-                                on_conflict="country_iso2"
-                            ).execute()
-                            results[f'{table_name}_snapshot'] = len(response.data) if response.data else len(records_clean)
-                            logger.info(f"  -> {results[f'{table_name}_snapshot']} {table_name} snapshots written")
-                        except Exception as e:
-                            logger.warning(f"  -> Failed to write {table_name} snapshots (table may be dropped): {e}")
-                            # Don't fail - Materialized Views will be refreshed automatically
-            
-            # 7. Trends
-            trends = {}
-            if ccyb_trend_df is not None and not ccyb_trend_df.empty:
-                trends['ccyb'] = ccyb_trend_df
-            if syrb_trend_df is not None and not syrb_trend_df.empty:
-                trends['syrb'] = syrb_trend_df
-            if bbm_trend_df is not None and not bbm_trend_df.empty:
-                trends['bbm'] = bbm_trend_df
-            
-            # Note: Trend tables are now Materialized Views (mv_*_trend)
-            # They are automatically refreshed when source data changes.
-            # We no longer write directly to trend tables - they are computed views.
-            # TODO: Remove trend writing after migration to Materialized Views is complete.
-            if trends:
-                logger.info("Writing trends to Supabase...")
-                logger.warning("Note: Trend tables are now Materialized Views. This write may fail if old tables are dropped.")
-                trend_records = transform_trends(trends)
-                for table_name, records in trend_records.items():
-                    if records:
-                        # Remove duplicates
-                        df = pd.DataFrame(records)
-                        df = df.drop_duplicates(subset=['date'])
-                        records_clean = _sanitize_for_json(df.to_dict('records'))
-                        
-                        # Old table names (will be removed after migration)
-                        table_map = {
-                            'ccyb': 'ccyb_diffusion_trend',
-                            'syrb': 'syrb_trend',
-                            'bbm': 'bbm_diffusion_trend'
-                        }
-                        try:
-                            response = self.client.table(table_map[table_name]).upsert(
-                                records_clean,
-                                on_conflict="date"
-                            ).execute()
-                            results[f'{table_name}_trend'] = len(response.data) if response.data else len(records_clean)
-                            logger.info(f"  -> {results[f'{table_name}_trend']} {table_name} trend records written")
-                        except Exception as e:
-                            logger.warning(f"  -> Failed to write {table_name} trends (table may be dropped): {e}")
-                            # Don't fail - Materialized Views will be refreshed automatically
-            
+            # Snapshots and trends are materialized views (mv_*); database triggers
+            # refresh them whenever the tables above change.
+
         except Exception as e:
             logger.error(f"Error writing ETL data to Supabase: {e}", exc_info=True)
             # Don't raise - allow pipeline to continue

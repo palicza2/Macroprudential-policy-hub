@@ -9,7 +9,7 @@ import pandas as pd
 from typing import Dict, List, Any, Optional
 from datetime import datetime, timedelta
 
-from utils.dataframe import ccyb_change_only_points, get_latest_quarter_end
+from utils.dataframe import ccyb_change_only_points, get_latest_quarter_end, is_in_force
 from country_profiles.region_mapper import get_iso2
 from bbm.matrix_builder import get_active_bbm_for_country, RENAME_MAP
 
@@ -44,10 +44,7 @@ def get_current_status(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str,
         country_syrb = syrb_df[syrb_df['country'] == country]
         if not country_syrb.empty:
             # Aktív SyRB-k szűrése
-            active = country_syrb[
-                (country_syrb.get('active_status', '') == 'Active') |
-                (country_syrb.get('status', '').astype(str).str.contains('Active', case=False, na=False))
-            ]
+            active = country_syrb[is_in_force(country_syrb['status'])]
             if not active.empty:
                 # Szűrjük az ésszerű értékeket (0-10% között)
                 active = active.copy()
@@ -263,10 +260,7 @@ def get_recent_changes(country: str, data: Dict[str, pd.DataFrame], months: int 
         ].sort_values('date')
         
         # Új aktíválások
-        active = country_syrb[
-            (country_syrb.get('active_status', '') == 'Active') |
-            (country_syrb.get('status', '').astype(str).str.contains('Active', case=False, na=False))
-        ]
+        active = country_syrb[is_in_force(country_syrb['status'])]
         
         for _, row in active.iterrows():
             rate = float(row.get('rate_numeric', 0)) if pd.notna(row.get('rate_numeric')) else 0.0
@@ -327,11 +321,7 @@ def get_active_measures(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str
     # SyRB részletek - General és Sectoral (sSyRB) együtt
     syrb_df = data.get('syrb_df')
     if syrb_df is not None and not syrb_df.empty:
-        country_syrb = syrb_df[
-            (syrb_df['country'] == country) &
-            ((syrb_df.get('active_status', '') == 'Active') |
-             (syrb_df.get('status', '').astype(str).str.contains('Active', case=False, na=False)))
-        ]
+        country_syrb = syrb_df[(syrb_df['country'] == country) & is_in_force(syrb_df['status'])]
         
         # General SyRB
         general_syrb = country_syrb[

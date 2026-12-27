@@ -205,7 +205,7 @@ class ETLPipeline:
             def check_active(row):
                 status = str(row.get('status', '')).lower()
                 rev_date = row.get('revocation_date')
-                if 'deactivated' in status or 'revoked' in status or 'expired' in status:
+                if any(x in status for x in ('not active', 'deactivated', 'revoked', 'expired')):
                     return "Inactive"
                 if pd.notna(rev_date) and rev_date <= pd.Timestamp.now():
                     return "Inactive"
@@ -324,11 +324,13 @@ class ETLPipeline:
                     # Skip authority rows
                     if any(term in col0.lower() for term in ["bank", "authority", "central", "national", "supervisory", "finanzmarktaufsicht", "minister", "commission", "komisja", "banca", "banco", "eesti", "footnotes", "finanssivalvonta", "finansinspektionen", "autorit", "haut conseil", "bundesanstalt"]):
                         continue
-                    # This is a country row
-                    current_country = col0
-                    current_iso2 = coco.convert(names=[current_country], to='iso2', not_found=None)
-                    if isinstance(current_iso2, list):
-                        current_iso2 = current_iso2[0] if current_iso2 else None
+                    iso2 = coco.convert(names=[col0], to='iso2', not_found=None)
+                    if isinstance(iso2, list):
+                        iso2 = iso2[0] if iso2 else None
+                    # Unknown names come back unchanged (e.g. "Norwegian Ministry of Finance"):
+                    # those are authorities listed under the country, not a new country.
+                    if iso2 and len(str(iso2)) == 2:
+                        current_country, current_iso2 = col0, iso2
                     continue
                 
                 # Check if this is a bank row (has bank name in col 1, even if col0 is empty/NaN)

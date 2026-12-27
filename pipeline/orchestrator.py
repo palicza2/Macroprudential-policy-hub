@@ -82,12 +82,6 @@ class PipelineOrchestrator:
                 syrb_df=ctx.data.get("syrb_df"),
                 bbm_df=ctx.data.get("bbm_df"),
                 osii_df=ctx.data.get("osii_df"),
-                latest_ccyb_df=ctx.data.get("latest_ccyb_df"),
-                latest_syrb_df=ctx.data.get("latest_syrb_df"),
-                latest_osii_df=ctx.data.get("latest_osii_df"),
-                ccyb_trend_df=ctx.data.get("agg_trend_df"),
-                syrb_trend_df=ctx.data.get("syrb_trend_df"),
-                bbm_trend_df=ctx.data.get("bbm_trend_df"),
             )
             if results:
                 logger.info("Supabase write results: %s", results)

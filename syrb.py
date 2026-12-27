@@ -5,6 +5,8 @@ from typing import Optional, Tuple
 
 import pandas as pd
 
+from utils.dataframe import is_in_force
+
 logger = logging.getLogger(__name__)
 
 
@@ -23,11 +25,10 @@ def prepare_syrb_tables(syrb_full: Optional[pd.DataFrame], analyzer) -> Tuple[pd
     if "date" in syrb_decisions.columns:
         syrb_decisions["date"] = pd.to_datetime(syrb_decisions["date"]).dt.strftime("%Y-%m-%d")
 
-    status_str = syrb_full["status"].astype(str)
-    mask_active = (
-        status_str.str.contains("applicable|active", case=False, na=False)
-        | (syrb_full["date"] > today)
-    ) & (~status_str.str.contains("Deactivated|Revoked|No longer", case=False, na=False))
+    announced = (syrb_full["date"] > today) & ~syrb_full["status"].astype(str).str.contains(
+        "Deactivated|Revoked|No longer", case=False, na=False
+    )
+    mask_active = is_in_force(syrb_full["status"]) | announced
 
     df_active = syrb_full[mask_active].sort_values("date", ascending=False)
     active_syrb = df_active.groupby(["iso2", "exposure_type"]).head(1).copy()

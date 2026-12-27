@@ -194,6 +194,7 @@ body {
 .main-content {
     margin-left: var(--sidebar-w);
     flex: 1;
+    min-width: 0; /* let wide charts and tables shrink instead of pushing content under the sidebar */
     padding: 40px;
     max-width: 1400px;
     transition: all 0.3s;
@@ -2033,6 +2034,10 @@ h2::before {
 }
 
 /* OSII Table Styles - Compact and Modern */
+#osii-table-container {
+    overflow-x: auto;
+}
+
 .osii-table-wrapper {
     overflow-x: auto;
     border-radius: 10px;
