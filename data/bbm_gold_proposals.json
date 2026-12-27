@@ -1,21 +1,27 @@
 [
   {
-    "family": "dti",
-    "action": "append to data/dti_expert_table.csv after review",
+    "family": "ltv",
+    "action": "append to data/ltv_gold.csv after review",
     "rows": [
       {
-        "Country": "CZ",
-        "Measure_Code": "DTI",
+        "Country": "LV",
         "Implementation_Status": "Active",
-        "Legal_Form": "Recommendation",
-        "Limit_Standard": 7.0,
-        "Limit_FTB": NaN,
-        "Limit_BTL": NaN,
-        "Limit_Green": NaN,
-        "Income_Basis": "Net",
-        "Allowance_Share": "",
-        "Regulation_URL": null,
-        "Notes": null
+        "Legal_Form": "Binding",
+        "Limit_FTB_OOO": "70% (OOO)",
+        "Limit_SSB_BTL": "70% (BTL)",
+        "Other_Limits": null,
+        "Exception_Quota": "10 % tolerance",
+        "Notes": NaN
+      },
+      {
+        "Country": "SK",
+        "Implementation_Status": "Active",
+        "Legal_Form": "Binding",
+        "Limit_FTB_OOO": "90% (OOO)",
+        "Limit_SSB_BTL": "",
+        "Other_Limits": null,
+        "Exception_Quota": "20% (maximum share of new loans with LTV > 80%)",
+        "Notes": "The maximum share of new loans with LTV > 80% cannot exceed 20% (previously 40%). This is subject to a phase-in period."
       }
     ]
   }
