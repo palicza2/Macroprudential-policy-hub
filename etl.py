@@ -56,7 +56,7 @@ class ETLPipeline:
         specific_patterns = [
             r'(?:SRB|SyRB|systemic\s+risk\s+buffer|buffer)\s+(?:of|is|at|:)\s*(\d+(?:\.\d+)?)\s*%',
             r'rate\s*(?:of|is|at|:)\s*(\d+(?:\.\d+)?)\s*%',
-            r'(\d+(?:\.\d+)?)\s*%\s*(?:SRB|SyRB|systemic\s+risk\s+buffer|buffer)',
+            r'(\d+(?:\.\d+)?)\s*(?:%|per\s?cent)\s*(?:SRB|s?SyRB|systemic\s+risk\s+buffer|buffer)',
         ]
         for pattern in specific_patterns:
             matches = re.findall(pattern, text, re.IGNORECASE)
@@ -127,6 +127,11 @@ class ETLPipeline:
 
             # Rate kinyerés (alapértelmezett)
             df['rate_numeric'] = df['description'].apply(self._extract_rate_from_text)
+            # A de-activation text quotes the rate that ended, e.g. "De-activation of the existing 3% ... buffer"
+            ended = df['description'].astype(str).str.contains(
+                r'\bde-?activation of\b|\bde-?activate an? existing\b', case=False, regex=True
+            )
+            df.loc[ended, 'rate_numeric'] = 0.0
             if 'rate_col' in df.columns:
                 numeric_col_rates = pd.to_numeric(df['rate_col'], errors='coerce')
                 # Ha a rate_col értékei < 1 és > 0, akkor valószínűleg tizedes tört (0.5 = 0.5%)

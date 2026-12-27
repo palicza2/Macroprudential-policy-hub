@@ -53,6 +53,14 @@ class SourceFileTests(unittest.TestCase):
         self.assertEqual(stack.loc["AT", ["SyRB", "sSyRB"]].tolist(), [0.5, 1.0])
         self.assertEqual(stack.loc["MT", ["SyRB", "sSyRB"]].tolist(), [0.0, 1.5])
 
+    def test_france_ended_and_hungary_started(self):
+        syrb = ETLPipeline(ROOT / "data", "", "")._process_syrb()
+        stack = build_capital_overall_df(ccyb_df=None, syrb_df=syrb, osii_df=None).set_index("ISO2")
+        self.assertEqual(stack.loc["HU", "sSyRB"], 1.0)
+        self.assertNotIn("FR", stack.index)  # no buffer in force, so nothing to stack
+        before = syrb[(syrb["iso2"] == "FR") & (syrb["date"] == "2023-08-01")].iloc[0]
+        self.assertEqual(before["rate_numeric"], 3.0)
+
 
 if __name__ == "__main__":
     unittest.main()
