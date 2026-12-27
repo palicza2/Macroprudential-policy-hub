@@ -30,12 +30,16 @@ PARSER_RELATIVE = (
 
 VIZ_RELATIVE = (
     "visualizer.py",
+    "syrb.py",
 )
 
 LLM_RELATIVE = (
     "llm_analysis.py",
     "prompts.py",
     "llm_tasks.py",
+    "llm_runner.py",
+    "pipeline/serializers/llm_formatter.py",
+    "pipeline/stages/profile_stage.py",
     "ccyb.py",
     "syrb.py",
     "country_profiles/profile_generator.py",

@@ -17,6 +17,7 @@ from utils import ensure_dirs
 from pipeline.context import PipelineContext
 from pipeline.manifest import PipelineManifest
 from pipeline.quality_gate import check_analyses, check_tables
+from syrb import syrb_in_force
 from pipeline.stages import (
     DataStage,
     VisualizationStage,
@@ -114,6 +115,9 @@ class PipelineOrchestrator:
             "active_bbm_df": ctx.bbm_data.get("active_bbm"),
             "bbm_decisions_df": ctx.bbm_data.get("bbm_decisions"),
             "latest_syrb_df": ctx.data.get("latest_syrb_df"),
+            "syrb_in_force_df": syrb_in_force(ctx.data.get("syrb_df")),
+            "syrb_trend_df": ctx.data.get("syrb_trend_df"),
+            "bbm_trend_df": ctx.data.get("bbm_trend_df"),
             "latest_bbm_df": ctx.data.get("latest_bbm_df"),
             "ltv_table_df": ctx.bbm_data.get("ltv_table"),
             "news_df": None,

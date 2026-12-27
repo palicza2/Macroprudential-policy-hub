@@ -6,6 +6,13 @@ from typing import Any, Dict, List, Optional
 from prompts import SYSTEM_CONTEXT_LAST_12M
 
 
+COUNT_RULES = (
+    "The DATA table counts countries at each month's end. Use ONLY the DATA table: give the first and "
+    "latest count and the months in which it changed. Do not guess at reasons, objectives or risks, and "
+    "do not name countries. Start with a strong topic sentence. Write ONE paragraph of 3-4 sentences."
+)
+
+
 @dataclass(frozen=True)
 class LLMTask:
     id: str
@@ -27,6 +34,9 @@ def build_chart_tasks(
     ltv_table_str: str,
     news_str: str,
     capital_overall_str: str = "",
+    syrb_in_force_str: str = "",
+    syrb_trend_str: str = "",
+    bbm_trend_str: str = "",
 ) -> List[LLMTask]:
     return [
         LLMTask(
@@ -66,14 +76,16 @@ def build_chart_tasks(
         LLMTask(
             id="syrb_trend_analysis",
             img="syrb_counts_trend",
+            data=syrb_trend_str,
             temp=0.2,
-            prompt="Describe SyRB trends over the last 12 months. Emphasize objectives and risks (especially sectoral exposures) rather than tool mechanics. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Describe how the number of European countries with a systemic risk buffer (SyRB) in force changed over the last 12 months, separately for general and sectoral buffers. " + COUNT_RULES,
         ),
         LLMTask(
             id="syrb_sectoral_analysis",
             img="syrb_sector",
+            data=syrb_in_force_str,
             temp=0.2,
-            prompt="Analyze SyRB sectoral composition with focus on the last 12 months. Highlight country targets and risk pockets; avoid mechanism descriptions. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Compare the systemic risk buffers (SyRB) in force across European countries: the highest rates, which countries target residential or commercial real estate, and which apply a general buffer. 'General' means the buffer covers all exposures and is not sectoral. Every buffer in DATA is in force today, so use the present tense. Use ONLY the DATA table and do not guess at reasons. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="syrb_active_analysis",
@@ -96,8 +108,9 @@ def build_chart_tasks(
         LLMTask(
             id="bbm_diffusion_analysis",
             img="bbm_diffusion",
+            data=bbm_trend_str,
             temp=0.2,
-            prompt="Analyze adoption trends of borrower-based measures over the last 12 months. Emphasize what risks countries are targeting; avoid describing tool mechanics. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Describe how the number of European countries with at least one borrower-based measure (such as LTV, DSTI or DTI limits) in force changed over the last 12 months. " + COUNT_RULES,
         ),
         LLMTask(
             id="bbm_decisions_analysis",

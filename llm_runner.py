@@ -34,6 +34,10 @@ def run_tasks(
         full_prompt = t.prompt + (f"\nDATA:\n{t.data}" if t.data else "")
         img_key = t.img or ""
         
+        # The cache key holds the chart's name, not its content. Without data the key
+        # would never change, so an outdated comment would be reused forever.
+        cacheable = bool(t.data) or not t.img
+
         # Check cache first
         cached_response = _cache.get(
             prompt=t.prompt,
@@ -41,7 +45,7 @@ def run_tasks(
             img_key=img_key,
             model=model_name,
             temperature=t.temp
-        )
+        ) if cacheable else None
         
         if cached_response:
             logger.debug(f"  ✅ Cache hit for {t.id}")
@@ -74,14 +78,15 @@ def run_tasks(
             res = (llm | StrOutputParser()).invoke([HumanMessage(content=content)])
             
             # Cache the response
-            _cache.set(
-                prompt=t.prompt,
-                response=res,
-                data=t.data,
-                img_key=img_key,
-                model=model_name,
-                temperature=t.temp
-            )
+            if cacheable:
+                _cache.set(
+                    prompt=t.prompt,
+                    response=res,
+                    data=t.data,
+                    img_key=img_key,
+                    model=model_name,
+                    temperature=t.temp
+                )
             
             return analyzer._clean_text(res, is_global=t.clean_global)
         

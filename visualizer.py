@@ -3,6 +3,7 @@ import plotly.graph_objects as go
 import pandas as pd
 from pathlib import Path
 from utils import SuppressOutput
+from syrb import syrb_in_force
 from utils.dataframe import ccyb_change_only_points, get_latest_quarter_end
 
 class Visualizer:
@@ -141,9 +142,10 @@ class Visualizer:
             plot_figs['syrb_counts_trend'] = None
 
         # 5. SyRB Sectoral (Clustered Bar)
-        df_syrb = data.get('latest_syrb_df')
-        if df_syrb is not None and not df_syrb.empty:
-            active = df_syrb[df_syrb['rate_numeric'] > 0].copy()
+        # Every buffer in force, not only each country's newest entry
+        df_syrb = syrb_in_force(data.get('syrb_df'))
+        if not df_syrb.empty:
+            active = df_syrb
             if not active.empty:
                 color_map = {"General": "#3498db", "Real Estate (CRE & RRE)": "#9b59b6", "Residential Real Estate (RRE)": "#2ecc71", "Commercial Real Estate (CRE)": "#e74c3c", "Other": "#95a5a6"}
                 # Használjuk az ETL által tisztított 'exposure_type' kategóriákat
