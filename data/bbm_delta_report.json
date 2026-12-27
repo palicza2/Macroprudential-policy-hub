@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:56:14.601952+00:00",
+  "generated_at": "2026-12-27T22:13:25.045460+00:00",
   "dti": {
     "unchanged": 5,
     "changed": 0,
@@ -7,8 +7,8 @@
     "withdrawn": 0
   },
   "ltv": {
-    "unchanged": 8,
-    "changed": 6,
+    "unchanged": 12,
+    "changed": 2,
     "new": 11,
     "withdrawn": 0
   },
@@ -67,7 +67,7 @@
         "proposed_patch": {
           "Legal_Form": "Non-binding"
         },
-        "reason": "The ESRB description states the LTV limit transitioned to a non-binding measure, contradicting the gold row's 'Binding' legal form."
+        "reason": "ESRB states the LTV limit transitioned to a non-binding measure, contradicting the gold row's binding status."
       },
       "gold_row": {
         "Country": "AT",
@@ -126,68 +126,6 @@
       "description_excerpt": "All credit institutions operating in Estonia are subject to a LTV limit of 85% or 90% if guaranteed by KredEx (state 16.06.2025) for new housing loans. Up to 15% of the amount of new housing loans issued in a quarter are allowed to breach the limit(s)."
     },
     {
-      "key": "ltv:FI",
-      "family": "ltv",
-      "country": "FI",
-      "measure": null,
-      "kind": "changed",
-      "reason": "ESRB description changed since gold was last accepted",
-      "current_hash": "dd4c8bd53a0612f8",
-      "approved_hash": "08eeaf7c85048208",
-      "verdict": {
-        "key": "ltv:FI",
-        "country": "FI",
-        "measure": null,
-        "verdict": "match",
-        "conflicting_fields": [],
-        "evidence_excerpt": "The Board of the Financial Supervisory Authority (FIN-FSA) restored the maximum LTC ratio for residential mortage loans for non first-time home buyers to its statutory baseline level of 90%.",
-        "proposed_patch": {},
-        "reason": "The ESRB description confirms the 90% LTV limit for non-first-time home buyers."
-      },
-      "gold_row": {
-        "Country": "FI",
-        "Implementation_Status": "Active",
-        "Legal_Form": "Binding",
-        "Limit_FTB_OOO": "90% (OOO)",
-        "Limit_SSB_BTL": null,
-        "Other_Limits": null,
-        "Exception_Quota": null,
-        "Notes": null
-      },
-      "description_excerpt": "The Board of the Financial Supervisory Authority (FIN-FSA) restored the maximum LTC ratio for residential mortage loans for non first-time home buyers to its statutory baseline level of 90%."
-    },
-    {
-      "key": "ltv:HU",
-      "family": "ltv",
-      "country": "HU",
-      "measure": null,
-      "kind": "changed",
-      "reason": "ESRB description changed since gold was last accepted",
-      "current_hash": "9bbba411574aaa17",
-      "approved_hash": "8c3dd20cf70f4ff8",
-      "verdict": {
-        "key": "ltv:HU",
-        "country": "HU",
-        "measure": null,
-        "verdict": "match",
-        "conflicting_fields": [],
-        "evidence_excerpt": "The MNB introduces higher, 90 percent LTV limits for First-time buyer (FTB) borrowers for HUF loans secured by a mortgage on real estate as collateral and for HUF financial leases (for other borrowers is still 80% for HUF loans secured by a mortgage on real estate as collateral and 85% for HUF financial leases).",
-        "proposed_patch": {},
-        "reason": "The ESRB description confirms the 90% LTV limit for first-time buyers."
-      },
-      "gold_row": {
-        "Country": "HU",
-        "Implementation_Status": "Active",
-        "Legal_Form": "Binding",
-        "Limit_FTB_OOO": "90% (OOO)",
-        "Limit_SSB_BTL": null,
-        "Other_Limits": null,
-        "Exception_Quota": null,
-        "Notes": null
-      },
-      "description_excerpt": "With the current amendment the MNB has decided to repeal the age limit of 41 years for the 90% LTV limit for first-time home buyers, effective from 2 September 2025. Additionally, starting in December 2025, first-time homebuyers who qualify for the higher LTV limit will need to be identified by lenders only through property registry queries. The MNB increased the Loan to value ratio (LTV) limit to 90% in the case of “green” HUF mortgage loans, the interest rate of which is fixed for at least 10 "
-    },
-    {
       "key": "ltv:IS",
       "family": "ltv",
       "country": "IS",
@@ -208,7 +146,7 @@
         "proposed_patch": {
           "Limit_FTB_OOO": "85% (FTB)"
         },
-        "reason": "The ESRB description explicitly states that the LTV limit for first-time buyers decreased from 90% to 85%, contradicting the gold row."
+        "reason": "ESRB states the LTV limit for first-time buyers decreased to 85%, contradicting the gold row's 90% limit."
       },
       "gold_row": {
         "Country": "IS",
@@ -234,37 +172,6 @@
       "description_excerpt": "(1) 70% LTV requirement for the BTL (or otherwise deriving income from real estate transactions by the borrower) housing loans is included in the scope of the BBMs to which 10 % tolerance margin is applicable. (2) 70% LTV requirement for housing loans, if the borrower's income from real estate exceeds 20% of the total income, is revoked. Instead, a qualitative principle-based requirements is in place to apply prudent LTV for such borrowers. (3) The requirement stating that up to 70% of borrower’"
     },
     {
-      "key": "ltv:LT",
-      "family": "ltv",
-      "country": "LT",
-      "measure": null,
-      "kind": "changed",
-      "reason": "ESRB description changed since gold was last accepted",
-      "current_hash": "29cd374b7be2d55f",
-      "approved_hash": "78a02c878c12dd37",
-      "verdict": {
-        "key": "ltv:LT",
-        "country": "LT",
-        "measure": null,
-        "verdict": "match",
-        "conflicting_fields": [],
-        "evidence_excerpt": "LTV of new housing loans cannot be more than 85%.",
-        "proposed_patch": {},
-        "reason": "The ESRB description confirms the 85% LTV limit for new housing loans, which aligns with the gold row for first-time buyers."
-      },
-      "gold_row": {
-        "Country": "LT",
-        "Implementation_Status": "Active",
-        "Legal_Form": "Binding",
-        "Limit_FTB_OOO": "85% (FTB)",
-        "Limit_SSB_BTL": null,
-        "Other_Limits": null,
-        "Exception_Quota": null,
-        "Notes": null
-      },
-      "description_excerpt": "Amendments to existing regulations: wider application of the borrower-based measures, which currently apply not only to mortgages issued by credit institutions, but also loans for house purchase or loans with RE collateral granted by other credit providers. Lending standards (including the requirement to calculate LTV and DSTI are also applied to natural persons who are carrying out construction or lease activities for business purposes. Also, lending standards applied for all types of household"
-    },
-    {
       "key": "ltv:LU",
       "family": "ltv",
       "country": "LU",
@@ -285,37 +192,6 @@
       "current_hash": "225262fce8bffdb3",
       "approved_hash": null,
       "description_excerpt": "Loan-to-value-at-origination (LTV-O) applied differentiating between two categories of borrowers. For Category I Borrowers: a cap of 90% LTV-O with a ‘speed limit’ of 10% on the volume of loans shall apply. For Category II borrowers, the LTV-O ratio shall not exceed 75% LTV-O cap with a ‘speed limit’ of 20% on the volume of loans."
-    },
-    {
-      "key": "ltv:NO",
-      "family": "ltv",
-      "country": "NO",
-      "measure": null,
-      "kind": "changed",
-      "reason": "ESRB description changed since gold was last accepted",
-      "current_hash": "235036320d27baa9",
-      "approved_hash": "06aeaee878c87f28",
-      "verdict": {
-        "key": "ltv:NO",
-        "country": "NO",
-        "measure": null,
-        "verdict": "match",
-        "conflicting_fields": [],
-        "evidence_excerpt": "LTV is capped at 90%, additional collateral is accepted.",
-        "proposed_patch": {},
-        "reason": "The ESRB description confirms the 90% LTV cap."
-      },
-      "gold_row": {
-        "Country": "NO",
-        "Implementation_Status": "Active",
-        "Legal_Form": "Binding",
-        "Limit_FTB_OOO": "90% (OOO)",
-        "Limit_SSB_BTL": null,
-        "Other_Limits": null,
-        "Exception_Quota": null,
-        "Notes": null
-      },
-      "description_excerpt": "LTV is capped at 90%, additional collateral is accepted."
     },
     {
       "key": "ltv:PL",
@@ -362,35 +238,8 @@
       "description_excerpt": "The Bank of Slovenia has lowered the recommended LTV: The recommended LTV value has been decreased from 80% to 70% for borrowers not buying primary property. For the property to be classified as primary (and eligible for higher LTV up to 80%) it must fulfil three criteria: (1) It must be pledged as collater (2) The loan must be used to purchase, renovate or build this property. (3) The borrower must move his/her permanent address to the property Housing loans with complete government guarantee h"
     }
   ],
-  "proposals": [
-    {
-      "family": "ltv",
-      "action": "append to data/ltv_gold.csv after review",
-      "rows": [
-        {
-          "Country": "LV",
-          "Implementation_Status": "Active",
-          "Legal_Form": "Binding",
-          "Limit_FTB_OOO": "70% (OOO)",
-          "Limit_SSB_BTL": "70% (BTL)",
-          "Other_Limits": null,
-          "Exception_Quota": "10 % tolerance",
-          "Notes": NaN
-        },
-        {
-          "Country": "SK",
-          "Implementation_Status": "Active",
-          "Legal_Form": "Binding",
-          "Limit_FTB_OOO": "90% (OOO)",
-          "Limit_SSB_BTL": "",
-          "Other_Limits": null,
-          "Exception_Quota": "20% (maximum share of new loans with LTV > 80%)",
-          "Notes": "The maximum share of new loans with LTV > 80% cannot exceed 20% (previously 40%). This is subject to a phase-in period."
-        }
-      ]
-    }
-  ],
+  "proposals": [],
   "notes": [
-    "Skipped re-extract for unchanged new-country proposals: dti:CZ:DTI, dti:DK:LTI, ltv:BG, ltv:HR, ltv:CY, ltv:EE, ltv:LU, ltv:MT, ltv:PL, ltv:PT, ltv:SI"
+    "Skipped re-extract for unchanged new-country proposals: dti:CZ:DTI, dti:DK:LTI, dti:LI:LTI, ltv:BG, ltv:HR, ltv:CY, ltv:EE, ltv:LV, ltv:LU, ltv:MT, ltv:PL, ltv:PT, ltv:SK, ltv:SI"
   ]
 }
