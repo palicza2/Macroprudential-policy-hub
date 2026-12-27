@@ -9,6 +9,12 @@ from typing import Dict, Any
 from country_profiles import CountryProfileGenerator
 from country_profiles.profile_mapper import canonicalize_profile
 from pipeline.serializers import serialize_profile, format_profile_for_llm
+from pipeline.serializers.llm_formatter import (
+    PROFILE_INSTRUCTION,
+    denies_active_syrb,
+    has_profile_data,
+    syrb_facts,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -67,13 +73,17 @@ class ProfileStage:
         for country, profile_data in countries_data.items():
             try:
                 analysis_key = f"country_profile_{country.lower().replace(' ', '_')}"
-                if analysis_key not in analyses:
+                if analysis_key not in analyses and has_profile_data(profile_data):
                     # Generate AI analysis for country profile
                     profile_text = format_profile_for_llm(profile_data)
                     country_analysis = self.analyzer.summarize_text(
                         profile_text,
-                        f"Provide a comprehensive 3-4 paragraph analysis of {country}'s macroprudential policy profile, focusing on current policy stance, recent trends, policy objectives, and comparison with regional context."
+                        PROFILE_INSTRUCTION.format(country=country),
                     )
+                    status = profile_data.get('current_status') or {}
+                    if denies_active_syrb(country_analysis, status):
+                        logger.warning(f"AI text for {country} denies an active SyRB; using the figures instead")
+                        country_analysis = f"SyRB in {country}: " + "; ".join(syrb_facts(status)) + "."
                     analyses[analysis_key] = country_analysis
                     profile_data['ai_analysis'] = country_analysis
             except Exception as e:

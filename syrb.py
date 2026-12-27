@@ -10,6 +10,20 @@ from utils.dataframe import is_in_force
 logger = logging.getLogger(__name__)
 
 
+def syrb_in_force(syrb_df: pd.DataFrame) -> pd.DataFrame:
+    """Newest in-force SyRB rate above zero for each country and exposure."""
+    if syrb_df is None or syrb_df.empty:
+        return pd.DataFrame()
+    df = syrb_df[is_in_force(syrb_df["status"]) & (syrb_df["rate_numeric"] > 0)]
+    return (
+        df.sort_values("date")
+        .groupby(["iso2", "exposure_type"])
+        .tail(1)
+        .sort_values(["iso2", "exposure_type"])
+        .reset_index(drop=True)
+    )
+
+
 def prepare_syrb_tables(syrb_full: Optional[pd.DataFrame], analyzer) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Returns (active_syrb, syrb_decisions) formatted for rendering.

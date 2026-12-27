@@ -4,6 +4,7 @@ import logging
 import os
 import re
 from typing import Dict, Any, Optional
+import pandas as pd
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
 from langchain_core.output_parsers import StrOutputParser
@@ -30,6 +31,13 @@ def df_to_string(df, rows=50):
     if df is None or df.empty: return "No numeric data available."
     # Megemeltük a limitet 50-re, hogy minden ország beleférjen
     return df.head(rows).to_markdown(index=False)
+
+def month_end_table(df, months=13):
+    """Last value of each month as text, so a trend chart's comment is based on its numbers."""
+    if df is None or df.empty or "date" not in df.columns: return ""
+    df = df.assign(date=pd.to_datetime(df["date"])).sort_values("date")
+    df = df.groupby(df["date"].dt.strftime("%Y-%m").rename("month")).last().drop(columns="date")
+    return df.tail(months).astype(int).reset_index().to_markdown(index=False)
 
 class LLMAnalyzer:
     def __init__(self, config, rag_retriever=None):
@@ -775,6 +783,12 @@ INPUT:
         news_str = df_to_string(data_inputs.get('news_df'))
         capital_overall_str = df_to_string(data_inputs.get('capital_overall_df'))
         osii_data_str = df_to_string(data_inputs.get('latest_osii_df'))
+        in_force = data_inputs.get('syrb_in_force_df')
+        if in_force is not None and not in_force.empty:
+            in_force = in_force[['country', 'exposure_type', 'rate_numeric', 'date']].rename(
+                columns={'exposure_type': 'applies to', 'rate_numeric': 'rate (%)', 'date': 'in force since'}
+            )
+            in_force['in force since'] = pd.to_datetime(in_force['in force since']).dt.strftime('%Y-%m-%d')
         
         # 1) Chart/table tasks
         chart_tasks = build_chart_tasks(
@@ -787,6 +801,9 @@ INPUT:
             ltv_table_str=ltv_table_str,
             news_str=news_str,
             capital_overall_str=capital_overall_str,
+            syrb_in_force_str=df_to_string(in_force),
+            syrb_trend_str=month_end_table(data_inputs.get('syrb_trend_df')),
+            bbm_trend_str=month_end_table(data_inputs.get('bbm_trend_df')),
         )
         results = run_tasks(analyzer=self, tasks=chart_tasks, plot_paths=plot_paths)
         
