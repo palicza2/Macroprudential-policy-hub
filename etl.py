@@ -8,6 +8,36 @@ from config import FILES
 
 logger = logging.getLogger(__name__)
 
+def classify_syrb_exposure(exposure_type, description) -> str:
+    """Label a SyRB measure as "General" or by the sector it applies to.
+
+    The ESRB scope column cannot be used alone: it lists some sectoral buffers as
+    "Domestic exposures". Whole words are matched because "cre" is in "credit" and
+    "rre" is in "current".
+    """
+    scope = "" if pd.isna(exposure_type) else str(exposure_type).lower()
+    desc = "" if pd.isna(description) else str(description).lower()
+
+    sectoral = bool(re.search(r"\bsectoral\b|\bssyrb\b|real estate[- ]related", desc))
+    if not sectoral and ("all exposures" in scope or "domestic" in scope):
+        return "General"
+    # (b.iii) and (b.iv) are the remaining legal and natural persons: more than real estate
+    if "(b.iii)" in scope and "(b.iv)" in scope:
+        return "Other"
+
+    # The scope column wins when it names the collateral
+    text = scope if "secured by" in scope and "(b." not in scope else f"{scope} {desc}"
+    residential = bool(re.search(r"\b(residential|rre|housing|mortgages?|households?)\b", text))
+    commercial = bool(re.search(r"\b(commercial|cres?|real estate companies)\b", text))
+    if (residential and commercial) or "real estate related" in text or "real estate-related" in text:
+        return "Real Estate (CRE & RRE)"
+    if commercial:
+        return "Commercial Real Estate (CRE)"
+    if residential:
+        return "Residential Real Estate (RRE)"
+    return "Other" if sectoral else "General"
+
+
 class ETLPipeline:
     def __init__(self, data_dir: Path, ccyb_url: str, syrb_url: str, capital_measures_url: str = None):
         self.data_dir = data_dir
@@ -26,7 +56,7 @@ class ETLPipeline:
         specific_patterns = [
             r'(?:SRB|SyRB|systemic\s+risk\s+buffer|buffer)\s+(?:of|is|at|:)\s*(\d+(?:\.\d+)?)\s*%',
             r'rate\s*(?:of|is|at|:)\s*(\d+(?:\.\d+)?)\s*%',
-            r'(\d+(?:\.\d+)?)\s*%\s*(?:SRB|SyRB|systemic\s+risk\s+buffer|buffer)',
+            r'(\d+(?:\.\d+)?)\s*(?:%|per\s?cent)\s*(?:SRB|s?SyRB|systemic\s+risk\s+buffer|buffer)',
         ]
         for pattern in specific_patterns:
             matches = re.findall(pattern, text, re.IGNORECASE)
@@ -97,6 +127,11 @@ class ETLPipeline:
 
             # Rate kinyerés (alapértelmezett)
             df['rate_numeric'] = df['description'].apply(self._extract_rate_from_text)
+            # A de-activation text quotes the rate that ended, e.g. "De-activation of the existing 3% ... buffer"
+            ended = df['description'].astype(str).str.contains(
+                r'\bde-?activation of\b|\bde-?activate an? existing\b', case=False, regex=True
+            )
+            df.loc[ended, 'rate_numeric'] = 0.0
             if 'rate_col' in df.columns:
                 numeric_col_rates = pd.to_numeric(df['rate_col'], errors='coerce')
                 # Ha a rate_col értékei < 1 és > 0, akkor valószínűleg tizedes tört (0.5 = 0.5%)
@@ -122,19 +157,12 @@ class ETLPipeline:
                 df['rate_numeric'] = rate_col_filled
 
             # Kategorizálás
-            def tag_exp(row):
-                exp_type = str(row.get('exposure_type', '')).lower()
-                desc = str(row.get('description', '')).lower()
-                full_text = exp_type + " " + desc
-                if 'all exposures' in exp_type: return "General"
-                if 'domestic' in exp_type: return "General"
-                if any(x in full_text for x in ['commercial', 'cre']):
-                    if any(x in full_text for x in ['residential', 'rre', 'housing']): return "Real Estate (CRE & RRE)"
-                    return "Commercial Real Estate (CRE)"
-                if any(x in full_text for x in ['residential', 'rre', 'housing', 'mortgage', 'household']): return "Residential Real Estate (RRE)"
-                return "Other"
-
-            df['exposure_type'] = df.apply(tag_exp, axis=1)
+            df['exposure_type'] = [
+                classify_syrb_exposure(exposure, description)
+                for exposure, description in zip(
+                    df.get('exposure_type', pd.Series(index=df.index, dtype=object)), df['description']
+                )
+            ]
             df['syrb_type'] = df['exposure_type'].apply(lambda x: 'General' if 'General' in x else 'Sectoral')
 
             # --- Trend-specifikus feldolgozás: Duplikáljuk a sorokat a visszavonásokhoz ---
