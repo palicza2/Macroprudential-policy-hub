@@ -2,6 +2,11 @@ name: Build Dashboard
 
 on:
   workflow_dispatch:  # Manual trigger from Actions tab
+    inputs:
+      force_rebuild:
+        description: Ignore caches and rebuild everything
+        type: boolean
+        default: false
   schedule:
     - cron: '0 6 1 * *'  # 1st of every month at 06:00 UTC
 
@@ -29,7 +34,7 @@ jobs:
         SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         USE_SUPABASE_FOR_RENDER: ${{ secrets.USE_SUPABASE_FOR_RENDER }}
         ENABLE_SUPABASE: ${{ secrets.ENABLE_SUPABASE }}
-        FORCE_REBUILD: ${{ secrets.FORCE_REBUILD }}
+        FORCE_REBUILD: ${{ inputs.force_rebuild || secrets.FORCE_REBUILD }}
       run: |
         docker run --rm \
           -e GOOGLE_API_KEY \

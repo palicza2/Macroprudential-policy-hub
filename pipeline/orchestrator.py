@@ -16,6 +16,7 @@ from utils import ensure_dirs
 
 from pipeline.context import PipelineContext
 from pipeline.manifest import PipelineManifest
+from pipeline.quality_gate import check_analyses, check_tables
 from pipeline.stages import (
     DataStage,
     VisualizationStage,
@@ -68,6 +69,7 @@ class PipelineOrchestrator:
         plan = self.manifest.plan(force=force, news_ttl_days=NEWS_TTL_DAYS)
 
         ctx.data = self.data_stage.process(skip=plan, etl=etl)
+        check_tables(ctx.data)
         plan = self.manifest.refine_after_silver(plan, force=force, news_ttl_days=NEWS_TTL_DAYS)
         plan.log()
         ctx.skip_plan = plan
@@ -154,6 +156,9 @@ class PipelineOrchestrator:
             profile_results = profile_stage.process(ctx.data, ctx.analyses, skip_ai=plan.llm)
             ctx.countries_data = profile_results["countries_data"]
             ctx.analyses = profile_results["analyses"]
+
+        # Must run before anything is cached or rendered.
+        check_analyses(ctx.analyses)
 
         if self.supabase_writer.is_enabled() and ctx.countries_data and not plan.llm:
             self.supabase_writer.write_institutional_setup(ctx.countries_data)

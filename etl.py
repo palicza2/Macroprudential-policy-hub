@@ -62,7 +62,7 @@ class ETLPipeline:
             df_raw = xl.parse(sheet, header=None, nrows=30)
             header_idx = 0
             for i, row in df_raw.iterrows():
-                row_str = " ".join(row.astype(str)).lower()
+                row_str = " ".join(str(v) for v in row).lower()
                 if "reference of measure" in row_str or "country" in row_str:
                     header_idx = i
                     break
