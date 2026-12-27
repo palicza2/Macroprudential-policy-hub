@@ -240,7 +240,7 @@ async function fetchCountryProfile(countryIso2) {
             'Flexibility quota': 'Flex.',
             'Stress test / sensitivity test': 'Stress T.',
         };
-        function isBbmRowActive(m) {
+        function isMeasureActive(m) {
             var statusText = ((m.active_status || '') + ' ' + (m.status || '')).toLowerCase();
             if (!(statusText.indexOf('active') !== -1 || statusText.indexOf('applicable') !== -1)) return false;
             if (['not active', 'inactive', 'revoked', 'deactivated', 'expired'].some(function(x) { return statusText.indexOf(x) !== -1; })) return false;
@@ -253,7 +253,7 @@ async function fetchCountryProfile(countryIso2) {
 
         var bbmTypes = [];
         var activeBbmList = [];
-        (bbmMeasures || []).filter(isBbmRowActive).forEach(function(m) {
+        (bbmMeasures || []).filter(isMeasureActive).forEach(function(m) {
             var short = bbmShort(m.measure_type) || m.measure_type;
             if (short && bbmTypes.indexOf(short) === -1) bbmTypes.push(short);
             activeBbmList.push({
@@ -308,10 +308,7 @@ async function fetchCountryProfile(countryIso2) {
 
         const activeMeasures = {
             ccyb: currentStatus.ccyb,
-            syrb: (syrbMeasures || []).filter(function(m) {
-                var s = ((m.active_status || '') + ' ' + (m.status || '')).toLowerCase();
-                return s.indexOf('active') !== -1 && s.indexOf('inactive') === -1;
-            }),
+            syrb: (syrbMeasures || []).filter(isMeasureActive),
             bbm: activeBbmList,
             osii: currentStatus.osii,
         };

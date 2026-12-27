@@ -268,8 +268,7 @@ def profile_from_supabase_rows(
 
     active_syrb = [
         m for m in syrb_measures
-        if (m.get("active_status") or m.get("status") or "").lower().find("active") >= 0
-        and "inactive" not in (m.get("active_status") or m.get("status") or "").lower()
+        if is_bbm_row_active(m)  # same status wording for SyRB rows
     ]
 
     profile = empty_profile(country_name, iso2)

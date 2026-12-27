@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from utils.dataframe import is_in_force
+
 
 def build_capital_overall_df(
     *,
@@ -15,8 +17,8 @@ def build_capital_overall_df(
     - CCoB: constant (default 2.5)
     - CCyB: latest ANNOUNCED rate (latest decision_date per country; independent of application date)
     - GSII/O-SII: max rate per country (from capital-based measures workbook)
-    - SyRB: max GENERAL SyRB per country (includes future dates if not revoked/deactivated)
-    - sSyRB: max SECTORAL SyRB per country (includes future dates if not revoked/deactivated)
+    - SyRB: max GENERAL SyRB per country, measures in force only
+    - sSyRB: max SECTORAL SyRB per country, measures in force only
     """
     out = pd.DataFrame()
 
@@ -41,10 +43,8 @@ def build_capital_overall_df(
     if syrb_df is not None and not syrb_df.empty:
         df = syrb_df.copy()
         df["date"] = pd.to_datetime(df.get("date"), errors="coerce")
-        status = df.get("status")
-        status_str = status.astype(str) if status is not None else pd.Series([""] * len(df))
-        mask_ok = ~status_str.str.contains("Deactivated|Revoked|No longer|Expired", case=False, na=False)
-        df = df[mask_ok].copy()
+        if "status" in df.columns:
+            df = df[is_in_force(df["status"])].copy()
         df["rate_numeric"] = pd.to_numeric(df.get("rate_numeric"), errors="coerce").fillna(0.0)
         df = df[df["rate_numeric"] > 0].copy()
         df["iso2"] = df.get("iso2").astype(str)

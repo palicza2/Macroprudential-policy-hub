@@ -21,6 +21,13 @@ function activateTab(tabName, updateHash, clickedLink) {
     contents.forEach(function(section) {
         section.classList.toggle('active', section.id === 'tab-' + tabName);
     });
+
+    // Charts drawn while their tab was hidden get a default width; fit them now.
+    if (window.Plotly) {
+        document.querySelectorAll('.tab-content.active .js-plotly-plot').forEach(function(plot) {
+            if (plot.offsetParent) window.Plotly.Plots.resize(plot);
+        });
+    }
     
     // Only activate the clicked link, not all links with the same data-tab
     // If clickedLink is provided, only activate that specific link
@@ -180,38 +187,29 @@ function initTabs() {
     
     // Handle URL hash on page load
     function handleInitialHash() {
-        var hash = window.location.hash;
-        if (hash) {
-            // Check for section hash (e.g., #ccyb-section, #syrb-section, etc.)
-            var sectionMatch = hash.match(/^#([^-]+)-section/);
-            if (sectionMatch) {
-                var sectionName = sectionMatch[1];
-                // Find the nav-link that matches this section
-                var matchingLink = Array.from(navLinks).find(function(link) {
-                    var href = link.getAttribute('href') || '';
-                    return href === hash || href === '#' + sectionName + '-section';
-                });
-                if (matchingLink) {
-                    activateTab(matchingLink.dataset.tab, false, matchingLink);
-                    return;
-                }
-            }
-            
-            // Check for tab name in hash (e.g., #capital, #news, etc.)
-            var tabMatch = hash.match(/^#([^&]+)/);
-            if (tabMatch) {
-                var tabName = tabMatch[1];
-                // Find the main nav-link for this tab (not sub-navs)
-                var mainLink = Array.from(navLinks).find(function(link) {
-                    return link.dataset.tab === tabName && !link.classList.contains('sub-nav');
-                });
-                if (mainLink) {
-                    activateTab(tabName, false, mainLink);
-                } else {
-                    // Fallback: activate tab without specific link
-                    activateTab(tabName, false);
-                }
-            }
+        var key = window.location.hash.slice(1).split('&')[0];
+        if (!key) return;
+        if (key.indexOf('country=') === 0) key = 'country-profiles';
+
+        // The hash is a tab name (#capital) or the id of a tab or anything inside one (#bbm-ltv-section).
+        var target = document.getElementById(key);
+        var tab = document.getElementById('tab-' + key) || (target && target.closest('.tab-content'));
+        if (!tab) {
+            activateTab('overview', false);
+            return;
+        }
+
+        var tabName = tab.id.replace(/^tab-/, '');
+        var link = Array.from(navLinks).find(function(l) {
+            return l.getAttribute('href') === '#' + key;
+        });
+        activateTab(tabName, false, link);
+
+        if (target && target !== tab) {
+            // wait a tick so the tab content is visible
+            setTimeout(function() { target.scrollIntoView({ block: 'start' }); }, 0);
+        } else {
+            window.scrollTo(0, 0);
         }
     }
     
@@ -246,7 +244,7 @@ function initPlotFilter() {
 function initResize() {
     window.addEventListener('resize', function() {
         var plot = document.getElementById('ccyb_ts_plot');
-        if (plot && window.Plotly) {
+        if (plot && plot.offsetParent && window.Plotly) {
             window.Plotly.Plots.resize(plot);
         }
     });

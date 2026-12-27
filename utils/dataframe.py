@@ -19,6 +19,20 @@ def get_latest_quarter_end():
     return pd.Timestamp(datetime(now.year, end_month, last_day))
 
 
+_IN_FORCE = r"applicable|active"
+_NOT_IN_FORCE = r"not active|inactive|not applicable|no longer|revoked|deactivated|expired"
+
+
+def is_in_force(status: pd.Series) -> pd.Series:
+    """
+    True where an ESRB status text means the measure applies today.
+
+    "Not active" contains the word "active", so the negative terms must win.
+    """
+    text = status.astype("object").map(lambda v: "" if pd.isna(v) else str(v).lower())
+    return text.str.contains(_IN_FORCE, regex=True) & ~text.str.contains(_NOT_IN_FORCE, regex=True)
+
+
 def clean_columns(df):
     """Clean DataFrame column names."""
     df.columns = df.columns.astype(str).str.strip().str.replace('\n', ' ').str.replace('  ', ' ')
