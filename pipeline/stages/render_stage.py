@@ -32,7 +32,7 @@ def _render_dti_table(bbm_data: Dict[str, Any]) -> str:
     return df_to_html_table(bbm_data.get("dti_lti_compare"), table_type="dti_lti")
 from reciprocation import render_reciprocation_table1, render_reciprocation_table2
 from ccyb import ccyb_announced_note
-from news import fetch_news, build_news_feed_html
+from news import fetch_news, build_news_feed_html, news_facts
 from osii import prepare_osii_by_country, build_osii_table_html, get_osii_countries, build_all_sii_institutions_table_html
 
 logger = logging.getLogger(__name__)
@@ -248,8 +248,8 @@ class RenderStage:
     
     def _summarize_news(self, news_df: pd.DataFrame) -> str:
         """Written here because the news is only known at this stage."""
-        cols = [c for c in ("DATE", "TITLE", "SUMMARY") if c in news_df.columns]
-        if news_df.empty or not cols:
+        facts = news_facts(news_df)
+        if not facts:
             return ""
         try:
             from config import LLM_CONFIG
@@ -258,7 +258,7 @@ class RenderStage:
             from llm_tasks import build_news_task
             text = run_task(
                 analyzer=LLMAnalyzer(LLM_CONFIG),
-                task=build_news_task(news_df[cols].astype(str).to_markdown(index=False)),
+                task=build_news_task(facts),
             )
             return "" if text == "N/A" else text
         except Exception as exc:

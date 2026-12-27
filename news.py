@@ -168,6 +168,29 @@ def detect_countries(text: str) -> List[str]:
     return found
 
 
+PUBLISHERS = {
+    "esrb.europa.eu": "European Systemic Risk Board (ESRB)",
+    "eba.europa.eu": "European Banking Authority (EBA)",
+    "ecb.europa.eu": "European Central Bank (ECB)",
+}
+
+
+def news_facts(news_df: pd.DataFrame) -> str:
+    """One line per article for the AI summary, starting with who published it and when."""
+    if news_df is None or news_df.empty or "TITLE" not in news_df.columns:
+        return ""
+    lines = []
+    for _, row in news_df.iterrows():
+        site = str(row.get("SOURCE") or "").removeprefix("www.")
+        # Google puts a date of its own before the text, which can differ from the article's
+        text = re.sub(r"^[A-Z][a-z]{2} \d{1,2}, \d{4}\s*\.\.\.\s*", "", str(row.get("SUMMARY") or ""))
+        lines.append(
+            f"- Publisher: {PUBLISHERS.get(site, site or 'unknown')}. Published: {row.get('DATE') or 'unknown'}. "
+            f"Title: {row['TITLE']}. Text: {text}"
+        )
+    return "\n".join(lines)
+
+
 def build_news_feed_html(df: pd.DataFrame, *, today_str: str) -> str:
     if df is None or df.empty:
         return "<div class='empty-state'>No news available.</div>"

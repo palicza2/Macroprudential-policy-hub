@@ -11,7 +11,7 @@ from langchain_core.output_parsers import StrOutputParser
 from dotenv import load_dotenv
 from config import LLM_CONFIG
 from prompts import SYSTEM_CONTEXT_LAST_12M
-from ccyb import ccyb_changes_text, ccyb_levels_table
+from ccyb import ccyb_changes_text, ccyb_gap_groups, ccyb_level_groups
 from syrb import bbm_changes_text, syrb_changes_text
 from llm_tasks import NO_DATA, build_chart_tasks, build_section_tasks, build_global_task, build_osii_analysis_task
 from llm_runner import run_tasks, run_task
@@ -835,7 +835,8 @@ INPUT:
         
         # 1) Chart/table tasks
         chart_tasks = build_chart_tasks(
-            ccyb_levels_str=ccyb_levels_table(ccyb_df) or NO_DATA,
+            ccyb_levels_str=ccyb_level_groups(ccyb_df) or NO_DATA,
+            ccyb_gap_str=ccyb_gap_groups(ccyb_df) or NO_DATA,
             ccyb_changes_str=ccyb_changes_str,
             ccyb_trend_str=month_end_facts(data_inputs.get('ccyb_trend_df')),
             ccyb_decisions_str=ccyb_decisions_str,

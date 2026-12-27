@@ -11,11 +11,12 @@ sys.path.insert(0, str(ROOT))
 
 import llm_runner
 from capital_overall import build_capital_overall_df
-from ccyb import ccyb_announced_note, ccyb_changes_text
+from ccyb import ccyb_announced_note, ccyb_changes_text, ccyb_gap_groups, ccyb_level_groups
 from country_profiles.data_aggregators import get_current_status, get_recent_changes
 from country_profiles.profile_mapper import profile_from_supabase_rows
 from llm_analysis import osii_by_country_table
 from llm_tasks import NO_DATA, LLMTask, build_chart_tasks, build_osii_analysis_task
+from news import news_facts
 from pipeline.serializers.llm_formatter import format_profile_for_llm
 from syrb import syrb_changes_text
 from utils.dataframe import ccyb_announced, ccyb_change_only_points, ccyb_in_force
@@ -138,6 +139,30 @@ class TextInputTests(unittest.TestCase):
         self.assertNotIn("Denmark", text)
         self.assertIn("Hungary, RRE buffer of 1%: applies from 2026-01-01", text)
         self.assertIn("Finland, General buffer of 1%: ESRB status 'Not active' from 2026-07-01", text)
+
+    def test_countries_are_grouped_by_rate(self):
+        self.assertEqual(ccyb_level_groups(CCYB, TODAY).splitlines(), [
+            "2% in force (1 countries): Poland",
+            "1.5% in force (1 countries): Croatia",
+            "0.75% in force (1 countries): Germany",
+        ])
+
+    def test_countries_are_split_by_credit_gap(self):
+        df = CCYB.assign(credit_gap=CCYB["credit_gap"].where(CCYB["iso2"] != "PL", -4.0))
+        positive, zero, negative, lowest = ccyb_gap_groups(df, TODAY).splitlines()
+        self.assertIn("Germany gap 3.0, CCyB 0.75%", positive)
+        self.assertTrue(zero.endswith("none"))
+        self.assertTrue(lowest.startswith("Three lowest gaps: Poland -4.0;"))
+        self.assertEqual(negative, "Negative gap (1 countries): Poland gap -4.0, CCyB 2%")
+
+    def test_news_line_names_publisher_and_one_date(self):
+        line = news_facts(pd.DataFrame([{
+            "TITLE": "The EBA proposes simplifications", "SOURCE": "www.eba.europa.eu", "DATE": "2026-06-16",
+            "SUMMARY": "Jun 15, 2026 ... To combine the buffers"}]))
+        self.assertIn("Publisher: European Banking Authority (EBA). Published: 2026-06-16.", line)
+        self.assertIn("Text: To combine the buffers", line)
+        self.assertNotIn("Jun 15", line)
+        self.assertEqual(news_facts(pd.DataFrame()), "")
 
     def test_osii_rates_are_percent(self):
         table = osii_by_country_table(pd.DataFrame({"country": ["Austria"] * 2, "rate_numeric": [0.0175, 0.01]}))

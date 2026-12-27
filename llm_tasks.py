@@ -16,7 +16,7 @@ COUNT_RULES = (
 EVIDENCE_RULES = (
     " Use ONLY the DATA below for every figure, country, date and reason. Name a reason, objective or risk only if DATA "
     "states it. Do not infer why a country acted or how it views risk. A high rate is not an increase: call something "
-    "raised, lowered or introduced only if DATA shows that change with its date."
+    "raised, lowered or introduced only if DATA shows that change with its date. Do not mention what DATA leaves out."
 )
 NO_DATA = "No numeric data available."
 
@@ -34,6 +34,7 @@ class LLMTask:
 def build_chart_tasks(
     *,
     ccyb_levels_str: str,
+    ccyb_gap_str: str,
     ccyb_changes_str: str,
     ccyb_decisions_str: str,
     active_syrb_str: str,
@@ -72,9 +73,9 @@ def build_chart_tasks(
         LLMTask(
             id="risk_analysis_text",
             img="risk_plot",
-            data=ccyb_levels_str,
-            temp=0.3,
-            prompt="Compare each country's credit-to-GDP gap with its CCyB rate in force: which countries have a positive gap, which have a high CCyB despite a negative gap, and which stand out. Do not judge whether a rate is right. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
+            data=ccyb_gap_str,
+            temp=0.0,
+            prompt="Compare each country's credit-to-GDP gap with its CCyB rate in force: name the countries with a positive gap and their CCyB rates, those with a CCyB of 2% or more despite a negative gap, and the three lowest gaps listed at the end of DATA. Do not judge whether a rate is right. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="ccyb_decisions_analysis",
@@ -153,8 +154,10 @@ def build_news_task(news_str: str) -> LLMTask:
     return LLMTask(
         id="news_summary",
         data=news_str,
-        temp=0.2,
-        prompt="Summarize the most important macroprudential news in these search results. Write ONE paragraph of 4-5 sentences." + EVIDENCE_RULES,
+        temp=0.0,
+        prompt="Summarize the most important macroprudential news in these search results. Each line starts with the "
+        "publisher and the publication date. Give each article its own sentence, name its publisher, and never say that one publisher supports or answers another. Skip pages that only define a term. Titles and texts ending in ... are cut off: do not guess the missing part. The date says when the text "
+        "was published; never present it as a deadline or as the date of a measure. Write ONE paragraph of 4-5 sentences." + EVIDENCE_RULES,
     )
 
 
