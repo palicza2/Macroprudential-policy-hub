@@ -71,44 +71,77 @@ def extract_rate(text):
     return max(valid_rates) if valid_rates else 0.0
 
 
-def ccyb_change_only_points(ccyb_df: pd.DataFrame) -> pd.DataFrame:
+def ccyb_schedule(ccyb_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Reduce CCyB dataframe to change-only points per country: keep the first date
-    and then only rows where the rate actually changes. Between these points the
-    buffer is assumed to remain unchanged (step behaviour; e.g. COVID releases
-    to 0% and subsequent re-activations are preserved).
-    Expects columns: country (or iso2), date, rate.
+    Every CCyB rate that took effect, or will, one row per country and start date.
+
+    `date` is the day a rate starts to apply, often a year after `decision_date`.
+    Decisions are read in the order they were taken, because a later one cancels
+    whatever had not started yet: most increases announced in 2019 never applied.
+    Confirmations repeat a rate already listed, so they add nothing. The database can hold
+    only the confirmation of a rate; then it stands in for the original decision.
     """
-    if ccyb_df is None or ccyb_df.empty or "rate" not in ccyb_df.columns:
+    if ccyb_df is None or ccyb_df.empty or not {"date", "rate"} <= set(ccyb_df.columns):
         return pd.DataFrame()
     df = ccyb_df.copy()
-    date_col = "decision_date" if "decision_date" in df.columns else "date"
-    if date_col not in df.columns:
-        date_col = "date"
-    df["_dt"] = pd.to_datetime(df[date_col], errors="coerce")
-    df = df.dropna(subset=["_dt"])
-    country_col = "country" if "country" in df.columns else "iso2"
-    if country_col not in df.columns:
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["rate"] = pd.to_numeric(df["rate"], errors="coerce")
+    df = df.dropna(subset=["date", "rate"])
+    df["_decided"] = pd.to_datetime(df["decision_date"], errors="coerce") if "decision_date" in df.columns else df["date"]
+    df["_decided"] = df["_decided"].fillna(df["date"])
+    if "status" in df.columns:
+        df["_confirms"] = df["status"].astype(str).str.contains("confirm", case=False)
+    else:
+        df["_confirms"] = False
+    key = "country" if "country" in df.columns else "iso2"
+    kept = []
+    for _, group in df.sort_values(["_decided", "date"], kind="stable").groupby(key):
+        rows = []
+        for row in group.to_dict("records"):
+            applies = [r for r in rows if r["date"] <= row["date"]]
+            if row["_confirms"] and applies and applies[-1]["rate"] == row["rate"]:
+                continue
+            later = [r for r in rows if r["date"] > row["date"]] if row["_confirms"] else []
+            rows = [r for r in applies if r["date"] < row["date"]] + [row] + later
+        kept.extend(rows)
+    return pd.DataFrame(kept).drop(columns=["_decided", "_confirms"]).reset_index(drop=True)
+
+
+def ccyb_in_force(ccyb_df: pd.DataFrame, today=None) -> pd.DataFrame:
+    """
+    The CCyB rate that applies today, one row per country.
+
+    `credit_gap` comes from the newest decision, which is usually a later confirmation.
+    """
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
+    schedule = ccyb_schedule(ccyb_df)
+    if schedule.empty:
         return pd.DataFrame()
-    df["rate"] = pd.to_numeric(df["rate"], errors="coerce").fillna(0.0)
-    keep_cols = [c for c in [country_col, "date", "rate", "credit_gap", "iso2", "iso3"] if c in df.columns]
-    out = []
-    for _, group in df.groupby(country_col):
-        g = group.sort_values("_dt").reset_index(drop=True)
-        if g.empty:
-            continue
-        prev_rate = None
-        for _, row in g.iterrows():
-            r = float(row["rate"])
-            if prev_rate is None or r != prev_rate:
-                rec = {c: row[c] for c in keep_cols if c in row.index}
-                rec["date"] = row["_dt"]
-                rec["rate"] = r
-                if country_col not in rec:
-                    rec[country_col] = row[country_col]
-                out.append(rec)
-                prev_rate = r
-    if not out:
+    key = "country" if "country" in schedule.columns else "iso2"
+    now = schedule[schedule["date"] <= today].groupby(key).tail(1).reset_index(drop=True)
+    if {"credit_gap", "decision_date"} <= set(ccyb_df.columns):
+        newest = ccyb_df.assign(_decided=pd.to_datetime(ccyb_df["decision_date"], errors="coerce"))
+        newest = newest.sort_values(["_decided", "date"], kind="stable").groupby(key).tail(1)
+        now["credit_gap"] = now[key].map(newest.set_index(key)["credit_gap"])
+    return now
+
+
+def ccyb_announced(ccyb_df: pd.DataFrame, today=None) -> pd.DataFrame:
+    """CCyB rates that are decided but do not apply yet."""
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
+    schedule = ccyb_schedule(ccyb_df)
+    return schedule[schedule["date"] > today].reset_index(drop=True) if not schedule.empty else schedule
+
+
+def ccyb_change_only_points(ccyb_df: pd.DataFrame) -> pd.DataFrame:
+    """
+    The dates on which each country's CCyB rate changed, by the day it took effect.
+    Between these points the rate stays the same (step behaviour).
+    """
+    schedule = ccyb_schedule(ccyb_df)
+    if schedule.empty:
         return pd.DataFrame()
-    result = pd.DataFrame(out)
-    return result
+    key = "country" if "country" in schedule.columns else "iso2"
+    changed = schedule["rate"] != schedule.groupby(key)["rate"].shift()
+    cols = [c for c in ["country", "date", "rate", "credit_gap", "iso2", "iso3"] if c in schedule.columns]
+    return schedule.loc[changed, cols].reset_index(drop=True)

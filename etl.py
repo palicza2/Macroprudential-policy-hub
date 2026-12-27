@@ -4,6 +4,7 @@ import logging
 import re
 from pathlib import Path
 from utils import clean_columns, find_header_row, extract_rate, ensure_dirs, download_file_safely
+from utils.dataframe import ccyb_in_force, ccyb_schedule
 from config import FILES
 
 logger = logging.getLogger(__name__)
@@ -508,7 +509,8 @@ class ETLPipeline:
         today = pd.Timestamp.now().normalize()
 
         if not ccyb_df.empty:
-            pivot = ccyb_df.pivot_table(index='date', columns='country', values='rate', aggfunc='last')
+            # Announcements that were cancelled before they started must not count
+            pivot = ccyb_schedule(ccyb_df).pivot_table(index='date', columns='country', values='rate', aggfunc='last')
             full_idx = pd.date_range(start=pivot.index.min(), end=today, freq='D')
             pivot_filled = pivot.reindex(full_idx).ffill().fillna(0)
             counts = (pivot_filled > 0.0001).sum(axis=1)
@@ -600,6 +602,10 @@ class ETLPipeline:
         df.to_parquet(path)
 
     @staticmethod
+    def _ccyb_rates(df: pd.DataFrame) -> dict:
+        return dict(zip(df["country"], df["rate"])) if not df.empty else {}
+
+    @staticmethod
     def _get_latest(df: pd.DataFrame) -> pd.DataFrame:
         if df is None or df.empty:
             return pd.DataFrame()
@@ -665,12 +671,16 @@ class ETLPipeline:
         syrb_df = self._read_parquet(FILES["syrb_processed"])
         bbm_df = self._read_parquet(FILES["bbm_processed"])
         osii_df = self._read_parquet(FILES["osii_processed"])
-        latest_ccyb = self._read_parquet(FILES["latest_ccyb"])
+        stored_ccyb = self._read_parquet(FILES["latest_ccyb"])
+        # An announced rate can start without any change in the Excel file
+        latest_ccyb = ccyb_in_force(ccyb_df)
+        new_rates = self._ccyb_rates(latest_ccyb) != self._ccyb_rates(stored_ccyb)
+        if new_rates:
+            logger.info("   -> CCyB rates in force changed since the last run")
+            self._write_parquet(latest_ccyb, FILES["latest_ccyb"])
         latest_syrb = self._read_parquet(FILES["latest_syrb"])
         latest_bbm = self._read_parquet(FILES["latest_bbm"])
         latest_osii = self._read_parquet(FILES["latest_osii"])
-        if latest_ccyb.empty:
-            latest_ccyb = self._get_latest(ccyb_df)
         if latest_syrb.empty:
             latest_syrb = self._get_latest(syrb_df)
         if latest_bbm.empty and not bbm_df.empty:
@@ -680,7 +690,7 @@ class ETLPipeline:
         agg_trend = self._read_parquet(FILES["trend_ccyb"])
         syrb_trend = self._read_parquet(FILES["trend_syrb"])
         bbm_trend = self._read_parquet(FILES["trend_bbm"])
-        if agg_trend.empty or syrb_trend.empty or bbm_trend.empty:
+        if new_rates or agg_trend.empty or syrb_trend.empty or bbm_trend.empty:
             agg_trend, syrb_trend, bbm_trend = self.calculate_trends(ccyb_df, syrb_df, bbm_df)
         return {
             "ccyb_df": ccyb_df,
@@ -745,7 +755,7 @@ class ETLPipeline:
 
         agg_trend, syrb_trend, bbm_trend = self.calculate_trends(ccyb_df, syrb_df, bbm_df)
         latest_syrb = self._get_latest(syrb_df)
-        latest_ccyb = self._get_latest(ccyb_df)
+        latest_ccyb = ccyb_in_force(ccyb_df)
         latest_bbm = (
             bbm_df[bbm_df["active_status"] == "Active"].reset_index(drop=True)
             if not bbm_df.empty

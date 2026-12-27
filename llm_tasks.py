@@ -1,16 +1,24 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Dict, List, Optional
 
-from prompts import SYSTEM_CONTEXT_LAST_12M
+from prompts import SYSTEM_CONTEXT_LAST_12M, current_month_note
 
 
 COUNT_RULES = (
-    "The DATA table counts countries at each month's end. Use ONLY the DATA table: give the first and "
-    "latest count and the months in which it changed. Do not guess at reasons, objectives or risks, and "
+    "DATA counts countries at the end of each month. Use ONLY DATA: give the first and "
+    "latest count, whether it rose, fell or stayed the same between them, and the months in which it changed. Do not guess at reasons, objectives or risks, and "
     "do not name countries. Start with a strong topic sentence. Write ONE paragraph of 3-4 sentences."
 )
+
+# Added to every comment on a chart or table.
+EVIDENCE_RULES = (
+    " Use ONLY the DATA below for every figure, country, date and reason. Name a reason, objective or risk only if DATA "
+    "states it. Do not infer why a country acted or how it views risk. A high rate is not an increase: call something "
+    "raised, lowered or introduced only if DATA shows that change with its date."
+)
+NO_DATA = "No numeric data available."
 
 
 @dataclass(frozen=True)
@@ -25,53 +33,54 @@ class LLMTask:
 
 def build_chart_tasks(
     *,
-    latest_ccyb_str: str,
+    ccyb_levels_str: str,
+    ccyb_changes_str: str,
     ccyb_decisions_str: str,
     active_syrb_str: str,
     syrb_decisions_str: str,
     active_bbm_str: str,
     bbm_decisions_str: str,
     ltv_table_str: str,
-    news_str: str,
     capital_overall_str: str = "",
+    ccyb_trend_str: str = "",
     syrb_in_force_str: str = "",
     syrb_trend_str: str = "",
     bbm_trend_str: str = "",
 ) -> List[LLMTask]:
-    return [
+    tasks = [
         LLMTask(
             id="ccyb_diffusion_analysis",
             img="ccyb_diffusion",
-            data=latest_ccyb_str,
+            data=f"{ccyb_trend_str}\n\n{ccyb_changes_str}",
             temp=0.2,
-            prompt="Analyze CCyB adoption over the last 12 months. Emphasize country objectives and risks addressed (e.g., credit growth, property markets). Avoid tool descriptions. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Describe how many European countries have a countercyclical capital buffer (CCyB) above zero, how that count changed over the last 12 months, and which countries changed their rate. Start with a strong topic sentence. Write ONE paragraph of 4-5 sentences.",
         ),
         LLMTask(
             id="ccyb_history_analysis",
             img="ccyb_timeseries",
-            data=latest_ccyb_str,
+            data=ccyb_changes_str,
             temp=0.2,
-            prompt="Highlight key CCyB changes in the last 12 months. Emphasize where objectives shifted and what risks authorities cite. Avoid explaining the CCyB mechanism. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Describe the CCyB rate changes that took effect in the last 12 months, then the announced rates that do not apply yet. Start with a strong topic sentence. Write ONE paragraph of 4-6 sentences.",
         ),
         LLMTask(
             id="ccyb_level_analysis",
             img="cross_section_bar",
-            data=latest_ccyb_str,
+            data=ccyb_levels_str,
             temp=0.3,
-            prompt="Compare current CCyB levels with emphasis on the last 12 months of changes. Focus on country goals and risks being targeted; avoid general tool descriptions. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Compare the CCyB rates in force today: the highest, the most common and the zero rates. Start with a strong topic sentence. Write ONE paragraph of 4-6 sentences.",
         ),
         LLMTask(
             id="risk_analysis_text",
             img="risk_plot",
-            data=latest_ccyb_str,
+            data=ccyb_levels_str,
             temp=0.3,
-            prompt="Interpret Credit Gap vs CCyB with a focus on the last 12 months. Emphasize risk signals and policy objectives across countries; avoid explaining mechanisms. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Compare each country's credit-to-GDP gap with its CCyB rate in force: which countries have a positive gap, which have a high CCyB despite a negative gap, and which stand out. Do not judge whether a rate is right. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="ccyb_decisions_analysis",
             data=ccyb_decisions_str,
             temp=0.2,
-            prompt="Summarize CCyB decisions from the last 12 months. Emphasize the risks cited and policy objectives; avoid tool explanations. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Summarize the latest CCyB decisions. ANNOUNCEMENT is the decision date and IMPLEMENTATION the day the rate starts to apply. Follow the APPLIES column: for rates that do not apply yet, write 'announced', never 'raised'. Use the JUSTIFICATION column for the risks the authorities cite. Group similar countries instead of listing every one. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="syrb_trend_analysis",
@@ -90,20 +99,20 @@ def build_chart_tasks(
         LLMTask(
             id="syrb_active_analysis",
             data=active_syrb_str,
-            temp=0.3,
-            prompt="Analyze active SyRB measures from the last 12 months. Emphasize country objectives and risks cited; avoid tool explanations. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            temp=0.1,
+            prompt="Summarize the SyRB measures in force: which countries cover all exposures, which cover a sector, at what rates, and the main risks named in DETAILS. Give each country its own rate exactly as listed and leave out dates. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="syrb_decisions_analysis",
             data=syrb_decisions_str,
             temp=0.2,
-            prompt="Summarize SyRB decisions from the last 12 months. Emphasize risks addressed and policy objectives; avoid mechanism descriptions. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Summarize the SyRB changes of the last 12 months in date order, naming countries, exposures, rates and dates. If the ESRB status is 'Not active', say the buffer does not apply from that date. Start with a strong topic sentence. Write ONE paragraph of 4-6 sentences.",
         ),
         LLMTask(
             id="bbm_analysis",
             data=active_bbm_str,
             temp=0.3,
-            prompt="Analyze borrower-based measures with focus on the last 12 months. Emphasize country objectives and risks (e.g., housing credit risks), not tool mechanics. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Describe the borrower-based measures in force: which types are most common and which countries combine several. Give a date only if DATA lists it. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="bbm_diffusion_analysis",
@@ -116,19 +125,13 @@ def build_chart_tasks(
             id="bbm_decisions_analysis",
             data=bbm_decisions_str,
             temp=0.2,
-            prompt="Summarize borrower-based measure decisions from the last 12 months. Emphasize objectives and risks cited; avoid mechanism descriptions. Start with a strong topic sentence. Write ONE paragraph of 6-7 sentences.",
+            prompt="Summarize the latest borrower-based measure decisions, naming countries and dates. A status of 'Not active' means the measure does not apply. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="ltv_analysis",
             data=ltv_table_str,
             temp=0.2,
-            prompt="Analyze LTV limits grouped by FTB/owner-occupied vs subsequent buyer/buy-to-let, plus other differentiations (e.g. green). Focus on the last 12 months, objectives and risks; avoid mechanism explanations. Write ONE paragraph of 4-5 sentences.",
-        ),
-        LLMTask(
-            id="news_summary",
-            data=news_str,
-            temp=0.2,
-            prompt="Summarize the most important macroprudential news from the last 12 months. Focus on objectives and risks cited. Write ONE paragraph of 4-5 sentences.",
+            prompt="Compare LTV limits for first-time buyers and owner-occupiers with those for subsequent buyers and buy-to-let, plus other differences such as green loans. Write ONE paragraph of 4-5 sentences.",
         ),
         LLMTask(
             id="capital_overall_analysis",
@@ -136,13 +139,23 @@ def build_chart_tasks(
             data=capital_overall_str,
             temp=0.25,
             prompt=(
-                "Analyze the overall capital buffer requirement by country based on the stacked components (CCoB, CCyB, GSII/O-SII, SyRB, sSyRB). "
-                "Focus on differences across countries and what objectives/risks they reflect in the last 12 months; avoid explaining tool mechanics. "
-                "Be specific and reference country patterns (high/low, concentration in specific components). "
-                "Write ONE paragraph of 6-7 sentences."
+                "Compare the capital buffer stacks of the countries: CCoB, CCyB, GSII/O-SII, SyRB and sSyRB in %, with their TOTAL. "
+                "The table shows today's rates, so say nothing about changes over time. TOTAL adds the highest rate of each buffer, "
+                "so it is an upper bound: sectoral buffers (sSyRB) apply only to some exposures. "
+                "Name the highest and lowest totals; when you explain a total, give every component above zero. Write ONE paragraph of 5-6 sentences."
             ),
         ),
     ]
+    return [replace(t, prompt=f"{t.prompt}{EVIDENCE_RULES} {current_month_note()}") for t in tasks]
+
+
+def build_news_task(news_str: str) -> LLMTask:
+    return LLMTask(
+        id="news_summary",
+        data=news_str,
+        temp=0.2,
+        prompt="Summarize the most important macroprudential news in these search results. Write ONE paragraph of 4-5 sentences." + EVIDENCE_RULES,
+    )
 
 
 def build_osii_analysis_task(osii_data_str: str) -> LLMTask:
@@ -152,16 +165,15 @@ def build_osii_analysis_task(osii_data_str: str) -> LLMTask:
         data=osii_data_str,
         temp=0.3,
         prompt=(
-            "Analyze OSII/GSII buffer rates by country and bank with focus on the last 12 months. "
-            "Emphasize country patterns, bank-level differences, and what objectives/risks these buffers address; avoid explaining tool mechanics. "
-            "Be specific about which countries have higher/lower rates and notable bank-level variations. "
-            "Write ONE paragraph of 6-7 sentences."
+            "Compare the capital buffers for systemically important banks (O-SII and G-SII) by country: the highest and lowest "
+            "top rates and the number of banks covered. The table shows today's rates, so say nothing about changes over time. "
+            "Write ONE paragraph of 4-5 sentences." + EVIDENCE_RULES
         ),
     )
 
 
-def build_section_tasks(results: Dict[str, str]) -> List[LLMTask]:
-    sys_ctx = SYSTEM_CONTEXT_LAST_12M
+def build_section_tasks(results: Dict[str, str], ccyb_changes_str: str = "", syrb_changes_str: str = "", bbm_changes_str: str = "") -> List[LLMTask]:
+    sys_ctx = SYSTEM_CONTEXT_LAST_12M + current_month_note()
     return [
         LLMTask(
             id="ccyb_section_summary",
@@ -169,6 +181,8 @@ def build_section_tasks(results: Dict[str, str]) -> List[LLMTask]:
             clean_global=True,
             prompt=f"""{sys_ctx}
 TASK: Write a SPECIFIC high-level summary of the CCyB section focused on the last 12 months.
+FACTS (they win over any other input):
+{ccyb_changes_str}
 INPUTS (Context from charts):
 - Adoption Trends: {results.get('ccyb_diffusion_analysis')}
 - Current Levels: {results.get('ccyb_level_analysis')}
@@ -176,7 +190,7 @@ INPUTS (Context from charts):
 - Decisions: {results.get('ccyb_decisions_analysis')}
 
 STRUCTURE: 1-2 bullet points (HTML <li> tags).
-REQUIREMENT: Be analytical. Emphasize country objectives and the risks being addressed. Avoid tool descriptions or mechanism explanations.
+REQUIREMENT: Name the countries that changed their rate, and list every announced rate with its own start date. Avoid tool descriptions or mechanism explanations.
 """,
         ),
         LLMTask(
@@ -184,7 +198,9 @@ REQUIREMENT: Be analytical. Emphasize country objectives and the risks being add
             temp=0.3,
             clean_global=True,
             prompt=f"""{sys_ctx}
-TASK: Write a SPECIFIC high-level summary of the SyRB section focused on the last 12 months.
+TASK: Write a SPECIFIC high-level summary of the SyRB section: the buffers in force and dated changes in the last 12 months.
+FACTS (they win over any other input):
+{syrb_changes_str}
 INPUTS (Context from charts):
 - Usage Trends: {results.get('syrb_trend_analysis')}
 - Sectoral Focus: {results.get('syrb_sectoral_analysis')}
@@ -192,7 +208,7 @@ INPUTS (Context from charts):
 - Recent Decisions: {results.get('syrb_decisions_analysis')}
 
 STRUCTURE: 1-2 bullet points (HTML <li> tags).
-REQUIREMENT: Be analytical. Emphasize objectives and targeted risks (e.g., sectoral exposures). Avoid tool descriptions or mechanism explanations.
+REQUIREMENT: Be specific about countries and rates. Avoid tool descriptions or mechanism explanations.
 """,
         ),
         LLMTask(
@@ -200,12 +216,16 @@ REQUIREMENT: Be analytical. Emphasize objectives and targeted risks (e.g., secto
             temp=0.3,
             clean_global=True,
             prompt=f"""{sys_ctx}
-TASK: Write a SPECIFIC high-level summary of the Borrower-Based Measures (BBM) section focused on the last 12 months.
+TASK: Write a SPECIFIC high-level summary of the Borrower-Based Measures (BBM) section.
+FACTS (they win over any other input):
+{bbm_changes_str}
 INPUTS (Context from analysis):
 - Active BBM Analysis: {results.get('bbm_analysis')}
+- Adoption Trend: {results.get('bbm_diffusion_analysis')}
+- Recent Decisions: {results.get('bbm_decisions_analysis')}
 
 STRUCTURE: 1-2 bullet points (HTML <li> tags).
-REQUIREMENT: Be analytical. Emphasize objectives and risks (housing leverage, affordability, credit quality). Avoid tool descriptions or mechanism explanations.
+REQUIREMENT: Be specific about countries and rates. Avoid tool descriptions or mechanism explanations.
 """,
         ),
         LLMTask(
@@ -213,27 +233,32 @@ REQUIREMENT: Be analytical. Emphasize objectives and risks (housing leverage, af
             temp=0.3,
             clean_global=True,
             prompt=f"""{sys_ctx}
-TASK: Write a SPECIFIC high-level summary of the Capital Overall section focused on the last 12 months.
+TASK: Write a SPECIFIC high-level summary of the Capital Overall section, which shows today's rates.
 INPUTS:
 - Overall Capital Buffer Analysis: {results.get('capital_overall_analysis')}
 
 STRUCTURE: 1-2 bullet points (HTML <li> tags).
-REQUIREMENT: Be analytical. Emphasize objectives and risks signaled by higher/lower buffer requirements. Avoid tool descriptions or mechanism explanations.
+REQUIREMENT: Be specific about countries and rates. Avoid tool descriptions or mechanism explanations.
 """,
         ),
     ]
 
 
-def build_global_task(results: Dict[str, str]) -> LLMTask:
-    sys_ctx = SYSTEM_CONTEXT_LAST_12M
+def build_global_task(results: Dict[str, str], ccyb_changes_str: str = "", syrb_changes_str: str = "", bbm_changes_str: str = "") -> LLMTask:
+    sys_ctx = SYSTEM_CONTEXT_LAST_12M + current_month_note()
     return LLMTask(
         id="executive_summary",
-        temp=0.5,
+        temp=0.2,
         clean_global=True,
         prompt=f"""{sys_ctx}
-TASK: Write a comprehensive Global Executive Summary focused on the last 12 months.
-STRUCTURE: 4-5 paragraphs, each 5-6 sentences long. Each paragraph must start with a <b>bold topic sentence</b>.
-CONTENT: Synthesize the findings. Emphasize country objectives and the risks being addressed, and how recent trends shifted the overall stance. Avoid explaining tool mechanics.
+TASK: Write a comprehensive Global Executive Summary: what applies today and what changed in the last 12 months.
+STRUCTURE: 4 paragraphs (CCyB, SyRB, borrower-based measures, capital buffers), each 3-5 sentences long. Each paragraph must start with a <b>bold topic sentence</b>.
+CONTENT: Lead with countries, rates and dates. List every announced CCyB rate with its own start date. The last paragraph covers today's levels only, so say nothing there about changes; if you explain a total, name every component. Avoid explaining tool mechanics.
+
+FACTS (they win over any other input):
+{ccyb_changes_str}
+{syrb_changes_str}
+{bbm_changes_str}
 
 INPUTS:
 CCyB Overview: {results.get('ccyb_section_summary')}

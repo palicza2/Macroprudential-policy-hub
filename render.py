@@ -147,6 +147,7 @@ def render_report(
     osii_table_html: str = "",
     all_sii_table_html: str = "",
     osii_by_country: Dict = None,
+    ccyb_note: str = "",
     supabase_url: str = "",
     supabase_key: str = "",
     reuse_plots: bool = False,
@@ -220,6 +221,7 @@ def render_report(
         osii_table_html=osii_table_html,
         all_sii_table_html=all_sii_table_html,
         osii_by_country_json=osii_by_country_json,
+        ccyb_note=ccyb_note,
         supabase_url=supabase_url,
         supabase_key=supabase_key,
     )

@@ -31,6 +31,7 @@ PARSER_RELATIVE = (
 VIZ_RELATIVE = (
     "visualizer.py",
     "syrb.py",
+    "utils/dataframe.py",
 )
 
 LLM_RELATIVE = (
@@ -41,6 +42,7 @@ LLM_RELATIVE = (
     "pipeline/serializers/llm_formatter.py",
     "pipeline/stages/profile_stage.py",
     "ccyb.py",
+    "utils/dataframe.py",
     "syrb.py",
     "country_profiles/profile_generator.py",
     "country_profiles/data_aggregators.py",

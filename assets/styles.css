@@ -2216,3 +2216,9 @@ h2::before {
 .reciprocation-dot-na { background: #94a3b8; }
 .reciprocation-legend { margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); }
 .reciprocation-legend .reciprocation-dot { margin-right: 2px; vertical-align: middle; }
+
+.data-note {
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 0.9rem;
+}

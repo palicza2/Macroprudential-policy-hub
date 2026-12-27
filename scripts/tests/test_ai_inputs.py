@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import llm_runner
-from llm_analysis import month_end_table
+from llm_analysis import capital_facts, ccyb_decisions_table, month_end_facts
 from llm_tasks import LLMTask, build_chart_tasks
 from pipeline.serializers.llm_formatter import denies_active_syrb, format_profile_for_llm, has_profile_data
 from syrb import syrb_in_force
@@ -81,11 +81,21 @@ class ChartCommentTests(unittest.TestCase):
             self.assertEqual(llm_runner.run_tasks(analyzer=analyzer, tasks=tasks, plot_paths={}), {"a": "new", "b": "old"})
             cache.set.assert_not_called()
 
-    def test_month_end_table(self):
-        df = pd.DataFrame({"date": pd.date_range("2026-01-01", "2026-03-10"), "n": range(69)})
-        table = month_end_table(df, months=2)
-        self.assertNotIn("2026-01", table)
-        self.assertRegex(table, r"2026-02\s*\|\s*58")
+    def test_month_end_facts(self):
+        dates = pd.date_range("2026-01-01", "2026-04-10")
+        df = pd.DataFrame({"date": dates, "n": [28 if d < pd.Timestamp("2026-03-15") else 27 for d in dates]})
+        facts = month_end_facts(df, months=3)
+        self.assertIn("28 countries at the end of 2026-02, 27 at the end of 2026-04 (fell)", facts)
+        self.assertIn("changed: 2026-03 from 28 to 27.", facts)
+
+    def test_capital_total_lists_every_part(self):
+        df = pd.DataFrame([{"ISO2": "LU", "CCoB": 2.5, "CCyB": 0.5, "GSII/O-SII": 1.0, "SyRB": 0.0, "sSyRB": 0.0, "TOTAL": 4.0}])
+        self.assertEqual(capital_facts(df), "LU: TOTAL 4% = CCoB 2.5% + CCyB 0.5% + GSII/O-SII 1%")
+
+    def test_later_ccyb_decision_is_marked(self):
+        table = ccyb_decisions_table(pd.DataFrame({"COUNTRY": ["PL", "HR"], "IMPLEMENTATION": ["2020-01-01", "2100-01-01"]}))
+        self.assertRegex(table, r"PL .*in force")
+        self.assertRegex(table, r"HR .*does not apply yet")
 
     def test_older_buffer_in_force_is_kept(self):
         df = pd.DataFrame({

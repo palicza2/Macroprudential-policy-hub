@@ -9,7 +9,13 @@ import pandas as pd
 from typing import Dict, List, Any, Optional
 from datetime import datetime, timedelta
 
-from utils.dataframe import ccyb_change_only_points, get_latest_quarter_end, is_in_force
+from utils.dataframe import (
+    ccyb_announced,
+    ccyb_change_only_points,
+    ccyb_in_force,
+    get_latest_quarter_end,
+    is_in_force,
+)
 from country_profiles.region_mapper import get_iso2
 from bbm.matrix_builder import get_active_bbm_for_country, RENAME_MAP
 
@@ -30,12 +36,17 @@ def get_current_status(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str,
     ccyb_df = data.get('ccyb_df')
     if ccyb_df is not None and not ccyb_df.empty:
         country_ccyb = ccyb_df[ccyb_df['country'] == country]
-        if not country_ccyb.empty:
-            latest = country_ccyb.sort_values('date').iloc[-1]
+        in_force = ccyb_in_force(country_ccyb)
+        if not in_force.empty:
+            latest = in_force.iloc[0]
             status['ccyb'] = {
                 'rate': float(latest.get('rate', 0)) if pd.notna(latest.get('rate')) else 0.0,
                 'date': latest.get('date'),
                 'status': 'Active' if latest.get('rate', 0) > 0 else 'Inactive',
+                'announced': [
+                    {'rate': float(row['rate']), 'date': row['date'].strftime('%Y-%m-%d')}
+                    for _, row in ccyb_announced(country_ccyb).iterrows()
+                ],
             }
     
     # SyRB - General és Sectoral (sSyRB) együtt
@@ -230,10 +241,8 @@ def get_recent_changes(country: str, data: Dict[str, pd.DataFrame], months: int 
     # CCyB változások
     ccyb_df = data.get('ccyb_df')
     if ccyb_df is not None and not ccyb_df.empty:
-        country_ccyb = ccyb_df[
-            (ccyb_df['country'] == country) &
-            (pd.to_datetime(ccyb_df['date'], errors='coerce') >= cutoff_date)
-        ].sort_values('date')
+        # Whole history: the first change in the window needs the rate before it
+        country_ccyb = ccyb_change_only_points(ccyb_df[ccyb_df['country'] == country])
         
         if len(country_ccyb) > 1:
             for i in range(1, len(country_ccyb)):
@@ -243,7 +252,7 @@ def get_recent_changes(country: str, data: Dict[str, pd.DataFrame], months: int 
                 prev_rate = float(prev.get('rate', 0)) if pd.notna(prev.get('rate')) else 0.0
                 curr_rate = float(curr.get('rate', 0)) if pd.notna(curr.get('rate')) else 0.0
                 
-                if prev_rate != curr_rate:
+                if prev_rate != curr_rate and cutoff_date <= curr['date'] <= datetime.now():
                     changes.append({
                         'date': curr.get('date'),
                         'type': 'CCyB',
@@ -305,9 +314,9 @@ def get_active_measures(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str
     # CCyB részletek - csak ha aktív (rate > 0)
     ccyb_df = data.get('ccyb_df')
     if ccyb_df is not None and not ccyb_df.empty:
-        country_ccyb = ccyb_df[ccyb_df['country'] == country].sort_values('date')
-        if not country_ccyb.empty:
-            latest = country_ccyb.iloc[-1]
+        in_force = ccyb_in_force(ccyb_df[ccyb_df['country'] == country])
+        if not in_force.empty:
+            latest = in_force.iloc[0]
             rate = float(latest.get('rate', 0)) if pd.notna(latest.get('rate')) else 0.0
             # Csak akkor adjuk vissza, ha aktív (rate > 0)
             if rate > 0:

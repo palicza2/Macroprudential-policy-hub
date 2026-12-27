@@ -5,7 +5,70 @@ from typing import Optional
 
 import pandas as pd
 
+from utils.dataframe import ccyb_announced, ccyb_change_only_points, ccyb_in_force
+
 logger = logging.getLogger(__name__)
+
+
+def ccyb_levels_table(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
+    """CCyB rates in force today, with the credit gap from the newest decision."""
+    df = ccyb_in_force(ccyb_df, today)
+    if df.empty:
+        return ""
+    df = df.sort_values(["rate", "country"], ascending=[False, True])
+    return pd.DataFrame({
+        "country": df["country"],
+        "CCyB in force (%)": df["rate"],
+        "in force since": df["date"].dt.strftime("%Y-%m-%d"),
+        "credit-to-GDP gap": df["credit_gap"] if "credit_gap" in df.columns else None,
+    }).to_markdown(index=False)
+
+
+def ccyb_changes_text(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
+    """
+    Which countries changed the CCyB in the last 12 months, and what is announced.
+
+    Written as complete lists with a count, so a text cannot turn a high rate into an increase.
+    """
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
+    points = ccyb_change_only_points(ccyb_df)
+    if points.empty:
+        return ""
+    points["before"] = points.groupby("country")["rate"].shift().fillna(0.0)
+    recent = points[
+        (points["date"] > today - pd.DateOffset(years=1)) & (points["date"] <= today)
+        & (points["rate"] != points["before"])
+    ].sort_values("date")
+
+    def describe(df):
+        return "; ".join(
+            f"{r.country} from {r.before:g}% to {r.rate:g}% on {r.date:%Y-%m-%d}" for r in df.itertuples()
+        ) or "none"
+
+    raised = recent[recent["rate"] > recent["before"]]
+    lowered = recent[recent["rate"] < recent["before"]]
+    total = points["country"].nunique()
+    text = (
+        f"CCyB increases that took effect in the last 12 months ({raised['country'].nunique()} of {total} countries): "
+        f"{describe(raised)}.\n"
+        f"CCyB decreases that took effect in the last 12 months ({lowered['country'].nunique()} of {total} countries): "
+        f"{describe(lowered)}.\n"
+        "All other countries left their rate unchanged.\n"
+    )
+    announced = ccyb_announced(ccyb_df, today).sort_values("date")
+    listed = "; ".join(f"{r.country} {r.rate:g}% from {r.date:%Y-%m-%d}" for r in announced.itertuples()) or "none"
+    return text + f"Announced CCyB rates that do NOT apply yet: {listed}."
+
+
+def ccyb_announced_note(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
+    """One sentence for the page, next to charts that show the rates in force."""
+    announced = ccyb_announced(ccyb_df, today)
+    if announced.empty:
+        return ""
+    listed = "; ".join(
+        f"{r.country} {r.rate:g}% from {r.date:%Y-%m-%d}" for r in announced.sort_values("date").itertuples()
+    )
+    return f"CCyB rates in force. Announced, not in force yet: {listed}."
 
 
 def prepare_ccyb_decisions(ccyb_full: Optional[pd.DataFrame], analyzer) -> pd.DataFrame:
@@ -121,7 +184,7 @@ def prepare_ccyb_decisions(ccyb_full: Optional[pd.DataFrame], analyzer) -> pd.Da
             "ISO2": "COUNTRY",
             "DECISION_DATE": "ANNOUNCEMENT",
             "DATE": "IMPLEMENTATION",
-            "RATE": "CURRENT_RATE",
+            "RATE": "NEW_RATE",
             "PREVIOUS_RATE": "PREVIOUS_RATE",
             "DECISION_TYPE": "DECISION",
             "RATE_CHANGE": "CHANGE",
