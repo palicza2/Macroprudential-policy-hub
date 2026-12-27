@@ -24,6 +24,37 @@ def syrb_in_force(syrb_df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def recent_entries_text(df: pd.DataFrame, name: str, describe, today=None) -> str:
+    """Complete list of ESRB entries dated in the last 12 months, so older ones are not called recent."""
+    if df is None or df.empty:
+        return ""
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
+    dates = pd.to_datetime(df["date"], errors="coerce")
+    recent = df[(dates > today - pd.DateOffset(years=1)) & (dates <= today)].assign(date=dates).sort_values("date")
+    listed = "; ".join(
+        f"{row['country']}, {describe(row)}: "
+        + ("applies from" if applies else "ESRB status 'Not active' from")
+        + f" {row['date']:%Y-%m-%d}"
+        for (_, row), applies in zip(recent.iterrows(), is_in_force(recent["status"]))
+    )
+    return (
+        f"{name} changes dated in the last 12 months, complete list: {listed or 'none'}. Everything else is older. "
+        "An entry may amend an older measure, so write 'applies from', not 'introduced'."
+    )
+
+
+def syrb_changes_text(syrb_df: Optional[pd.DataFrame], today=None) -> str:
+    def describe(row):
+        rate = f" of {row['rate_numeric']:g}%" if row["rate_numeric"] > 0 else ""
+        return f"{row['exposure_type']} buffer{rate}"
+
+    return recent_entries_text(syrb_df, "SyRB", describe, today)
+
+
+def bbm_changes_text(bbm_df: Optional[pd.DataFrame], today=None) -> str:
+    return recent_entries_text(bbm_df, "Borrower-based measure", lambda r: r["measure_type"], today)
+
+
 def prepare_syrb_tables(syrb_full: Optional[pd.DataFrame], analyzer) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Returns (active_syrb, syrb_decisions) formatted for rendering.
@@ -35,7 +66,8 @@ def prepare_syrb_tables(syrb_full: Optional[pd.DataFrame], analyzer) -> Tuple[pd
     cols_needed = ["date", "iso2", "syrb_type", "exposure_type", "rate_text", "description"]
 
     syrb_decisions = syrb_full.sort_values("date", ascending=False).head(10).copy()
-    syrb_decisions = syrb_decisions[[c for c in cols_needed if c in syrb_decisions.columns]]
+    # Status shows that a rate in this list may have ended
+    syrb_decisions = syrb_decisions[[c for c in cols_needed + ["status"] if c in syrb_decisions.columns]]
     if "date" in syrb_decisions.columns:
         syrb_decisions["date"] = pd.to_datetime(syrb_decisions["date"]).dt.strftime("%Y-%m-%d")
 

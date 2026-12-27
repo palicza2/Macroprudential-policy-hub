@@ -10,7 +10,8 @@ PROFILE_INSTRUCTION = (
     "State every rate exactly as given. A general SyRB of 0% does not mean there is no SyRB: "
     "if a sectoral SyRB is listed, name it and its rate. Do not guess why an authority acted or "
     "did not act, and do not compare with other countries. Everything under Current Status is in "
-    "force today, so use the present tense. Use the names of the buffers as written below."
+    "force today, so use the present tense. If a CCyB rate is announced, say when it starts and that it "
+    "does not apply yet. Use the names of the buffers as written below."
 )
 
 MEASURE_NAMES = {"Stress T.": "stress test", "Flexibility": "flexibility quota"}
@@ -79,6 +80,11 @@ def format_profile_for_llm(profile_data):
     if status.get('total_capital'):
         text += f"- Total Capital: {status['total_capital'].get('total', 0)}%\n"
     
+    announced = (status.get('ccyb') or {}).get('announced') or []
+    if announced:
+        text += "\nAnnounced, NOT in force yet:\n"
+        text += "".join(f"- CCyB of {_rate(a['rate'])} from {a['date']}\n" for a in announced)
+
     inst = profile_data.get('institutional_setup')
     if inst and isinstance(inst, dict):
         text += "\nInstitutional Setup:\n"

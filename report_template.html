@@ -159,10 +159,12 @@
             <h1 id="news-section" class="section-title">Latest Macroprudential News</h1>
             <div class="news-layout">
                 <div class="news-main">
+                    {% if analyses['news_summary'] %}
                     <div class="card">
                         <div class="card-title">Highlights Summary</div>
                         <div class="ai-box">{{ analyses['news_summary'] }}</div>
                     </div>
+                    {% endif %}
                     {{ news_feed_html | safe }}
                 </div>
                 <aside class="news-sidebar">
@@ -244,6 +246,7 @@
 
         <div class="card">
             <div class="card-title">Geographic & Comparative View</div>
+            {% if ccyb_note %}<p class="data-note">{{ ccyb_note }}</p>{% endif %}
             <div class="grid-2">
                 <div>
                     <h3 class="subtle-title">Map View</h3>
@@ -377,6 +380,7 @@
         <h2 id="capital-stack-section" style="margin-top:40px;">Capital stack</h2>
         <div class="card">
             <div class="card-title">Capital Buffer Stack</div>
+            {% if ccyb_note %}<p class="data-note">{{ ccyb_note }}</p>{% endif %}
             <div class="grid-2">
                 <div>
                     {% if plot_files.get('capital_overall_buffers') %}

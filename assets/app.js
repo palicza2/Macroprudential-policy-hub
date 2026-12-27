@@ -585,6 +585,13 @@ async function loadCountryProfile(country, profileData) {
     renderComparison(profileData.comparison || {});
 }
 
+// Rates that are decided but do not apply yet
+function announcedCCyB(ccyb) {
+    return ((ccyb && ccyb.announced) || []).map(function(a) {
+        return '<div class="syrb-item-line">Announced: ' + a.rate.toFixed(2) + '% from ' + a.date + '</div>';
+    }).join('');
+}
+
 function renderCurrentStatus(status) {
     var grid = document.getElementById('key-measures-grid');
     if (!grid) return;
@@ -598,7 +605,8 @@ function renderCurrentStatus(status) {
         description: 'Countercyclical Capital Buffer',
         rate: status.ccyb?.rate || 0,
         status: status.ccyb?.status || 'Inactive',
-        color: '#3b82f6'
+        color: '#3b82f6',
+        customContent: announcedCCyB(status.ccyb)
     });
     grid.appendChild(ccybCard);
     

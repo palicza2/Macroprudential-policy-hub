@@ -190,6 +190,29 @@ async function fetchCCyBTrend(limit = 30) {
 }
 
 /**
+ * CCyB rates that took effect or will, in date order. Same rule as ccyb_schedule in utils/dataframe.py:
+ * a later decision cancels rates that had not started, and a confirmation adds nothing new.
+ */
+function ccybSchedule(decisions) {
+    let rows = [];
+    (decisions || [])
+        .filter(function(d) { return d.rate != null && d.effective_date; })
+        .sort(function(a, b) {
+            return (a.decision_date || a.effective_date).localeCompare(b.decision_date || b.effective_date) ||
+                a.effective_date.localeCompare(b.effective_date);
+        })
+        .forEach(function(d) {
+            const confirms = /confirm/i.test(d.status || '');
+            const applies = rows.filter(function(r) { return r.effective_date <= d.effective_date; });
+            const last = applies[applies.length - 1];
+            if (confirms && last && Number(last.rate) === Number(d.rate)) return;
+            const later = confirms ? rows.filter(function(r) { return r.effective_date > d.effective_date; }) : [];
+            rows = applies.filter(function(r) { return r.effective_date < d.effective_date; }).concat([d], later);
+        });
+    return rows;
+}
+
+/**
  * Fetch complete country profile from Supabase
  * @param {string} countryIso2 - ISO2 country code
  * @returns {Promise<Object>} Country profile data
@@ -207,9 +230,8 @@ async function fetchCountryProfile(countryIso2) {
         
         // Fetch all data in parallel (using Materialized Views for snapshots)
         const instFetch = fetchFromSupabase('institutional_setup', { filter: { country_iso2: countryIso2 }, limit: 1 }).catch(() => []);
-        const [country, ccybSnapshot, syrbSnapshot, osiiSnapshot, ccybDecisions, syrbMeasures, bbmMeasures, instResult] = await Promise.all([
+        const [country, syrbSnapshot, osiiSnapshot, ccybDecisions, syrbMeasures, bbmMeasures, instResult] = await Promise.all([
             fetchFromSupabase('countries', { filter: { iso2: countryIso2 }, limit: 1 }),
-            fetchFromSupabase('mv_latest_ccyb_snapshot', { filter: { country_iso2: countryIso2 }, limit: 1 }),
             fetchFromSupabase('mv_latest_syrb_snapshot', { filter: { country_iso2: countryIso2 }, limit: 1 }),
             fetchFromSupabase('mv_latest_osii_snapshot', { filter: { country_iso2: countryIso2 }, limit: 1 }),
             fetchFromSupabase('ccyb_decisions', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc' }),
@@ -225,7 +247,13 @@ async function fetchCountryProfile(countryIso2) {
         const countryInfo = country[0];
         const countryName = countryInfo.country_name || countryInfo.name || '';
         
-        const ccyb_snap = ccybSnapshot && ccybSnapshot.length > 0 ? ccybSnapshot[0] : null;
+        // The snapshot view holds the newest rate, which may start next year.
+        const today = new Date().toISOString().slice(0, 10);
+        const schedule = ccybSchedule(ccybDecisions);
+        const ccyb_snap = schedule.filter(function(d) { return d.effective_date <= today; }).pop() || null;
+        const ccybAnnounced = schedule.filter(function(d) { return d.effective_date > today; }).map(function(d) {
+            return { rate: parseFloat(d.rate) || 0, date: d.effective_date };
+        });
         const syrb_snap = syrbSnapshot && syrbSnapshot.length > 0 ? syrbSnapshot[0] : null;
         const osii_snap = osiiSnapshot && osiiSnapshot.length > 0 ? osiiSnapshot[0] : null;
 
@@ -274,6 +302,7 @@ async function fetchCountryProfile(countryIso2) {
                 rate: ccybRate,
                 date: ccyb_snap.effective_date || ccyb_snap.date || '',
                 status: ccybRate > 0 ? 'Active' : 'Inactive',
+                announced: ccybAnnounced,
             } : null,
             syrb: syrb_snap ? {
                 rate: syrbTotal,

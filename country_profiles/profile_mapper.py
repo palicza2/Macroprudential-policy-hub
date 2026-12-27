@@ -7,7 +7,10 @@ this structure so Country Profiles, Institutional Setup, and BBM cards stay in s
 
 from typing import Any, Dict, List, Optional
 
+import pandas as pd
+
 from bbm.matrix_builder import RENAME_MAP, is_bbm_row_active
+from utils.dataframe import ccyb_announced, ccyb_in_force
 
 
 # Keys the dashboard (assets/app.js) reads from window.countriesData / fetchCountryProfile.
@@ -191,7 +194,6 @@ def _bbm_short(measure_type: str) -> str:
 def profile_from_supabase_rows(
     country_name: str,
     iso2: str,
-    ccyb_snap: Optional[Dict[str, Any]] = None,
     syrb_snap: Optional[Dict[str, Any]] = None,
     osii_snap: Optional[Dict[str, Any]] = None,
     osii_rates: Optional[List[float]] = None,
@@ -224,13 +226,20 @@ def profile_from_supabase_rows(
             "description": m.get("description") or "",
         })
 
-    ccyb_rate = _safe_float(ccyb_snap.get("rate") if ccyb_snap else None)
+    # Worked out from the decisions: the snapshot view holds the newest rate, which may start next year
+    decisions = pd.DataFrame(ccyb_decisions).rename(columns={"effective_date": "date"})
+    now = ccyb_in_force(decisions.assign(iso2=iso2))
+    ccyb_rate = _safe_float(now.iloc[0]["rate"]) if not now.empty else 0.0
     current_status = {
         "ccyb": {
             "rate": ccyb_rate,
-            "date": (ccyb_snap or {}).get("effective_date") or (ccyb_snap or {}).get("date") or "",
+            "date": now.iloc[0]["date"].strftime("%Y-%m-%d"),
             "status": "Active" if ccyb_rate > 0 else "Inactive",
-        } if ccyb_snap else None,
+            "announced": [
+                {"rate": _safe_float(row["rate"]), "date": row["date"].strftime("%Y-%m-%d")}
+                for _, row in ccyb_announced(decisions.assign(iso2=iso2)).iterrows()
+            ],
+        } if not now.empty else None,
         "syrb": {
             "rate": _safe_float((syrb_snap or {}).get("total_rate") or (syrb_snap or {}).get("rate")),
             "date": "",

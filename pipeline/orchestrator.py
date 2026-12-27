@@ -108,6 +108,10 @@ class PipelineOrchestrator:
         )
 
         analysis_inputs = {
+            "ccyb_df": ctx.data.get("ccyb_df"),
+            "syrb_df": ctx.data.get("syrb_df"),
+            "bbm_df": ctx.data.get("bbm_df"),
+            "ccyb_trend_df": ctx.data.get("agg_trend_df"),
             "latest_ccyb_df": ctx.data.get("latest_ccyb_df"),
             "ccyb_decisions_df": None,
             "active_syrb_df": None,
@@ -120,7 +124,6 @@ class PipelineOrchestrator:
             "bbm_trend_df": ctx.data.get("bbm_trend_df"),
             "latest_bbm_df": ctx.data.get("latest_bbm_df"),
             "ltv_table_df": ctx.bbm_data.get("ltv_table"),
-            "news_df": None,
             "capital_overall_df": ctx.data.get("capital_overall_df"),
             "latest_osii_df": ctx.data.get("latest_osii_df"),
             "knowledge_graph_data": {"nodes": [], "edges": []},

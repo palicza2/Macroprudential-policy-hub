@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from utils.dataframe import is_in_force
+from utils.dataframe import ccyb_in_force, is_in_force
 
 
 def build_capital_overall_df(
@@ -15,25 +15,17 @@ def build_capital_overall_df(
     """
     Per-country overall capital buffer components:
     - CCoB: constant (default 2.5)
-    - CCyB: latest ANNOUNCED rate (latest decision_date per country; independent of application date)
+    - CCyB: rate in force today (announced rates that have not started are left out)
     - GSII/O-SII: max rate per country (from capital-based measures workbook)
     - SyRB: max GENERAL SyRB per country, measures in force only
     - sSyRB: max SECTORAL SyRB per country, measures in force only
     """
     out = pd.DataFrame()
 
-    # --- CCyB (latest announced by decision_date) ---
+    # --- CCyB (rate in force) ---
     ccyb_series = pd.Series(dtype=float)
     if ccyb_df is not None and not ccyb_df.empty:
-        df = ccyb_df.copy()
-        if "decision_date" in df.columns:
-            df["decision_date"] = pd.to_datetime(df["decision_date"], errors="coerce")
-            df = df.sort_values(["iso2", "decision_date"], ascending=[True, True])
-            latest = df.dropna(subset=["iso2"]).groupby("iso2", as_index=False).tail(1)
-        else:
-            df["date"] = pd.to_datetime(df["date"], errors="coerce")
-            df = df.sort_values(["iso2", "date"], ascending=[True, True])
-            latest = df.dropna(subset=["iso2"]).groupby("iso2", as_index=False).tail(1)
+        latest = ccyb_in_force(ccyb_df).dropna(subset=["iso2"])
         ccyb_series = pd.to_numeric(latest.get("rate"), errors="coerce").fillna(0.0)
         ccyb_series.index = latest["iso2"].astype(str).values
 

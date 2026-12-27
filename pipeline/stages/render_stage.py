@@ -31,6 +31,7 @@ def _render_dti_table(bbm_data: Dict[str, Any]) -> str:
             pass
     return df_to_html_table(bbm_data.get("dti_lti_compare"), table_type="dti_lti")
 from reciprocation import render_reciprocation_table1, render_reciprocation_table2
+from ccyb import ccyb_announced_note
 from news import fetch_news, build_news_feed_html
 from osii import prepare_osii_by_country, build_osii_table_html, get_osii_countries, build_all_sii_institutions_table_html
 
@@ -157,14 +158,12 @@ class RenderStage:
             countries = {row["iso2"]: row for row in countries_resp.data}
             
             # Fetch latest snapshots (using Materialized Views)
-            ccyb_snapshots_resp = self.supabase_client.table("mv_latest_ccyb_snapshot").select("*").execute()
             syrb_snapshots_resp = self.supabase_client.table("mv_latest_syrb_snapshot").select("*").execute()
             osii_snapshots_resp = self.supabase_client.table("mv_latest_osii_snapshot").select("*").execute()
             
             # Fetch actual O-SII banks to calculate min/max rates
             osii_banks_resp = self.supabase_client.table("osii_banks").select("*").filter("status", "eq", "Active").execute()
             
-            ccyb_snapshots = {row["country_iso2"]: row for row in ccyb_snapshots_resp.data}
             syrb_snapshots = {row["country_iso2"]: row for row in syrb_snapshots_resp.data}
             osii_snapshots = {row["country_iso2"]: row for row in osii_snapshots_resp.data}
             
@@ -231,7 +230,6 @@ class RenderStage:
                 countries_data[country_name] = profile_from_supabase_rows(
                     country_name=country_name,
                     iso2=iso2,
-                    ccyb_snap=ccyb_snapshots.get(iso2),
                     syrb_snap=syrb_snapshots.get(iso2),
                     osii_snap=osii_snapshots.get(iso2),
                     osii_rates=osii_by_country_iso2.get(iso2, []),
@@ -248,6 +246,25 @@ class RenderStage:
             logger.error(f"Error fetching countries data from Supabase: {exc}", exc_info=True)
             return {}
     
+    def _summarize_news(self, news_df: pd.DataFrame) -> str:
+        """Written here because the news is only known at this stage."""
+        cols = [c for c in ("DATE", "TITLE", "SUMMARY") if c in news_df.columns]
+        if news_df.empty or not cols:
+            return ""
+        try:
+            from config import LLM_CONFIG
+            from llm_analysis import LLMAnalyzer
+            from llm_runner import run_task
+            from llm_tasks import build_news_task
+            text = run_task(
+                analyzer=LLMAnalyzer(LLM_CONFIG),
+                task=build_news_task(news_df[cols].astype(str).to_markdown(index=False)),
+            )
+            return "" if text == "N/A" else text
+        except Exception as exc:
+            logger.warning("News summary failed: %s", exc)
+            return ""
+
     def process(self, ctx: "PipelineContext") -> str:
         """
         Render final HTML report.
@@ -286,6 +303,7 @@ class RenderStage:
                 news_df = news_df.sort_values("DATE_PARSED", ascending=False, na_position="last")
             except Exception:
                 pass 
+        analyses = {**analyses, "news_summary": self._summarize_news(news_df)}
         today_str = datetime.now().strftime("%Y-%m-%d")
         
         # Reciprocation tables (from ETL data)
@@ -379,6 +397,7 @@ class RenderStage:
             osii_table_html=osii_table_html,
             all_sii_table_html=all_sii_table_html,
             osii_by_country=osii_by_country,
+            ccyb_note=ccyb_announced_note(data.get("ccyb_df")),
             supabase_url=supabase_url,
             supabase_key=supabase_key,
             reuse_plots=reuse_plots,
