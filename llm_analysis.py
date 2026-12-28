@@ -73,7 +73,6 @@ def osii_by_country_table(df):
     """Highest O-SII/G-SII rate and number of banks per country, in percent."""
     if df is None or df.empty: return ""
     rates = pd.to_numeric(df["rate_numeric"], errors="coerce")
-    if rates.max() < 1: rates = rates * 100
     table = df.assign(rate=rates.round(2))
     table = table[table["rate"] > 0].groupby("country")["rate"].agg(["max", "count"]).reset_index()
     table.columns = ["country", "highest rate (%)", "banks with a buffer"]

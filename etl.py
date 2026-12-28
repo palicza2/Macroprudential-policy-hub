@@ -47,6 +47,22 @@ def classify_syrb_exposure(exposure_type, description) -> str:
     return "Other" if sectoral else "General"
 
 
+def percent_cell(value):
+    """
+    Rate in percent from a cell of the ESRB overview of capital requirements, None if it has no rate.
+
+    The rate columns there are Excel percentages: a cell that shows 1.75% holds 0.0175.
+    Only text with a % sign is in percent already.
+    """
+    if pd.isna(value):
+        return None
+    text = str(value).strip().replace(",", ".")
+    try:
+        return float(text[:-1]) if text.endswith("%") else round(float(text) * 100, 6)
+    except ValueError:
+        return None  # blank, or a summary such as "10 banks: 0.45%-1.75%"
+
+
 class ETLPipeline:
     def __init__(self, data_dir: Path, ccyb_url: str, syrb_url: str, capital_measures_url: str = None):
         self.data_dir = data_dir
@@ -97,7 +113,6 @@ class ETLPipeline:
                 elif 'description of measure' in cl: col_map['description'] = c
                 elif 'type of exposures applied to' in cl: col_map['exposure_type'] = c
                 elif 'present status of measure' in cl: col_map['status'] = c
-                elif 'rate' in cl and 'guide' not in cl: col_map['rate_col'] = c
                 elif 'date of revocation' in cl: col_map['revocation_date'] = c
                 elif 'reference of measure' in cl: col_map['reference'] = c
 
@@ -121,29 +136,6 @@ class ETLPipeline:
                 r'\bde-?activation of\b|\bde-?activate an? existing\b', case=False, regex=True
             )
             df.loc[ended, 'rate_numeric'] = 0.0
-            if 'rate_col' in df.columns:
-                numeric_col_rates = pd.to_numeric(df['rate_col'], errors='coerce')
-                # Ha a rate_col értékei < 1 és > 0, akkor valószínűleg tizedes tört (0.5 = 0.5%)
-                # Ha > 1, akkor valószínűleg már százalékban van (50 = 50%)
-                # De ha a description-ben is van érték, összevetjük
-                rate_col_filled = numeric_col_rates.fillna(df['rate_numeric'])
-                # Validáció: ha > 3%, ellenőrizzük
-                high_rates = rate_col_filled > 3.0
-                if high_rates.any():
-                    for idx in df[high_rates].index:
-                        country = df.at[idx, 'country']
-                        rate_val = rate_col_filled.at[idx]
-                        desc_val = df.at[idx, 'rate_numeric']
-                        raw_rate_col = df.at[idx, 'rate_col'] if 'rate_col' in df.columns else None
-                        logger.warning(f"High SyRB rate detected for {country}: rate_col={raw_rate_col}, parsed={rate_val}, description_extracted={desc_val}")
-                        # Ha a rate_col értéke > 10 és a description-ben < 10, akkor valószínűleg százalék vs. tizedes hiba
-                        if rate_val > 10 and desc_val < 10 and desc_val > 0:
-                            logger.warning(f"  -> Possible format error: rate_col seems to be in percentage (divide by 100?), using description value {desc_val}%")
-                            rate_col_filled.at[idx] = desc_val
-                        elif rate_val > 10:
-                            logger.warning(f"  -> Rate > 10% seems unusually high, capping at 10%")
-                            rate_col_filled.at[idx] = min(rate_val, 10.0)
-                df['rate_numeric'] = rate_col_filled
 
             # Kategorizálás
             df['exposure_type'] = [
@@ -369,36 +361,8 @@ class ETLPipeline:
                     bank_name = col1
                     lei_code = str(row.iloc[2]).strip() if len(row) > 2 and pd.notna(row.iloc[2]) else ""
                     
-                    # Extract G-SII buffer (col 5)
-                    gsii_rate = None
-                    if len(row) > 5:
-                        col5_val = row.iloc[5]
-                        if pd.notna(col5_val):
-                            try:
-                                if isinstance(col5_val, (int, float)):
-                                    gsii_rate = float(col5_val)
-                                else:
-                                    gsii_val = str(col5_val).strip().replace(',', '.')
-                                    if gsii_val and gsii_val != "nan" and gsii_val:
-                                        gsii_rate = float(gsii_val)
-                            except (ValueError, TypeError):
-                                pass
-                    
-                    # Extract O-SII buffer (col 6)
-                    osii_rate = None
-                    if len(row) > 6:
-                        col6_val = row.iloc[6]
-                        if pd.notna(col6_val):
-                            try:
-                                if isinstance(col6_val, (int, float)):
-                                    osii_rate = float(col6_val)
-                                else:
-                                    osii_val = str(col6_val).strip().replace(',', '.')
-                                    # Skip text descriptions like "10 banks: 0.45%-1.75%"
-                                    if osii_val and osii_val != "nan" and not any(x in osii_val.lower() for x in ["banks", "bank"]):
-                                        osii_rate = float(osii_val)
-                            except (ValueError, TypeError):
-                                pass
+                    gsii_rate = percent_cell(row.iloc[5]) if len(row) > 5 else None
+                    osii_rate = percent_cell(row.iloc[6]) if len(row) > 6 else None
                     
                     # Use O-SII rate if available, otherwise G-SII rate
                     # If both are None, set rate to 0.0 (bank exists but no buffer requirement)
@@ -461,8 +425,6 @@ class ETLPipeline:
                     col_map["status"] = c
                 elif "measure becomes active on" in cl or ("active" in cl and "date" in cl) or "date" in cl:
                     col_map["date"] = c
-                elif ("buffer" in cl and "rate" in cl) or (cl == "rate") or ("rate" in cl and "guide" not in cl):
-                    col_map["rate_col"] = c
                 elif "description" in cl:
                     col_map["description"] = c
 
@@ -474,17 +436,8 @@ class ETLPipeline:
             df = df.dropna(subset=["country"])
             df["iso2"] = coco.convert(names=df["country"].tolist(), to="iso2", not_found=None)
 
-            # Rate extraction: először rate_col, majd description fallback
-            if "rate_col" in df.columns:
-                numeric_rates = pd.to_numeric(df["rate_col"], errors="coerce")
-                df["rate_numeric"] = numeric_rates.fillna(0.0)
-            else:
-                df["rate_numeric"] = 0.0
-            
-            # Ha nincs rate_col vagy üres, próbáljuk a description-ből
-            if "description" in df.columns:
-                desc_rates = df["description"].apply(self._extract_rate_from_text)
-                df["rate_numeric"] = df["rate_numeric"].where(df["rate_numeric"] > 0, desc_rates)
+            # The sheet has no rate column: the rates are in the text, in percent
+            df["rate_numeric"] = df["description"].apply(self._extract_rate_from_text) if "description" in df.columns else 0.0
             
             # Validáció: ha > 3%, logoljuk
             high_rates = df[df["rate_numeric"] > 3.0]

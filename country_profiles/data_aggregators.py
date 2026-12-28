@@ -78,10 +78,6 @@ def get_current_status(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str,
             if not active_osii.empty:
                 min_rate = float(active_osii['rate_numeric'].min())
                 max_rate = float(active_osii['rate_numeric'].max())
-                # Normalize to percentage scale (e.g. 0.01-0.02 -> 1-2%)
-                if max_rate > 0 and max_rate < 1:
-                    min_rate = min_rate * 100
-                    max_rate = max_rate * 100
                 if abs(max_rate - min_rate) < 0.01:
                     rate_display = f"{int(max_rate)}%" if max_rate == int(max_rate) else f"{max_rate:.2f}%"
                 elif min_rate < 0.01:
@@ -338,10 +334,6 @@ def get_active_measures(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str
             if not active_osii.empty:
                 min_rate = float(active_osii['rate_numeric'].min())
                 max_rate = float(active_osii['rate_numeric'].max())
-                # Normalize to percentage scale (e.g. 0.005-0.02 -> 0.5-2%)
-                if max_rate > 0 and max_rate < 1:
-                    min_rate = min_rate * 100
-                    max_rate = max_rate * 100
 
                 # Bankok listája
                 banks = []
@@ -360,6 +352,7 @@ def get_active_measures(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str
                     'rate_max': max_rate,
                     'rate': max_rate,  # Backward compatibility
                     'status': 'Active',
+                    'rate_unit': 'percent',  # app.js: pages built before this field have bank rates as fractions
                     'count': len(active_osii),
                     'banks': banks,  # Bankok listája
                 }

@@ -165,7 +165,7 @@ class TextInputTests(unittest.TestCase):
         self.assertEqual(news_facts(pd.DataFrame()), "")
 
     def test_osii_rates_are_percent(self):
-        table = osii_by_country_table(pd.DataFrame({"country": ["Austria"] * 2, "rate_numeric": [0.0175, 0.01]}))
+        table = osii_by_country_table(pd.DataFrame({"country": ["Austria"] * 2, "rate_numeric": [1.75, 1.0]}))
         self.assertIn("1.75", table)
 
     def run_with(self, task):

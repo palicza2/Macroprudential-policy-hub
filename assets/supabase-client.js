@@ -313,7 +313,6 @@ async function fetchCountryProfile(countryIso2) {
             };
         }
         var osiiTotal = osii_snap ? (parseFloat(osii_snap.total_rate) || parseFloat(osii_snap.rate) || 0) : 0;
-        if (osiiTotal > 0 && osiiTotal < 1) osiiTotal = osiiTotal * 100;
 
         const currentStatus = {
             ccyb: ccyb_snap ? {

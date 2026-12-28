@@ -647,7 +647,7 @@ function renderCurrentStatus(status) {
     });
     grid.appendChild(syrbCard);
     
-    // O-SII Card - use rate_display (percentages ×100, e.g. 1-2%) or build from rate_min/rate_max
+    // O-SII Card - use rate_display (percent, e.g. 1-2%) or build from rate_min/rate_max
     var osiiRateDisplay = '0%';
     if (status.osii && status.osii.rate_display) {
         osiiRateDisplay = status.osii.rate_display;
@@ -1244,7 +1244,7 @@ function renderCapitalMeasures(measures, container) {
         container.appendChild(syrbCard);
     }
     
-    // O-SII - min-max in percentage (e.g. 1-2%); bank list with rates ×100
+    // O-SII - min-max in percentage (e.g. 1-2%), with the list of banks
     if (measures.osii && measures.osii.rate_max > 0) {
         hasCapital = true;
         var osiiRateDisplay = measures.osii.rate_display || (
@@ -1252,10 +1252,6 @@ function renderCapitalMeasures(measures, container) {
                 ? (measures.osii.rate_max === Math.floor(measures.osii.rate_max) ? measures.osii.rate_max + '%' : measures.osii.rate_max.toFixed(2) + '%')
                 : (measures.osii.rate_min.toFixed(0) + '-' + measures.osii.rate_max.toFixed(0) + '%')
         );
-        function osiiRatePct(r) {
-            var x = parseFloat(r) || 0;
-            return (x > 0 && x < 1) ? (x * 100).toFixed(2) : x.toFixed(2);
-        }
         // Bankok listája
         var banksContent = '';
         if (measures.osii.banks && measures.osii.banks.length > 0) {
@@ -1263,7 +1259,7 @@ function renderCapitalMeasures(measures, container) {
             measures.osii.banks.forEach(function(bank) {
                 banksContent += '<div class="osii-bank-item">' +
                               '<span class="osii-bank-name">' + (bank.name || 'N/A') + '</span>' +
-                              '<span class="osii-bank-rate">' + osiiRatePct(bank.rate || 0) + '%</span>' +
+                              '<span class="osii-bank-rate">' + osiiPercent(bank.rate, measures.osii.rate_unit).toFixed(2) + '%</span>' +
                               (bank.buffer_type ? '<span class="osii-bank-type">(' + bank.buffer_type + ')</span>' : '') +
                               '</div>';
             });
@@ -1516,9 +1512,7 @@ function renderActiveMeasures(measures) {
     // O-SII Section - csak 1 card, ha aktív (rate in % scale, e.g. 1-2%)
     if (measures.osii && (measures.osii.rate > 0 || (measures.osii.rate_max && measures.osii.rate_max > 0))) {
         hasMeasures = true;
-        var osiiRateStr = measures.osii.rate_display || (
-            (measures.osii.rate > 0 && measures.osii.rate < 1 ? (measures.osii.rate * 100).toFixed(2) : (measures.osii.rate || 0).toFixed(2)) + '%'
-        );
+        var osiiRateStr = measures.osii.rate_display || (measures.osii.rate || 0).toFixed(2) + '%';
         var osiiCard = document.createElement('div');
         osiiCard.className = 'measure-card measure-osii';
         osiiCard.innerHTML = '<div class="measure-header">' +
@@ -1909,6 +1903,13 @@ function initKnowledgeGraph() {
     }
 }
 
+// Bank rates in the page data are percent and say so. Pages built before the unit was added hold
+// fractions (0.0175 for 1.75%) and stay online until the next build.
+function osiiPercent(rate, unit) {
+    var value = parseFloat(rate) || 0;
+    return unit === 'percent' ? value : value * 100;
+}
+
 function initOSII() {
     var selector = document.getElementById('osii-country-selector');
     var container = document.getElementById('osii-table-container');
@@ -1946,8 +1947,8 @@ function initOSII() {
             
             for (var i = 0; i < activeData.length; i++) {
                 var row = activeData[i];
-                var gsiiDisplay = (row.gsii_rate && row.gsii_rate > 0) ? row.gsii_rate.toFixed(2) + '%' : '-';
-                var osiiDisplay = (row.osii_rate && row.osii_rate > 0) ? row.osii_rate.toFixed(2) + '%' : '-';
+                var gsiiDisplay = row.gsii_rate > 0 ? osiiPercent(row.gsii_rate, row.rate_unit).toFixed(2) + '%' : '-';
+                var osiiDisplay = row.osii_rate > 0 ? osiiPercent(row.osii_rate, row.rate_unit).toFixed(2) + '%' : '-';
                 
                 html += '<tr>';
                 html += '<td><strong>' + (row.bank_name || '') + '</strong></td>';
