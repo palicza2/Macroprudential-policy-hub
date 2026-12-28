@@ -85,20 +85,27 @@ SEARCH_CONFIG = {
 }
 
 # --- News / External Updates ---
+# Official RSS feeds. Google ends its Custom Search service on 1 January 2027.
 NEWS_CONFIG = {
-    "enabled": True,
-    "api_key_env": "CUSTOM_SEARCH_API_KEY",
-    "cse_id_env": "GOOGLE_CSE_ID",
-    "months_back": 12,
-    "max_results": 10,
-    "query": (
-        "macroprudential OR macroprudential policy OR macroprudential report OR "
-        "countercyclical capital buffer OR countercyclical buffer OR systemic risk buffer OR "
-        "borrower-based measures OR reciprocation OR reciprocity OR "
-        "CCyB OR SyRB OR LTV OR DSTI OR LTI OR DTI OR O-SII OR OSII OR "
-        "(site:ecb.europa.eu OR site:esrb.europa.eu OR site:mnb.hu OR "
-        "site:bankofgreece.gr OR site:bundesbank.de OR site:bankofitaly.it)"
-    ),
+    "months_back": 6,
+    "max_core": 14,   # Items on macroprudential policy
+    "max_wider": 6,   # Items on bank capital rules and systemic risk
+    "feeds": [
+        {"publisher": "European Central Bank (ECB)", "url": "https://www.ecb.europa.eu/rss/press.html"},
+        {"publisher": "European Central Bank (ECB)", "url": "https://www.ecb.europa.eu/rss/pub.html"},
+        {"publisher": "European Systemic Risk Board (ESRB)", "url": "https://www.esrb.europa.eu/rss/esrb_policy.rss"},
+        {"publisher": "European Systemic Risk Board (ESRB)", "url": "https://www.esrb.europa.eu/rss/nat_policy.rss"},
+        {"publisher": "European Systemic Risk Board (ESRB)", "url": "https://www.esrb.europa.eu/rss/press.xml"},
+        {"publisher": "European Systemic Risk Board (ESRB)", "url": "https://www.esrb.europa.eu/rss/pub.rss"},
+        {"publisher": "European Banking Authority (EBA)", "url": "https://www.eba.europa.eu/news-press/news/rss.xml"},
+        {"publisher": "ECB Banking Supervision", "url": "https://www.bankingsupervision.europa.eu/rss/press.html"},
+        {"publisher": "European Commission", "url": "https://finance.ec.europa.eu/node/2/rss_en"},
+        {"publisher": "Financial Stability Board (FSB)", "url": "https://www.fsb.org/feed/"},
+        {"publisher": "Central Bank of Ireland", "url": "https://www.centralbank.ie/feeds/news-media-feed"},
+        {"publisher": "Sveriges Riksbank", "url": "https://www.riksbank.se/en-gb/rss/press-releases/"},
+        {"publisher": "Norges Bank", "url": "https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/"},
+        {"publisher": "Austrian Financial Market Authority (FMA)", "url": "https://www.fma.gv.at/en/feed/"},
+    ],
 }
 
 # --- BBM / DTI Expert Table ---
@@ -121,7 +128,7 @@ BBM_GOLD_DELTA_AI = os.getenv("BBM_GOLD_DELTA_AI", "true").strip().lower() in (
 
 # Skip bronze/silver/LLM when hashes match. FORCE_REBUILD=true disables all skips.
 FORCE_REBUILD = os.getenv("FORCE_REBUILD", "").strip().lower() in ("1", "true", "yes", "on")
-NEWS_TTL_DAYS = int(os.getenv("NEWS_TTL_DAYS", "7"))
+NEWS_TTL_DAYS = int(os.getenv("NEWS_TTL_DAYS", "1"))
 
 # --- Supabase Configuration (for Render Stage) ---
 SUPABASE_RENDER_CONFIG = {

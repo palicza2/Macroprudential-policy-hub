@@ -157,11 +157,10 @@ class TextInputTests(unittest.TestCase):
 
     def test_news_line_names_publisher_and_one_date(self):
         line = news_facts(pd.DataFrame([{
-            "TITLE": "The EBA proposes simplifications", "SOURCE": "www.eba.europa.eu", "DATE": "2026-06-16",
-            "SUMMARY": "Jun 15, 2026 ... To combine the buffers"}]))
+            "TITLE": "The EBA proposes simplifications", "PUBLISHER": "European Banking Authority (EBA)",
+            "DATE": "2026-06-16", "SUMMARY": "To combine the buffers"}]))
         self.assertIn("Publisher: European Banking Authority (EBA). Published: 2026-06-16.", line)
         self.assertIn("Text: To combine the buffers", line)
-        self.assertNotIn("Jun 15", line)
         self.assertEqual(news_facts(pd.DataFrame()), "")
 
     def test_osii_rates_are_percent(self):

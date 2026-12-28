@@ -26,7 +26,7 @@ This is a demonstration project that shows how an AI tool can be built around of
 | **Reciprocation** | Which countries apply each other's measures |
 | **Country profiles** | Measures in force, history, recent changes, institutions and peers for 31 countries (EEA and the UK) |
 
-The data is updated by a monthly build, so the site can be up to a month behind the ESRB. The ESRB files themselves are also updated only from time to time.
+The data is updated by a weekly build, so the site can be up to a week behind the ESRB. The ESRB files themselves are also updated only from time to time.
 
 ## How it works
 
@@ -45,7 +45,7 @@ flowchart LR
     INST[Institutional data] --> PROF
     PROF --> G2{Texts complete?}
     G2 --> HTML[index.html and reports]
-    NEWS[News search] --> HTML
+    NEWS[Official news feeds] --> HTML
     G1 -.->|optional| DB[(Supabase)]
     HTML --> PAGES[GitHub Pages]
 ```
@@ -112,7 +112,7 @@ Create a `.env` file in the root folder. Never commit it.
 
     GOOGLE_API_KEY=your_api_key
 
-    # Optional: news search
+    # Optional: web search for the grounding check
     CUSTOM_SEARCH_API_KEY=your_key
     GOOGLE_CSE_ID=your_search_engine_id
     SEARCH_ENABLED=1
@@ -140,7 +140,7 @@ Set `FORCE_REBUILD=true` to rebuild everything, even if the inputs have not chan
 
 ## Automated build
 
-`.github/workflows/build.yml` runs on the 1st of each month at 06:00 UTC, or by hand under **Actions → Build Dashboard → Run workflow**. It has three jobs, and each needs the one before:
+`.github/workflows/build.yml` runs every Monday at 06:00 UTC, or by hand under **Actions → Build Dashboard → Run workflow**. It has three jobs, and each needs the one before:
 
 1. **Test:** runs the offline tests, as on every pull request.
 2. **Build:** builds the Docker image and runs the pipeline.
@@ -155,7 +155,7 @@ It needs these repository secrets:
 | `GOOGLE_API_KEY` | Gemini |
 | `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_KEY` | Database, if used |
 | `ENABLE_SUPABASE`, `USE_SUPABASE_FOR_RENDER` | `true` to write to and read from the database |
-| `CUSTOM_SEARCH_API_KEY`, `GOOGLE_CSE_ID`, `SEARCH_ENABLED` | News search, if used |
+| `CUSTOM_SEARCH_API_KEY`, `GOOGLE_CSE_ID`, `SEARCH_ENABLED` | Web search of the grounding check, if used |
 
 ## Development
 
