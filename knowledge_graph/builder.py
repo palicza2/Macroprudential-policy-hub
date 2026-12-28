@@ -352,7 +352,7 @@ def build_knowledge_graph_data(
                             'label': bank_name[:25] + ('...' if len(bank_name) > 25 else ''),
                             'group': 'bank',
                             'title': f"{bank_name}\n{buffer_type}: {rate:.2f}%" + (f"\nG-SII: {gsii_rate:.2f}%" if gsii_rate and gsii_rate > 0 else "") + (f"\nO-SII: {osii_rate:.2f}%" if osii_rate and osii_rate > 0 else ""),
-                            'value': float(rate) * 20 if rate > 0 else 5,  # Scale for visibility
+                            'value': float(rate) * 0.2 if rate > 0 else 5,  # Scale for visibility
                             'bank_name': bank_name,
                             'rate': float(rate),
                             'buffer_type': buffer_type,
@@ -376,7 +376,7 @@ def build_knowledge_graph_data(
                                 'label': edge_label,
                                 'title': f'{country} → {bank_name}\n{buffer_type} buffer: {rate:.2f}%' + (f'\nG-SII: {gsii_rate:.2f}%' if gsii_rate and gsii_rate > 0 else '') + (f'\nO-SII: {osii_rate:.2f}%' if osii_rate and osii_rate > 0 else ''),
                                 'color': {'color': '#ec4899'},
-                                'width': 1 + (float(rate) * 20),  # Thicker edge for higher rates
+                                'width': 1 + (float(rate) * 0.2),  # Thicker edge for higher rates
                             })
                         
                         # Connect similar banks within same country (same rate within 0.05%)
@@ -395,7 +395,7 @@ def build_knowledge_graph_data(
                                     same_country = existing_country_id == current_country_id
                                 
                                 # Connect banks with similar rates (within 0.05%) in same country
-                                if same_country and abs(existing_rate - rate) < 0.0005 and rate > 0:
+                                if same_country and abs(existing_rate - rate) < 0.05 and rate > 0:
                                     edge_exists = any(
                                         (e.get('from') == bank_id and e.get('to') == existing_node['id']) or
                                         (e.get('from') == existing_node['id'] and e.get('to') == bank_id)

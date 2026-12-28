@@ -63,7 +63,7 @@ def prepare_osii_by_country(osii_df: Optional[pd.DataFrame]) -> Dict[str, pd.Dat
             result[country] = country_df[[
                 'country', 'iso2', 'bank_name', 'lei_code', 'rate_numeric', 
                 'rate_text', 'buffer_type', 'gsii_rate', 'osii_rate', 'status', 'date'
-            ]].copy()
+            ]].assign(rate_unit='percent')  # app.js: pages built before this column have fractions
         else:
             # Fallback: aggregate data (old format)
             for _, row in country_df.iterrows():
@@ -256,14 +256,6 @@ def build_all_sii_institutions_table_html(osii_df: Optional[pd.DataFrame]) -> st
         gsii_rate = float(row.get('gsii_rate', 0)) if pd.notna(row.get('gsii_rate')) else 0.0
         osii_rate = float(row.get('osii_rate', 0)) if pd.notna(row.get('osii_rate')) else 0.0
         total_rate = float(row.get('rate_numeric', 0)) if pd.notna(row.get('rate_numeric')) else max(gsii_rate, osii_rate)
-        
-        # Cap rates at 5% for display (data validation)
-        if total_rate > 5.0:
-            total_rate = 5.0
-        if gsii_rate > 5.0:
-            gsii_rate = 5.0
-        if osii_rate > 5.0:
-            osii_rate = 5.0
         
         gsii_display = f"{gsii_rate:.2f}%" if gsii_rate > 0 else "-"
         osii_display = f"{osii_rate:.2f}%" if osii_rate > 0 else "-"

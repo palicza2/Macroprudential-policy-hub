@@ -118,23 +118,18 @@ def osii_status_from_rates(
     osii_rates: Optional[List[float]] = None,
 ) -> Optional[Dict[str, Any]]:
     """
-    O-SII current_status block with min/max and rate_display (percentage scale).
+    O-SII current_status block with min/max and rate_display. All rates are in percent.
     Shared by pipeline aggregators' display contract and Supabase snapshots.
     """
     rates = [r for r in (osii_rates or []) if r and r > 0]
     if osii_snap:
         total_rate = float(osii_snap.get("total_rate") or osii_snap.get("rate") or 0) or 0.0
-        if 0 < total_rate < 1:
-            total_rate = total_rate * 100
     else:
         total_rate = 0.0
 
     if rates:
         min_rate = min(rates)
         max_rate = max(rates)
-        if max_rate > 0 and max_rate < 1:
-            min_rate *= 100
-            max_rate *= 100
         if max_rate < 0.01:
             rate_display = "0%"
         elif abs(max_rate - min_rate) < 0.01:
