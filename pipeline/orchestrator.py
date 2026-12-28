@@ -86,7 +86,8 @@ class PipelineOrchestrator:
             )
             if results:
                 logger.info("Supabase write results: %s", results)
-            supabase_wrote = True
+            # A table that failed must be written again by the next build
+            supabase_wrote = {"ccyb", "syrb", "bbm", "osii"} <= set(results or {})
         elif self.supabase_writer.is_enabled() and plan.supabase:
             logger.info("Skipping Supabase ETL upsert (silver unchanged)")
 
