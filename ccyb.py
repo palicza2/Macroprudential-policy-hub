@@ -10,18 +10,35 @@ from utils.dataframe import ccyb_announced, ccyb_change_only_points, ccyb_in_for
 logger = logging.getLogger(__name__)
 
 
-def ccyb_levels_table(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
-    """CCyB rates in force today, with the credit gap from the newest decision."""
+def ccyb_level_groups(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
+    """Countries listed under their CCyB rate, highest first, so the model does not have to group them."""
     df = ccyb_in_force(ccyb_df, today)
     if df.empty:
         return ""
-    df = df.sort_values(["rate", "country"], ascending=[False, True])
-    return pd.DataFrame({
-        "country": df["country"],
-        "CCyB in force (%)": df["rate"],
-        "in force since": df["date"].dt.strftime("%Y-%m-%d"),
-        "credit-to-GDP gap": df["credit_gap"] if "credit_gap" in df.columns else None,
-    }).to_markdown(index=False)
+    return "\n".join(
+        f"{rate:g}% in force ({len(group)} countries): {', '.join(sorted(group['country']))}"
+        for rate, group in sorted(df.groupby("rate"), key=lambda item: -item[0])
+    )
+
+
+def ccyb_gap_groups(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
+    """Countries split by the sign of their credit-to-GDP gap, each with its CCyB rate in force."""
+    df = ccyb_in_force(ccyb_df, today)
+    if df.empty or "credit_gap" not in df.columns:
+        return ""
+    df = df.dropna(subset=["credit_gap"]).sort_values("credit_gap", ascending=False)
+    groups = (
+        ("Positive gap", df[df["credit_gap"] > 0]),
+        ("Gap of zero or not reported", df[df["credit_gap"] == 0]),
+        ("Negative gap", df[df["credit_gap"] < 0]),
+    )
+    return "\n".join(
+        f"{name} ({len(group)} countries): "
+        + ("; ".join(f"{r.country} gap {r.credit_gap:.1f}, CCyB {r.rate:g}%" for r in group.itertuples()) or "none")
+        for name, group in groups
+    ) + "\nThree lowest gaps: " + "; ".join(
+        f"{r.country} {r.credit_gap:.1f}" for r in df.sort_values("credit_gap").head(3).itertuples()
+    )
 
 
 def ccyb_changes_text(ccyb_df: Optional[pd.DataFrame], today=None) -> str:

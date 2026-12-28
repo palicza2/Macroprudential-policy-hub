@@ -28,7 +28,8 @@ class Visualizer:
         # 1. CCyB Diffusion
         df_trend = data.get('agg_trend_df')
         if df_trend is not None and not df_trend.empty:
-            fig = px.line(df_trend, x='date', y='n_positive', title='Number of Countries with Positive CCyB', template='plotly_white')
+            # Plotly Express switches to WebGL above 1,000 points, which some browsers block
+            fig = px.line(df_trend, x='date', y='n_positive', title='Number of Countries with Positive CCyB', template='plotly_white', render_mode='svg')
             fig.update_layout(xaxis_title="", yaxis_title="Count")
             plot_figs['ccyb_diffusion'] = fig
             download_data['ccyb_diffusion'] = df_trend
@@ -118,7 +119,7 @@ class Visualizer:
             plot_figs['cross_section_bar'] = fig_bar
             if p := self._save(fig_bar, "cross_section_bar.png"): paths['cross_section_bar'] = p
 
-            fig2 = px.scatter(df_latest, x='credit_gap', y='rate', text='iso2', title='Risk Analysis', template='plotly_white')
+            fig2 = px.scatter(df_latest, x='credit_gap', y='rate', text='iso2', title='Risk Analysis', template='plotly_white', render_mode='svg')
             fig2.update_traces(textposition='top center')
             plot_figs['risk_plot'] = fig2
             if p := self._save(fig2, "risk_plot.png"): paths['risk_plot'] = p
@@ -169,7 +170,7 @@ class Visualizer:
         # 6. BBM Diffusion
         df_bbm_trend = data.get('bbm_trend_df')
         if df_bbm_trend is not None and not df_bbm_trend.empty:
-            fig = px.line(df_bbm_trend, x='date', y='n_countries', title='Number of Countries with at least one Active BBM', template='plotly_white')
+            fig = px.line(df_bbm_trend, x='date', y='n_countries', title='Number of Countries with at least one Active BBM', template='plotly_white', render_mode='svg')
             fig.update_layout(xaxis_title="", yaxis_title="Count")
             plot_figs['bbm_diffusion'] = fig
             download_data['bbm_diffusion'] = df_bbm_trend
