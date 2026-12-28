@@ -4,7 +4,7 @@
     "designated_authority": "Financial Market Authority (FMA)",
     "institutional_model": "separate",
     "legal_basis": "Financial Market Authority Act (FMABG), section 13; Banking Act (BWG), section 23a and following",
-    "decision_making_body": "The FMSB recommends; the FMA sets the buffers by regulation",
+    "decision_making_body": "The FMSB recommends; the FMA sets the buffers by regulation, which the Minister of Finance must approve",
     "relationship_to_cb": "OeNB provides analysis and FMSB secretariat; FMA implements instruments",
     "key_regulations": ["FMABG", "BWG", "CRR/CRD IV"],
     "source_url": "https://www.fmsg.at/en/"
@@ -14,7 +14,7 @@
     "designated_authority": "Nationale Bank van België / Banque Nationale de Belgique (NBB)",
     "institutional_model": "unified",
     "legal_basis": "Law of 25 April 2014; NBB Organic Law",
-    "decision_making_body": "Board of Directors of the NBB",
+    "decision_making_body": "Board of Directors of the NBB; its capital measures need approval by Royal Decree",
     "relationship_to_cb": "Central bank acts as both NMA and NDA",
     "key_regulations": ["Law of 25 April 2014", "NBB Organic Law", "CRR/CRD IV"],
     "source_url": "https://www.nbb.be/"
@@ -94,8 +94,8 @@
     "designated_authority": "Haut Conseil de Stabilité Financière (HCSF)",
     "institutional_model": "unified",
     "legal_basis": "Monetary and Financial Code; ORDINANCE on HCSF",
-    "decision_making_body": "HCSF (chaired by Minister of Finance)",
-    "relationship_to_cb": "Banque de France provides secretariat; ACPR implements",
+    "decision_making_body": "HCSF, chaired by the Minister of the Economy, on a proposal of the Governor of the Banque de France; a decree of the Minister makes its decisions binding",
+    "relationship_to_cb": "The Banque de France provides the secretariat together with the Treasury; the ACPR implements",
     "key_regulations": ["Monetary and Financial Code", "CRR/CRD IV"],
     "source_url": "https://www.tresor.economie.gouv.fr/"
   },
@@ -263,9 +263,9 @@
     "macroprudential_authority": "Sveriges Riksbank",
     "designated_authority": "Sveriges Riksbank",
     "institutional_model": "unified",
-    "legal_basis": "Capital Buffers Act (2014:966), chapter 7; Sveriges Riksbank Act (2022:1568)",
-    "decision_making_body": "Executive Board of the Riksbank for the CCyB since 1 April 2026; Finansinspektionen set it before",
-    "relationship_to_cb": "Central bank acts as both NMA and NDA; it works with Finansinspektionen, the supervisor",
+    "legal_basis": "Capital Buffers Act (2014:966), chapters 4, 5 and 7; Sveriges Riksbank Act (2022:1568)",
+    "decision_making_body": "Executive Board of the Riksbank for the CCyB, since 1 April 2026; Finansinspektionen for the systemic risk buffer and the O-SII buffer",
+    "relationship_to_cb": "The central bank is the NMA and sets the CCyB; Finansinspektionen, the supervisor, sets the other buffers",
     "key_regulations": ["Capital Buffers Act (2014:966)", "Sveriges Riksbank Act", "CRR/CRD IV"],
     "source_url": "https://www.riksbank.se/en-gb/"
   },
