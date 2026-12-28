@@ -134,9 +134,6 @@
         <a href="#" class="nav-link" data-tab="country-profiles">
             <i data-lucide="map-pin"></i> Country Profiles
         </a>
-        <a href="#" class="nav-link" data-tab="knowledge-graph">
-            <i data-lucide="git-branch"></i> Knowledge Graph Analysis
-        </a>
         <a href="#" class="nav-link" data-tab="about" style="margin-top: auto;">
             <i data-lucide="info"></i> About
         </a>
@@ -600,41 +597,27 @@
             </div>
         </section>
 
-        <section id="tab-knowledge-graph" class="tab-content">
-            <h1 id="knowledge-graph-section" class="section-title">Knowledge Graph</h1>
-            
-            {% if analyses.get('knowledge_graph_analysis') %}
-            <div class="card">
-                <div class="card-title">🧠 AI Analysis: Knowledge Graph Insights</div>
-                <div class="analysis-content">
-                    <p class="about-description" style="margin-bottom: 16px;">
-                        The knowledge graph represents relationships between countries, measures, and policy patterns. 
-                        This AI analysis compares graph-derived insights with table-based data to identify patterns, 
-                        validate consistency, and highlight notable policy clusters.
-                    </p>
-                    {{ analyses.get('knowledge_graph_analysis')|safe }}
-                </div>
-            </div>
-            {% endif %}
-            
-            <script type="application/json" id="knowledge-graph-data">{{ knowledge_graph_json|safe }}</script>
-        </section>
-
         <section id="tab-about" class="tab-content">
             <h1 id="about-section" class="section-title">About</h1>
             
             <div class="card">
-                <div class="card-title">Macro Policy Hub</div>
+                <div class="card-title">Macroprudential Hub</div>
                 <div class="about-intro">
-                    <p class="about-description">An automated, AI-driven dashboard for tracking Macroprudential Policy (CCyB, SyRB, BBM) across the European Economic Area.</p>
+                    <p class="about-description">Which capital buffers and mortgage limits apply in Europe today? This site brings together the measures published by the European Systemic Risk Board (ESRB) for the EEA countries and the UK, with charts, country profiles and AI-written comments.</p>
                     <div class="about-value-box">
-                        <strong>Business Value:</strong>
+                        <strong>Why it was built</strong>
                         <ul style="margin: 12px 0 0 0; padding-left: 20px; list-style-type: disc;">
-                            <li><strong>Time Efficiency:</strong> Reduces quarterly macroprudential reporting time from <strong>days to minutes</strong> by automating data retrieval, cleaning, and initial analysis. Real-time monitoring across 30+ EEA countries eliminates manual data collection.</li>
-                            <li><strong>Accuracy & Consistency:</strong> AI-validated data ensures accuracy and consistency. Expert corrections handle country-specific policy nuances. Structured extraction (regex + AI) reduces human error in data interpretation.</li>
-                            <li><strong>Cost Reduction:</strong> Eliminates hours of manual data entry, Excel manipulation, and cross-referencing. Scalable solution handles increasing data volumes without proportional cost increases.</li>
-                            <li><strong>Strategic Insights:</strong> AI-generated executive summaries enable quick decision-making. Cross-country comparison and trend analysis help identify policy patterns and anticipate future changes.</li>
-                            <li><strong>Operational Excellence:</strong> Standardized output ensures comparability. Unified dashboard for all macroprudential measures. Mobile accessibility supports remote work. Data portability enables further analysis.</li>
+                            <li><strong>To learn:</strong> a pilot project to keep up with AI technology by building a complete tool.</li>
+                            <li><strong>To ease a real problem:</strong> comparing countries' macroprudential measures still involves a lot of manual work. This takes time, is prone to error, and different interpretations limit comparability.</li>
+                            <li><strong>To support experts:</strong> the same rules are applied to every country. The result can serve as a benchmark next to a professional analysis and point to aspects that need a closer manual review. Where the two differ, either one can be corrected, so both improve over time.</li>
+                        </ul>
+                    </div>
+                    <div class="about-value-box" style="margin-top: 20px;">
+                        <strong>Please note</strong>
+                        <ul style="margin: 12px 0 0 0; padding-left: 20px; list-style-type: disc;">
+                            <li>This is a demonstration project, not an official ESRB product and not advice. Check the original source before you rely on a figure.</li>
+                            <li>The site is normally updated once a month, so it can be behind the ESRB.</li>
+                            <li>AI-written texts can contain mistakes. Where a text and a table differ, trust the table.</li>
                         </ul>
                     </div>
                 </div>
@@ -652,7 +635,7 @@
                             </div>
                             <div class="tech-item">
                                 <span class="tech-label">AI/ML</span>
-                                <span class="tech-value">LangChain, LangGraph, Gemini 2.5 Flash</span>
+                                <span class="tech-value">LangChain, Gemini 2.5 Flash Lite</span>
                             </div>
                             <div class="tech-item">
                                 <span class="tech-label">Visualization</span>
@@ -667,12 +650,11 @@
                     <div class="about-col">
                         <h3 class="about-subtitle">Key Features</h3>
                         <ul class="about-features">
-                            <li>Multi-Pillar Monitoring (CCyB, SyRB, BBM, GSII/O-SII)</li>
-                            <li>Country Profiles with comprehensive policy overview</li>
-                            <li>Knowledge Graph Analysis for AI-enhanced insights and validation</li>
-                            <li>AI-Driven Intelligence with Grounded Validation (using graph data)</li>
-                            <li>Modern Mobile-Responsive UI</li>
-                            <li>Robust ETL Pipeline</li>
+                            <li>CCyB, SyRB, O-SII/G-SII and borrower-based measures in one place</li>
+                            <li>Measures in force shown apart from announced ones</li>
+                            <li>A profile for each country</li>
+                            <li>AI comments based on figures worked out in code</li>
+                            <li>A build that stops if a core table or main text is missing</li>
                         </ul>
                         <h3 class="about-subtitle" style="margin-top: 20px;">Data Sources</h3>
                         <p class="about-data-sources">ESRB publications: CCyB dataset, Measures Overview (SyRB/BBM), Capital-Based Measures (GSII/O-SII).</p>
@@ -682,72 +664,24 @@
 
             <div class="card">
                 <div class="card-title">System Architecture</div>
-                <p class="about-arch-desc">Five-stage pipeline: <strong>Data Ingestion & ETL</strong> processes ESRB Excel files (CCyB, SyRB, BBM, GSII/O-SII) into Parquet storage with individual bank-level extraction and Supabase integration; <strong>Data Enrichment</strong> generates country profiles and knowledge graph relationships (countries, measures, banks) for enhanced AI context; <strong>BBM Processing</strong> extracts and validates structured LTV and DTI/LTI rules using regex and AI, supporting multiple limits/ranges; <strong>AI Analysis & Grounding</strong> uses <strong>LangGraph</strong> to orchestrate validation (extract claims → verify against data/charts/graph relationships → optional Google Search → refine with Gemini 2.5 Flash), including OSII/GSII bank-level analysis; <strong>Dashboard Layer</strong> renders HTML with embedded Plotly charts, interactive country/bank selectors, AI-generated insights, and optional Supabase-based dynamic data loading.</p>
+                <p class="about-arch-desc">There is no application server. A monthly build downloads the ESRB files, cleans them and works out which measures apply today. It then draws the charts, lets Gemini write the comments and publishes the finished page. The LTV and DTI/LTI comparison tables are curated by hand and are not complete.</p>
                 <div class="mermaid-container">
                     <div class="mermaid">
-graph TD
-    subgraph DataIngestion["Data Ingestion and ETL"]
-        A["ESRB Data Source Excel Files"] -->|Download| B["Python ETL Pipeline"]
-        B -->|"Clean, Normalize, Extract Banks"| C["Parquet Storage"]
-        B -->|"Write Structured Data"| DB[("Supabase PostgreSQL DB")]
-    end
-
-    subgraph DataEnrichment["Data Enrichment"]
-        C -->|"Country Data"| K["Country Profile Generator"]
-        K -->|"Profiles"| L["Knowledge Graph Builder"]
-        L -->|"Graph Data"| M["Country Profiles and Graph Data"]
-        L -->|"Graph Context"| N["RAG Retriever"]
-        K -->|"Write Profiles"| DB
-        L -->|"Write Graph Data"| DB
-    end
-
-    subgraph BBMProcessing["BBM Processing"]
-        C -->|"BBM Data"| O["LTV Extractor"]
-        C -->|"BBM Data"| P["DTI/LTI Extractor"]
-        O -->|"Extracted Rules"| Q["LTV Validator"]
-        P -->|"Extracted Rules"| R["DTI/LTI Validator"]
-        Q -->|"Validated Rules"| S["BBM Tables"]
-        R -->|"Validated Rules"| S
-        S -->|"Write BBM Rules"| DB
-    end
-
-    subgraph AICore["AI Analysis and Grounding"]
-        C -->|"Retrieve Context"| D["LangGraph Validator"]
-        H["Plotly Charts"] -->|"Chart Images"| D
-        J["Google Search"] -->|"External Evidence"| D
-        M -->|"Graph Context"| D
-        N -->|"Retrieved Context"| E["Google Gemini 2.5 Flash"]
-        S -->|"BBM Rules"| D
-        D -->|"Raw Data and Images"| E
-        E -->|"Draft Analysis"| D
-        D -->|"Verified Output"| F["Final Analysis"]
-    end
-
-    subgraph Presentation["Dashboard Layer"]
-        F --> G["Jinja2 Template Engine"]
-        C -->|"Visual Data"| H
-        M -->|"Country and Graph Data"| G
-        S -->|"BBM Tables"| G
-        DB -->|"Optional Dynamic Data"| G
-        G --> I["HTML Dashboard"]
-        H --> I
-    end
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style C fill:#f9f,stroke:#333,stroke-width:2px
-    style DB fill:#3ecf8e,stroke:#333,stroke-width:3px
-    style E fill:#bbf,stroke:#333,stroke-width:2px
-    style D fill:#fef3c7,stroke:#333,stroke-width:2px
-    style K fill:#fef3c7,stroke:#333,stroke-width:2px
-    style L fill:#fef3c7,stroke:#333,stroke-width:2px
-    style M fill:#f9f,stroke:#333,stroke-width:2px
-    style N fill:#bbf,stroke:#333,stroke-width:2px
-    style O fill:#d4edda,stroke:#333,stroke-width:2px
-    style P fill:#d4edda,stroke:#333,stroke-width:2px
-    style Q fill:#d4edda,stroke:#333,stroke-width:2px
-    style R fill:#d4edda,stroke:#333,stroke-width:2px
-    style S fill:#f9f,stroke:#333,stroke-width:2px
-    style I fill:#bfb,stroke:#333,stroke-width:2px
+flowchart LR
+    ESRB["ESRB Excel files"] --> ETL["Clean data"]
+    ETL --> G1{Tables complete?}
+    G1 --> VIZ["Charts"]
+    G1 --> BBM["Borrower measures"]
+    CUR["Curated LTV and DTI/LTI tables"] --> BBM
+    VIZ --> AI["AI texts"]
+    BBM --> AI
+    AI --> PROF["Country profiles"]
+    INST["Institutional data"] --> PROF
+    PROF --> G2{Texts complete?}
+    G2 --> HTML["index.html and reports"]
+    NEWS["News search"] --> HTML
+    G1 -.->|optional| DB[(Supabase)]
+    HTML --> PAGES["GitHub Pages"]
                     </div>
                 </div>
             </div>
