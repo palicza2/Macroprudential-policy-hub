@@ -17,6 +17,8 @@ import httpx
 from postgrest.exceptions import APIError
 from supabase import create_client, Client
 
+from country_profiles.profile_mapper import RETIRED_AI_FIELDS
+
 logger = logging.getLogger(__name__)
 
 # Import from archived supabase_migration (still in use)
@@ -282,7 +284,7 @@ class SupabaseWriter:
 
     def write_institutional_setup(self, countries_data: Dict[str, Any]) -> int:
         """
-        Upsert AI-generated institutional setup (ai_description, ai_confidence_score, etc.)
+        Upsert AI-generated institutional setup (ai_description)
         to the institutional_setup table. Requires migration 015 and existing rows.
         
         Args:
@@ -309,9 +311,7 @@ class SupabaseWriter:
                 record = {
                     "country_iso2": iso2,
                     "ai_description": inst.get("ai_description") or None,
-                    "ai_confidence_score": inst.get("ai_confidence_score"),
-                    "ai_grounding_notes": inst.get("ai_grounding_notes") or None,
-                    "ai_sources_cited": inst.get("ai_sources_cited") or None,
+                    **dict.fromkeys(RETIRED_AI_FIELDS),  # clears what older builds stored
                     "ai_generated_at": _now_iso() if inst.get("ai_description") else None,
                 }
                 # Include base fields for upsert (in case row doesn't exist yet)
@@ -321,8 +321,6 @@ class SupabaseWriter:
                         record[k] = inst[k]
 
                 record = _sanitize_for_json(record)
-                if record.get("ai_confidence_score") is not None:
-                    record["ai_confidence_score"] = float(record["ai_confidence_score"])
 
                 self.client.table("institutional_setup").upsert(
                     record,

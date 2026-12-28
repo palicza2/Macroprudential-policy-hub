@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Sequence
 from langchain_core.messages import HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 
+from utils.evidence import quote_in_source
 from utils.json_parser import safe_json_loads_list
 
 from .gold import DeltaItem, KIND_CHANGED
@@ -72,6 +73,10 @@ def _normalize_verdict(item: DeltaItem, raw: Dict[str, Any]) -> Dict[str, Any]:
     verdict = str(raw.get("verdict") or "").strip().lower()
     if verdict not in _VERDICTS:
         verdict = "unclear"
+    quote = str(raw.get("evidence_excerpt") or "").strip()
+    if verdict != "unclear" and not quote_in_source(quote, item.description):
+        logger.warning("   -> %s: verdict '%s' has no quote from the ESRB description; set to unclear", item.key, verdict)
+        return _unclear(item, f"The model said '{verdict}', but its quote is not in the ESRB description")
     fields = raw.get("conflicting_fields") or []
     if not isinstance(fields, list):
         fields = [str(fields)]
@@ -82,7 +87,7 @@ def _normalize_verdict(item: DeltaItem, raw: Dict[str, Any]) -> Dict[str, Any]:
         "measure": item.measure,
         "verdict": verdict,
         "conflicting_fields": [str(f) for f in fields],
-        "evidence_excerpt": str(raw.get("evidence_excerpt") or "").strip(),
+        "evidence_excerpt": quote,
         "proposed_patch": patch,
         "reason": str(raw.get("reason") or "").strip(),
     }
@@ -106,7 +111,7 @@ RETURN: JSON array, one object per item, same order.
 Each object:
 - verdict: "match" | "conflict" | "unclear"
 - conflicting_fields: array of gold field names that ESRB contradicts (empty if match)
-- evidence_excerpt: exact quote from the ESRB description (empty if none)
+- evidence_excerpt: exact quote from the ESRB description that supports the verdict; required for match and conflict
 - proposed_patch: object of gold field -> new value, only for fields that must change
 - reason: one short sentence
 

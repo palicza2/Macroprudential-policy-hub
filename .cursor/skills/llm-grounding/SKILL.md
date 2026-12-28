@@ -58,7 +58,7 @@ Prefer **cheap numeric checks** against parquet over enabling search-based groun
 ## Extraction vs narrative
 
 - **Narrative** (charts, sections, exec): free text, then `_clean_text` (strip `#`/`$`, bold → `<b>`, global → `<p>`/`<ul>`).
-- **Structured** (keywords, LTV/DTI fields, delta verdicts): JSON via `utils/json_parser.py`. Prefer Gemini JSON / structured output over regex-repair when adding new extractors. Require evidence quotes for limits.
+- **Structured** (keywords, LTV/DTI fields, delta verdicts): JSON via `utils/json_parser.py`. Prefer Gemini JSON / structured output over regex-repair when adding new extractors. Require evidence quotes for limits and check them with `utils/evidence.py`.
 
 BBM dashboard rows still come from gold CSVs; see skill `bbm-gold`.
 
@@ -68,7 +68,7 @@ Orchestrator passes empty graph data. `analyses['knowledge_graph_analysis']` is 
 
 ## Institutional copy
 
-Country profile descriptions use a **confidence 0–1** badge plus grounding notes and source list. `1.0` = structured data only, `0.5` = partial inference, `0.0` = no data. Do not invent NMA/NDA names.
+The page shows the stored `legal_basis` and `source_url` under the text. Do not ask the model for a confidence score or a source list. Do not invent NMA/NDA names.
 
 ## Do not
 

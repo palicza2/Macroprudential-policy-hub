@@ -731,21 +731,14 @@ function renderInstitutionalSetup(inst) {
         html += '<h4 class="institutional-setup-ai-title">AI Analysis</h4>';
         html += '<div class="institutional-setup-ai-text">' + aiDesc + '</div>';
         
-        // Grounding / confidence
-        var conf = inst.ai_confidence_score;
-        var grounding = inst.ai_grounding_notes;
-        var sources = inst.ai_sources_cited;
-        if (conf !== undefined && conf !== null) {
-            var confPct = Math.round(parseFloat(conf) * 100);
-            var confClass = confPct >= 70 ? 'high' : (confPct >= 40 ? 'medium' : 'low');
-            html += '<div class="institutional-setup-grounding">';
-            html += '<span class="confidence-badge confidence-' + confClass + '" title="Confidence in AI grounding">Confidence: ' + confPct + '%</span>';
-            if (grounding) html += ' <span class="grounding-notes">' + escapeHtml(grounding) + '</span>';
-            if (sources && sources.length) {
-                html += '<div class="sources-cited"><small>Sources: ' + escapeHtml(sources.join(', ')) + '</small></div>';
-            }
-            html += '</div>';
+        // What the text is based on: stored data, not a claim of the model
+        html += '<div class="institutional-setup-basis">Written by AI from the data on this page.';
+        if (inst.legal_basis) html += ' <strong>Legal basis:</strong> ' + escapeHtml(inst.legal_basis) + '.';
+        if (/^https?:\/\//.test(inst.source_url || '')) {
+            var link = new URL(inst.source_url);
+            html += ' <strong>Authority website:</strong> <a href="' + escapeHtml(link.href).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.hostname.replace(/^www\./, '')) + '</a>';
         }
+        html += '</div>';
         html += '</div>';
     }
     

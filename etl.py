@@ -270,7 +270,7 @@ class ETLPipeline:
             from utils import extract_rate
             df['rate'] = df['rate'].apply(extract_rate)
             gap_col = next((c for c in df.columns if 'gap' in c.lower() and 'additional' not in c.lower()), None)
-            df['credit_gap'] = pd.to_numeric(df[gap_col], errors='coerce').fillna(0.0) if gap_col else 0.0
+            df['credit_gap'] = pd.to_numeric(df[gap_col], errors='coerce') if gap_col else float('nan')  # not reported stays empty, it is not 0
             return df.sort_values(['country', 'date'], ascending=[True, False]).reset_index(drop=True)
         except Exception as e:
             logger.error(f"CCyB Error: {e}")

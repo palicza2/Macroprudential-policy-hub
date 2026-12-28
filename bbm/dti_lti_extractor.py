@@ -349,7 +349,8 @@ def extract_dti_lti_rule_from_item(
                 ai_extracted = analyzer.extract_dti_lti_fields([{"description": description}])
                 if ai_extracted and len(ai_extracted) > 0:
                     ai_data = ai_extracted[0]
-                    if isinstance(ai_data, dict) and "limit_standard" in ai_data:
+                    # No limit without a quote that is really in the description
+                    if isinstance(ai_data, dict) and ai_data.get("evidence_excerpt") and "limit_standard" in ai_data:
                         try:
                             limit_standard = float(ai_data["limit_standard"])
                         except (ValueError, TypeError):

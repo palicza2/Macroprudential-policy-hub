@@ -26,17 +26,18 @@ def ccyb_gap_groups(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
     df = ccyb_in_force(ccyb_df, today)
     if df.empty or "credit_gap" not in df.columns:
         return ""
+    missing = sorted(df.loc[df["credit_gap"].isna(), "country"])
     df = df.dropna(subset=["credit_gap"]).sort_values("credit_gap", ascending=False)
     groups = (
         ("Positive gap", df[df["credit_gap"] > 0]),
-        ("Gap of zero or not reported", df[df["credit_gap"] == 0]),
+        ("Gap of zero", df[df["credit_gap"] == 0]),
         ("Negative gap", df[df["credit_gap"] < 0]),
     )
     return "\n".join(
         f"{name} ({len(group)} countries): "
         + ("; ".join(f"{r.country} gap {r.credit_gap:.1f}, CCyB {r.rate:g}%" for r in group.itertuples()) or "none")
         for name, group in groups
-    ) + "\nThree lowest gaps: " + "; ".join(
+    ) + (f"\nGap not reported: {', '.join(missing)}" if missing else "") + "\nThree lowest gaps: " + "; ".join(
         f"{r.country} {r.credit_gap:.1f}" for r in df.sort_values("credit_gap").head(3).itertuples()
     )
 
