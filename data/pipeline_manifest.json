@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T12:37:57.218415+00:00",
+  "updated_at": "2026-12-28T12:46:30.792570+00:00",
   "bronze": {
     "ccyb": "df22921eb56e745f",
     "measures": "79d7d74140746cc3",
     "capital": "9e7ebc0db3970636"
   },
-  "parser": "20b6719e6f1a2235",
-  "silver": "30aa3a0609e2fb85",
+  "parser": "e9bf4e194d70daed",
+  "silver": "3ce7977e292648ea",
   "viz_code": "5de625ff3d8d06c8",
   "llm_code": "9820f75bfcd5d94d",
   "figures": "8ba0ab8772b1c21c",
-  "supabase_silver": "30aa3a0609e2fb85",
+  "supabase_silver": "3ce7977e292648ea",
   "news_fetched_at": "2026-09-08T22:20:29.464754+00:00",
   "skipped": {
     "etl": false,
