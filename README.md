@@ -347,10 +347,12 @@ This repository uses **GitHub Actions** to build and deploy the dashboard:
 - **Manual trigger:** Actions → **Build Dashboard** → **Run workflow**
 - **Scheduled:** 1st of every month at 06:00 UTC
 
-**The workflow:**
-1. Builds the Docker image
-2. Runs the pipeline inside the container (ETL, AI analysis, country profiles)
-3. Commits and pushes the generated `index.html`, `reports/`, and `figures/`
+**The workflow** (each job needs the one before):
+1. **Test:** runs the offline tests in `scripts/tests/`, as on every pull request
+2. **Build:** builds the Docker image and runs the pipeline inside the container (ETL, AI analysis, country profiles)
+3. **Publish:** commits and pushes the generated `index.html`, `assets/`, `reports/`, `figures/` and data files
+
+If the database rejects a table, the site is still published, but the run is marked as failed. A failed run on `master` opens an issue called "Dashboard build failed", or comments on it if it is still open.
 
 **Required secrets** (Settings → Secrets and variables → Actions):
 

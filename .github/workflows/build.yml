@@ -10,11 +10,19 @@ on:
   schedule:
     - cron: '0 6 1 * *'  # 1st of every month at 06:00 UTC
 
+permissions:
+  contents: read
+
 jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  # Runs the pipeline. Has the secrets, but cannot write to the repository.
   build:
+    needs: test
     runs-on: ubuntu-latest
-    permissions:
-      contents: write  # Allow pushing to repository
+    outputs:
+      failed_tables: ${{ steps.database.outputs.failed_tables }}
 
     steps:
     - name: Checkout repository
@@ -50,34 +58,115 @@ jobs:
           -v "${{ github.workspace }}:/app" \
           macroprudential-hub:latest
 
+    # Names only: the error texts stay out of the public summary.
+    - name: Read the database report
+      id: database
+      run: |
+        report=data/run_report.json
+        failed=""
+        if [ -f "$report" ]; then
+          failed=$(jq -er '.database.failed // {} | keys | join(", ")' "$report") \
+            || failed="unknown (run_report.json could not be read)"
+        fi
+        echo "failed_tables=$failed" >> "$GITHUB_OUTPUT"
+        if [ -n "$failed" ]; then
+          echo "**The database rejected these tables:** $failed" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    # A patch also carries deleted files, and leaves unchanged files alone.
+    # ls stops the build if a listed file is missing, so it is never deleted from the site by accident.
+    - name: Collect the files to publish
+      run: |
+        files=(index.html assets/ reports/ figures/
+          data/bbm_gold_state.json data/ltv_gold.csv data/dti_expert_table.csv
+          data/bbm_delta_report.json data/bbm_gold_proposals.json
+          data/pipeline_manifest.json data/analyses_cache.json data/countries_data.json
+          data/plots_inline_cache.json data/news_cache.parquet
+          data/processed_*.parquet data/latest_*.parquet data/trend_*.parquet
+          data/reciprocation_*.parquet data/reciprocation_meta.json
+          data/gold_*.parquet)
+        ls -d "${files[@]}" > /dev/null
+        git add "${files[@]}"
+        git diff --cached --stat
+        git diff --cached --binary --no-renames > "$RUNNER_TEMP/site.patch"
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: site-patch
+        path: ${{ runner.temp }}/site.patch
+        if-no-files-found: error
+        retention-days: 7
+
+  # Commits the generated files to master; GitHub Pages publishes them.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - uses: actions/download-artifact@v8
+      with:
+        name: site-patch
+        path: ${{ runner.temp }}
+
     - name: Commit and push dashboard
       env:
         GITHUB_TOKEN: ${{ github.token }}
       run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add index.html assets/ reports/ figures/ \
-          data/bbm_gold_state.json data/ltv_gold.csv data/dti_expert_table.csv \
-          data/bbm_delta_report.json data/bbm_gold_proposals.json \
-          data/pipeline_manifest.json data/analyses_cache.json data/countries_data.json \
-          data/plots_inline_cache.json data/news_cache.parquet \
-          data/processed_*.parquet data/latest_*.parquet data/trend_*.parquet \
-          data/reciprocation_*.parquet data/reciprocation_meta.json \
-          data/gold_*.parquet 2>/dev/null || true
-        if [ -n "$(git status --porcelain -- index.html assets/ reports/ figures/ data/ 2>/dev/null)" ]; then
-          git add index.html assets/ reports/ figures/ \
-            data/bbm_gold_state.json data/ltv_gold.csv data/dti_expert_table.csv \
-            data/bbm_delta_report.json data/bbm_gold_proposals.json \
-            data/pipeline_manifest.json data/analyses_cache.json data/countries_data.json \
-            data/plots_inline_cache.json data/news_cache.parquet \
-            data/processed_*.parquet data/latest_*.parquet data/trend_*.parquet \
-            data/reciprocation_*.parquet data/reciprocation_meta.json \
-            data/gold_*.parquet
-          git commit -m "Auto-update dashboard files [skip ci]"
+        if [ -s "$RUNNER_TEMP/site.patch" ]; then
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git apply --index --whitespace=nowarn "$RUNNER_TEMP/site.patch"
+          git commit --quiet -m "Auto-update dashboard files [skip ci]"
           git fetch origin master
-          git restore . || true
           git rebase origin/master
-          git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git HEAD:master
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" HEAD:master
         else
           echo "No changes to commit"
+        fi
+
+    # The site is published by now, but the run must not look successful.
+    - name: Fail if the database rejected tables
+      if: needs.build.outputs.failed_tables != ''
+      env:
+        FAILED_TABLES: ${{ needs.build.outputs.failed_tables }}
+      run: |
+        echo "::error::The site was published, but the database rejected: $FAILED_TABLES"
+        exit 1
+
+  # Opens one issue, or comments on it while it is still open.
+  # Also runs if a job timed out or was skipped, but not if a person cancelled the run.
+  alert:
+    needs: [test, build, publish]
+    if: ${{ !cancelled() && needs.publish.result != 'success' && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+
+    steps:
+    - name: Open or update the issue
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        TITLE: Dashboard build failed
+        BODY: |
+          A run of the Build Dashboard workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+          - Test: ${{ needs.test.result }}
+          - Build: ${{ needs.build.result }}
+          - Publish: ${{ needs.publish.result }}
+          - Tables rejected by the database: ${{ needs.build.outputs.failed_tables || 'none reported' }}
+
+          Close this issue once a run succeeds again.
+      run: |
+        number=$(gh issue list --state open --app github-actions --json number,title \
+          --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+        if [ -n "$number" ]; then
+          gh issue comment "$number" --body "$BODY"
+        else
+          gh issue create --title "$TITLE" --body "$BODY" --assignee "$GITHUB_REPOSITORY_OWNER"
         fi

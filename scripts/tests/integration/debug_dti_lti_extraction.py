@@ -2,7 +2,7 @@
 import pandas as pd
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from llm_analysis import LLMAnalyzer
 from config import LLM_CONFIG

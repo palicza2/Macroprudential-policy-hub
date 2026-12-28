@@ -70,7 +70,7 @@ ESRB `measure_type` on silver BBM parquet is free text (`type of measure`). Gold
 
 ```bash
 python -m unittest scripts.tests.test_bbm_gold_delta
-python scripts/tests/test_bbm_dti_lti.py
+python scripts/tests/integration/test_bbm_dti_lti.py
 ```
 
 ## Code map

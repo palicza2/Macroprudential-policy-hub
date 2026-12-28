@@ -83,7 +83,7 @@ python -m unittest scripts.tests.test_pipeline_manifest
 python -m unittest scripts.tests.test_bbm_gold_delta
 ```
 
-Broader BBM/extraction scripts: `scripts/tests/`.
+Broader BBM/extraction scripts: `scripts/tests/integration/`.
 
 ## Layout
 
