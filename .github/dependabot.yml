@@ -1,0 +1,48 @@
+# At most one pull request a month for each of the three groups.
+version: 2
+updates:
+  # Updates requirements.txt and requirements-lock.txt together.
+  # Only the direct packages: indirect ones must fit them, so they are renewed
+  # with the command at the top of requirements-lock.txt. Run it too if the
+  # Tests check fails on a Dependabot pull request.
+  # Keep this list the same as requirements.txt.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    allow:
+      - dependency-name: pandas
+      - dependency-name: requests
+      - dependency-name: plotly
+      - dependency-name: jinja2
+      - dependency-name: python-dotenv
+      - dependency-name: langchain-google-genai
+      - dependency-name: langgraph
+      - dependency-name: country_converter
+      - dependency-name: pyarrow
+      - dependency-name: openpyxl
+      - dependency-name: tabulate
+      - dependency-name: supabase
+    groups:
+      python-packages:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Fixes of the same Python version only. A new Python version also needs a new lock file.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      docker:
+        patterns: ["*"]
