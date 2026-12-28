@@ -112,7 +112,7 @@ async function fetchFromSupabase(table, options = {}) {
 async function fetchCCyBDecisions(countryIso2 = null, limit = 10) {
     const options = {
         select: '*',
-        order: 'effective_date.desc',
+        order: 'effective_date.desc,decision_date.desc.nullslast',
         limit: limit,
     };
     
@@ -233,7 +233,7 @@ async function fetchCountryProfile(countryIso2) {
         const [country, osiiSnapshot, ccybDecisions, syrbMeasures, bbmMeasures, instResult] = await Promise.all([
             fetchFromSupabase('countries', { filter: { iso2: countryIso2 }, limit: 1 }),
             fetchFromSupabase('mv_latest_osii_snapshot', { filter: { country_iso2: countryIso2 }, limit: 1 }),
-            fetchFromSupabase('ccyb_decisions', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc' }),
+            fetchFromSupabase('ccyb_decisions', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc,decision_date.asc' }),
             fetchFromSupabase('syrb_measures', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc' }),
             fetchFromSupabase('bbm_measures', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc' }),
             instFetch,
@@ -334,7 +334,8 @@ async function fetchCountryProfile(countryIso2) {
             total_capital: null,
         };
 
-        const ccybHistory = (ccybDecisions || []).map(function(d) {
+        // One rate per start date: the table also holds decisions that were revised before they applied
+        const ccybHistory = schedule.map(function(d) {
             return {
                 date: d.effective_date || d.date || '',
                 rate: parseFloat(d.rate) || 0,

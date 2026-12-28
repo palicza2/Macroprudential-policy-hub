@@ -1,0 +1,28 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [master]
+  workflow_call:  # Used by build.yml before every build
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    # Same Python version and packages as the real build
+    - name: Build Docker image
+      run: docker build -t macroprudential-hub:latest .
+
+    # Runs every scripts/tests/test_*.py; scripts/tests/integration/ is left out.
+    # --network none makes a test fail if it needs the internet.
+    - name: Run offline tests
+      run: |
+        docker run --rm --network none \
+          -v "${{ github.workspace }}:/app" \
+          macroprudential-hub:latest \
+          python -m unittest discover -s scripts/tests

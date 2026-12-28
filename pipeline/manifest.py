@@ -4,7 +4,7 @@ Pipeline manifest: content hashes that decide which stages can be skipped.
 Bronze (Excel) + parser code fingerprint → silver skip
 Silver + viz code → plot skip
 Silver + figures + llm code → Gemini skip
-Silver → Supabase upsert skip
+Silver + database writer code → Supabase upsert skip
 News uses a separate TTL, not the Excel hash.
 """
 from __future__ import annotations
@@ -47,6 +47,11 @@ LLM_RELATIVE = (
     "syrb.py",
     "country_profiles/profile_generator.py",
     "country_profiles/data_aggregators.py",
+)
+
+SUPABASE_RELATIVE = (
+    "pipeline/writers/supabase_writer.py",
+    "archive/supabase_migration/transformers.py",
 )
 
 PLOT_KEYS = (
@@ -173,6 +178,9 @@ class PipelineManifest:
     def llm_fingerprint(self) -> str:
         return sha256_files(self.base_dir, LLM_RELATIVE)
 
+    def supabase_fingerprint(self) -> str:
+        return sha256_files(self.base_dir, SUPABASE_RELATIVE)
+
     def silver_fingerprint(self) -> str:
         from config import FILES
         return sha256_paths([
@@ -286,11 +294,15 @@ class PipelineManifest:
         else:
             plan.reasons["llm"] = "silver, figures, LLM code, or analyses cache missing"
 
-        plan.supabase = bool(prev.get("silver")) and silver == prev.get("supabase_silver")
+        plan.supabase = (
+            bool(prev.get("silver"))
+            and silver == prev.get("supabase_silver")
+            and self.supabase_fingerprint() == prev.get("supabase_code")
+        )
         if plan.supabase:
-            plan.reasons["supabase"] = "silver unchanged since last upsert"
+            plan.reasons["supabase"] = "silver and writer code unchanged since last upsert"
         else:
-            plan.reasons["supabase"] = "silver changed or no prior upsert"
+            plan.reasons["supabase"] = "silver or writer code changed, or no prior upsert"
 
         plan.news = self._news_fresh(prev, news_ttl_days)
         if plan.news:
@@ -324,9 +336,9 @@ class PipelineManifest:
         prev = self.load()
         silver = self.silver_fingerprint()
         if supabase_wrote:
-            supabase_silver = silver
+            supabase_silver, supabase_code = silver, self.supabase_fingerprint()
         else:
-            supabase_silver = prev.get("supabase_silver")
+            supabase_silver, supabase_code = prev.get("supabase_silver"), prev.get("supabase_code")
         out = {
             "version": MANIFEST_VERSION,
             "updated_at": now_iso(),
@@ -337,6 +349,7 @@ class PipelineManifest:
             "llm_code": self.llm_fingerprint(),
             "figures": self.figures_fingerprint(),
             "supabase_silver": supabase_silver,
+            "supabase_code": supabase_code,
             "news_fetched_at": now_iso() if news_fetched else prev.get("news_fetched_at"),
             "skipped": {
                 "etl": plan.etl,

@@ -6,13 +6,19 @@ Handles writing data to Supabase during pipeline execution.
 import math
 import logging
 import os
+import re
 from datetime import datetime
 import pandas as pd
 import numpy as np
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Callable, Optional, List
 from pathlib import Path
 
+import httpx
+from postgrest.exceptions import APIError
 from supabase import create_client, Client
+
+logger = logging.getLogger(__name__)
+
 # Import from archived supabase_migration (still in use)
 # TODO: Refactor to remove dependency on archived module
 import sys
@@ -42,8 +48,6 @@ except ImportError:
     transform_dti_lti_data = None
     transform_ltv_data = None
     transform_countries = None
-
-logger = logging.getLogger(__name__)
 
 
 def _now_iso() -> str:
@@ -75,8 +79,23 @@ def _sanitize_for_json(obj: Any) -> Any:
     return obj
 
 
+_SECRET_ENV = ("SUPABASE_SERVICE_KEY", "SUPABASE_KEY", "SUPABASE_DB_PASSWORD")
+_SECRET_TEXT = re.compile(r"\b\w+://\S+|\beyJ[\w.-]+|\bsb_(?:secret|publishable)_[\w-]+")
+_NO_MATCHING_KEY = "42P10"  # Postgres: no unique constraint matches the ON CONFLICT columns
+
+
+def short_error(error: Exception, limit: int = 200) -> str:
+    """One line for the run report and the log summary, without keys or URLs."""
+    text = getattr(error, "message", None) or str(error) or type(error).__name__
+    for name in _SECRET_ENV:
+        secret = os.getenv(name, "").strip()
+        if secret:
+            text = text.replace(secret, "[removed]")
+    return " ".join(_SECRET_TEXT.sub("[removed]", text).split())[:limit]
+
+
 class SupabaseWriter:
-    """Writes pipeline data to Supabase."""
+    """Writes pipeline data to Supabase. Each table is written on its own; `report()` tells how it went."""
     
     def __init__(self, enabled: bool = None):
         """
@@ -89,9 +108,14 @@ class SupabaseWriter:
             enabled = os.getenv("ENABLE_SUPABASE", "false").lower() in ("true", "1", "yes")
         
         self.enabled = enabled
+        self.requested = bool(enabled)
+        self.written: Dict[str, int] = {}
+        self.failed: Dict[str, str] = {}
         
         if self.enabled:
             try:
+                if SupabaseConfig is None:
+                    raise RuntimeError("supabase_migration module not found")
                 config = SupabaseConfig()
                 # Use service key for writes
                 if config.service_key:
@@ -102,7 +126,8 @@ class SupabaseWriter:
                     self.client = create_client(config.url, config.anon_key)
                 self.config = config
             except Exception as e:
-                logger.error(f"Failed to initialize Supabase writer: {e}")
+                self.failed["connection"] = short_error(e)
+                logger.error("Failed to initialize Supabase writer: %s", self.failed["connection"])
                 logger.warning("Disabling Supabase writer. Pipeline will continue without Supabase writes.")
                 self.enabled = False
                 self.client = None
@@ -115,6 +140,59 @@ class SupabaseWriter:
         """Check if Supabase writing is enabled."""
         return self.enabled and self.client is not None
     
+    def report(self) -> Dict[str, Any]:
+        """Rows written and errors per table. `enabled` is what was asked for, also if the start failed."""
+        return {"enabled": self.requested, "written": dict(self.written), "failed": dict(self.failed)}
+
+    def _write_table(self, table: str, write: Callable[[], int]) -> Optional[int]:
+        """Run one table's write. An error is recorded and does not stop the other tables or the pipeline."""
+        logger.info("Writing %s to Supabase...", table)
+        try:
+            count = write()
+            if not count:
+                raise RuntimeError("no usable rows in the source data")
+        except Exception as e:
+            self.failed[table] = short_error(e)
+            logger.error("Error writing %s to Supabase: %s", table, self.failed[table])
+            return None
+        self.written[table] = count
+        logger.info("  -> %s rows written to %s", count, table)
+        return count
+
+    def _upsert(self, table: str, records: List[Dict[str, Any]], **options) -> int:
+        if not records:
+            return 0
+        response = self.client.table(table).upsert(_sanitize_for_json(records), **options).execute()
+        return len(response.data) if response.data else len(records)
+
+    def _upsert_ccyb(self, records: List[Dict[str, Any]]) -> int:
+        """
+        Write every CCyB decision. A rate can be revised before it starts, so one start
+        date may have several decisions; the readers let the latest one win.
+
+        Without migration 021 the table holds one row per start date: then the latest decision is kept.
+        """
+        if not records:
+            return 0
+        df = pd.DataFrame(records)
+        key = ["country_iso2", "effective_date", "decision_date"]
+        # Of two rows with the same key the last one counts, as in ccyb_schedule. A missing
+        # decision date is a value of its own here and in the constraint (NULLS NOT DISTINCT).
+        unique = df.drop_duplicates(subset=key, keep="last")
+        conflicts = len(df.drop_duplicates()) - len(unique)
+        if conflicts:
+            logger.warning("%s CCyB rows share country, start and decision date but differ; the last one is kept", conflicts)
+        try:
+            return self._upsert("ccyb_decisions", unique.to_dict("records"), on_conflict=",".join(key))
+        except APIError as e:
+            if e.code != _NO_MATCHING_KEY:
+                raise
+        logger.warning("Migration 021 is not applied: writing only the latest CCyB decision per start date")
+        decided = unique["decision_date"].where(unique["decision_date"].notna(), unique["effective_date"])
+        latest = unique.assign(_decided=decided).sort_values("_decided", kind="stable")
+        latest = latest.drop_duplicates(subset=key[:2], keep="last").drop(columns="_decided")
+        return self._upsert("ccyb_decisions", latest.to_dict("records"), on_conflict=",".join(key[:2]))
+
     def _replace_rows(self, table: str, records: List[Dict[str, Any]]) -> int:
         """
         Make `records` the full content of a table that has no natural key.
@@ -122,6 +200,9 @@ class SupabaseWriter:
         New rows go in first and older ones are removed only after that succeeds,
         so a failed insert leaves the previous data in place.
         """
+        if not records:
+            return 0
+        records = _sanitize_for_json(records)
         inserted = self.client.table(table).insert(records).execute().data or []
         if len(inserted) != len(records):
             raise RuntimeError(f"{table}: inserted {len(inserted)} of {len(records)} rows; old rows kept")
@@ -144,78 +225,33 @@ class SupabaseWriter:
         if not self.is_enabled():
             return {}
         
-        results = {}
-        
-        try:
-            # 1. Countries (if not already in DB, or update if needed)
-            logger.info("Writing countries to Supabase...")
-            # transform_countries needs all dataframes to extract unique countries
-            countries_records = transform_countries(
-                ccyb_df if ccyb_df is not None and not ccyb_df.empty else pd.DataFrame(),
-                syrb_df if syrb_df is not None and not syrb_df.empty else pd.DataFrame(),
-                bbm_df if bbm_df is not None and not bbm_df.empty else pd.DataFrame(),
-                osii_df if osii_df is not None and not osii_df.empty else pd.DataFrame()
-            )
-            if countries_records:
-                # Remove duplicates
-                countries_df = pd.DataFrame(countries_records)
-                countries_df = countries_df.drop_duplicates(subset=['iso2'])
-                records = _sanitize_for_json(countries_df.to_dict('records'))
-                response = self.client.table("countries").upsert(records).execute()
-                results['countries'] = len(response.data) if response.data else len(records)
-                logger.info(f"  -> {results['countries']} countries written")
-            
-            # 2. CCyB Decisions
-            if ccyb_df is not None and not ccyb_df.empty:
-                logger.info("Writing CCyB decisions to Supabase...")
-                ccyb_records = transform_ccyb_data(ccyb_df)
-                if ccyb_records:
-                    # Remove duplicates
-                    ccyb_df_clean = pd.DataFrame(ccyb_records)
-                    ccyb_df_clean = ccyb_df_clean.drop_duplicates(subset=['country_iso2', 'effective_date'])
-                    records = _sanitize_for_json(ccyb_df_clean.to_dict('records'))
-                    response = self.client.table("ccyb_decisions").upsert(
-                        records,
-                        on_conflict="country_iso2,effective_date"
-                    ).execute()
-                    results['ccyb'] = len(response.data) if response.data else len(records)
-                    logger.info(f"  -> {results['ccyb']} CCyB decisions written")
-            
-            # 3. SyRB Measures
-            if syrb_df is not None and not syrb_df.empty:
-                logger.info("Writing SyRB measures to Supabase...")
-                syrb_records = transform_syrb_data(syrb_df)
-                if syrb_records:
-                    records = _sanitize_for_json(pd.DataFrame(syrb_records).to_dict('records'))
-                    results['syrb'] = self._replace_rows("syrb_measures", records)
-                    logger.info(f"  -> {results['syrb']} SyRB measures written")
-            
-            # 4. BBM Measures
-            if bbm_df is not None and not bbm_df.empty:
-                logger.info("Writing BBM measures to Supabase...")
-                bbm_records = transform_bbm_data(bbm_df)
-                if bbm_records:
-                    records = _sanitize_for_json(pd.DataFrame(bbm_records).to_dict('records'))
-                    results['bbm'] = self._replace_rows("bbm_measures", records)
-                    logger.info(f"  -> {results['bbm']} BBM measures written")
-            
-            # 5. OSII Banks
-            if osii_df is not None and not osii_df.empty:
-                logger.info("Writing OSII banks to Supabase...")
-                osii_records = transform_osii_data(osii_df)
-                if osii_records:
-                    records = _sanitize_for_json(pd.DataFrame(osii_records).to_dict('records'))
-                    results['osii'] = self._replace_rows("osii_banks", records)
-                    logger.info(f"  -> {results['osii']} OSII banks written")
-            
-            # Snapshots and trends are materialized views (mv_*); database triggers
-            # refresh them whenever the tables above change.
+        def frame(df):
+            return df if df is not None else pd.DataFrame()
 
-        except Exception as e:
-            logger.error(f"Error writing ETL data to Supabase: {e}", exc_info=True)
-            # Don't raise - allow pipeline to continue
-        
-        return results
+        def write_countries():
+            records = transform_countries(frame(ccyb_df), frame(syrb_df), frame(bbm_df), frame(osii_df))
+            return self._upsert("countries", records)
+
+        # Parent of the foreign keys. If it fails, the other tables are still tried: the countries
+        # are normally there from earlier builds, and if one is missing the database rejects the table.
+        writes = {"countries": ("countries", write_countries)}
+        if not frame(ccyb_df).empty:
+            writes["ccyb"] = ("ccyb_decisions", lambda: self._upsert_ccyb(transform_ccyb_data(ccyb_df)))
+        if not frame(syrb_df).empty:
+            writes["syrb"] = ("syrb_measures", lambda: self._replace_rows("syrb_measures", transform_syrb_data(syrb_df)))
+        if not frame(bbm_df).empty:
+            writes["bbm"] = ("bbm_measures", lambda: self._replace_rows("bbm_measures", transform_bbm_data(bbm_df)))
+        if not frame(osii_df).empty:
+            writes["osii"] = ("osii_banks", lambda: self._replace_rows("osii_banks", transform_osii_data(osii_df)))
+
+        # Snapshots and trends are materialized views (mv_*); database triggers
+        # refresh them whenever the tables above change.
+        return self._write_all(writes)
+
+    def _write_all(self, writes: Dict[str, Any]) -> Dict[str, int]:
+        """Run {result name: (table, write)} and return the row counts of those that worked."""
+        counts = {name: self._write_table(table, write) for name, (table, write) in writes.items()}
+        return {name: count for name, count in counts.items() if count is not None}
     
     def write_bbm_structured_data(
         self,
@@ -231,46 +267,18 @@ class SupabaseWriter:
         if not self.is_enabled():
             return {}
         
-        results = {}
-        
-        try:
-            # 1. DTI/LTI Rules
-            if dti_lti_df is not None and not dti_lti_df.empty:
-                logger.info("Writing DTI/LTI rules to Supabase...")
-                dti_lti_records = transform_dti_lti_data(dti_lti_df)
-                if dti_lti_records:
-                    # Remove duplicates
-                    df = pd.DataFrame(dti_lti_records)
-                    df = df.drop_duplicates(subset=['country_iso2', 'measure_code'])
-                    records = _sanitize_for_json(df.to_dict('records'))
-                    response = self.client.table("dti_lti_rules").upsert(
-                        records,
-                        on_conflict="country_iso2,measure_code"
-                    ).execute()
-                    results['dti_lti'] = len(response.data) if response.data else len(records)
-                    logger.info(f"  -> {results['dti_lti']} DTI/LTI rules written")
-            
-            # 2. LTV Rules
-            if ltv_df is not None and not ltv_df.empty:
-                logger.info("Writing LTV rules to Supabase...")
-                ltv_records = transform_ltv_data(ltv_df)
-                if ltv_records:
-                    # Remove duplicates
-                    df = pd.DataFrame(ltv_records)
-                    df = df.drop_duplicates(subset=['country_iso2'])
-                    records = _sanitize_for_json(df.to_dict('records'))
-                    response = self.client.table("ltv_rules").upsert(
-                        records,
-                        on_conflict="country_iso2"
-                    ).execute()
-                    results['ltv'] = len(response.data) if response.data else len(records)
-                    logger.info(f"  -> {results['ltv']} LTV rules written")
-            
-        except Exception as e:
-            logger.error(f"Error writing BBM structured data to Supabase: {e}", exc_info=True)
-            # Don't raise - allow pipeline to continue
-        
-        return results
+        def upsert_unique(table, records, key):
+            unique = pd.DataFrame(records).drop_duplicates(subset=key) if records else pd.DataFrame()
+            return self._upsert(table, unique.to_dict("records"), on_conflict=",".join(key))
+
+        writes = {}
+        if dti_lti_df is not None and not dti_lti_df.empty:
+            writes["dti_lti"] = ("dti_lti_rules", lambda: upsert_unique(
+                "dti_lti_rules", transform_dti_lti_data(dti_lti_df), ["country_iso2", "measure_code"]))
+        if ltv_df is not None and not ltv_df.empty:
+            writes["ltv"] = ("ltv_rules", lambda: upsert_unique(
+                "ltv_rules", transform_ltv_data(ltv_df), ["country_iso2"]))
+        return self._write_all(writes)
 
     def write_institutional_setup(self, countries_data: Dict[str, Any]) -> int:
         """
@@ -281,21 +289,22 @@ class SupabaseWriter:
             countries_data: Dict mapping country name to profile data with institutional_setup
             
         Returns:
-            Number of records updated, or 0 on failure
+            Number of records updated. A rejected row does not stop the others.
         """
         if not self.is_enabled() or not countries_data:
             return 0
         
         count = 0
-        try:
-            for country_name, profile in countries_data.items():
+        errors = {}
+        for country_name, profile in countries_data.items():
+            try:
                 inst = profile.get("institutional_setup")
                 if not inst or not isinstance(inst, dict):
                     continue
                 iso2 = profile.get("iso2") or inst.get("country_iso2")
                 if not iso2:
                     continue
-                
+
                 # Build update record (AI columns + base fields if present)
                 record = {
                     "country_iso2": iso2,
@@ -310,20 +319,29 @@ class SupabaseWriter:
                           "legal_basis", "decision_making_body", "relationship_to_cb", "key_regulations", "source_url"):
                     if k in inst and inst[k] is not None:
                         record[k] = inst[k]
-                
+
                 record = _sanitize_for_json(record)
                 if record.get("ai_confidence_score") is not None:
                     record["ai_confidence_score"] = float(record["ai_confidence_score"])
-                
+
                 self.client.table("institutional_setup").upsert(
                     record,
                     on_conflict="country_iso2"
                 ).execute()
                 count += 1
-            
-            if count:
-                logger.info(f"  -> {count} institutional_setup AI records written")
-        except Exception as e:
-            logger.warning(f"Failed to write institutional_setup AI to Supabase (table may not exist): {e}")
+            except httpx.TransportError as e:
+                # The database cannot be reached: do not wait for a timeout per country
+                errors[country_name] = e
+                break
+            except Exception as e:
+                errors[country_name] = e
+
+        if count:
+            self.written["institutional_setup"] = count
+            logger.info(f"  -> {count} institutional_setup AI records written")
+        if errors:
+            country_name, first = next(iter(errors.items()))
+            self.failed["institutional_setup"] = f"{len(errors)} rows failed, first {country_name}: {short_error(first)}"
+            logger.error("Error writing institutional_setup to Supabase: %s", self.failed["institutional_setup"])
         
         return count

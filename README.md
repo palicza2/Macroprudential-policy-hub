@@ -145,7 +145,7 @@ Set `FORCE_REBUILD=true` to rebuild everything, even if the inputs have not chan
 2. **Build:** builds the Docker image and runs the pipeline.
 3. **Publish:** commits the result to `master`, which GitHub Pages publishes.
 
-If the database rejects a table, the site is still published, but the run is marked as failed. A failed run opens an issue in the repository.
+If the database rejects a table, the site is still published, but the run is marked as failed. A failed run on `master` opens an issue, or comments on the open one.
 
 It needs these repository secrets:
 
