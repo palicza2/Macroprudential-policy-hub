@@ -1,0 +1,936 @@
+{
+ "made_by": "Claude Opus 5.6, an AI model. Proposals only, not validation.",
+ "proposals": {
+  "executive_summary.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rates and date agree.",
+   "evidence": [
+    "ccyb_changes?iso2=CY&date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "executive_summary.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rates and date agree.",
+   "evidence": [
+    "ccyb_changes?iso2=PL&date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "executive_summary.9": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All five announced rates and dates agree.",
+   "evidence": [
+    "ccyb_announced:country,date,rate"
+   ]
+  },
+  "executive_summary.17": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": true,
+   "reason": "The date is right. But both measures have existed since 2011 and were only changed in August 2026. Decide whether a reader would take them for new measures.",
+   "evidence": [
+    "bbm_entries?Reference of measure=LT.LTVR.1844:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?Reference of measure=LT.DSTI.1845:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?iso2=LT&date<=2016-01-01:Reference of measure,measure_type,date"
+   ]
+  },
+  "executive_summary.19": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Measure and date agree. The ESRB files it under DSTI and describes it as a DSCR.",
+   "evidence": [
+    "bbm_entries?Reference of measure=MT.DSTI.1898:Reference of measure,measure_type,date,status,Intermediate Objective,description"
+   ]
+  },
+  "executive_summary.20": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Counts and month agree.",
+   "evidence": [
+    "month_end_counts?month>=2025-12&month<=2026-12:month,bbm: n_countries"
+   ]
+  },
+  "ccyb_section_summary.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All six countries, rates and dates agree.",
+   "evidence": [
+    "ccyb_changes?date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "ccyb_section_summary.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The list of changes in the period has only increases.",
+   "evidence": [
+    "ccyb_changes?date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "syrb_section_summary.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Counts, country and date agree.",
+   "evidence": [
+    "month_end_counts?month>=2026-06&month<=2026-07:month,syrb: Sectoral SyRB",
+    "syrb_entries?iso2=BE&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "syrb_section_summary.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Range, exposure and date agree.",
+   "evidence": [
+    "syrb_entries?iso2=HU&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "syrb_section_summary.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate, date and wider scope agree.",
+   "evidence": [
+    "syrb_entries?iso2=MT&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "syrb_section_summary.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "7% is the highest rate in force.",
+   "evidence": [
+    "syrb_entries?in_force=True&rate_numeric>=3:country,exposure_type,rate_numeric,date"
+   ]
+  },
+  "syrb_section_summary.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rates and exposures agree.",
+   "evidence": [
+    "syrb_entries?iso2=PT&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description",
+    "syrb_entries?iso2=AT&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "bbm_section_summary.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": true,
+   "reason": "The date is right. The text leaves out that both are recommendations, only for investment and third homes. Decide whether that misleads.",
+   "evidence": [
+    "bbm_entries?Reference of measure=CZ.DETI.1834:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?Reference of measure=CZ.LTVR.1833:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?Reference of measure=CZ.LTVR.1071:Reference of measure,measure_type,date,status,Intermediate Objective,description"
+   ]
+  },
+  "bbm_section_summary.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Counts and month agree.",
+   "evidence": [
+    "month_end_counts?month>=2025-12&month<=2026-12:month,bbm: n_countries"
+   ]
+  },
+  "ccyb_diffusion_analysis.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The list of changes in the period has only increases.",
+   "evidence": [
+    "ccyb_changes?date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "ccyb_history_analysis.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Six countries, all increases.",
+   "evidence": [
+    "ccyb_changes?date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "ccyb_history_analysis.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rates and dates agree.",
+   "evidence": [
+    "ccyb_changes?iso2=PT&date>=2025-12-29&date<=2026-12-28:country,date,before,rate",
+    "ccyb_changes?iso2=CY&date>=2025-12-29&date<=2026-12-28:country,date,before,rate"
+   ]
+  },
+  "ccyb_history_analysis.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Four countries have announced changes.",
+   "evidence": [
+    "ccyb_announced:country,date,rate"
+   ]
+  },
+  "ccyb_level_analysis.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "These three countries have the highest rate.",
+   "evidence": [
+    "ccyb_in_force?rate>=2:country,rate"
+   ]
+  },
+  "risk_analysis_text.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Gaps and rates agree. The wording is clumsy (\"both ... respectively\").",
+   "evidence": [
+    "ccyb_in_force?iso2=NO:country,rate,credit_gap",
+    "ccyb_in_force?iso2=IS:country,rate,credit_gap",
+    "ccyb_in_force?iso2=DK:country,rate,credit_gap",
+    "ccyb_in_force?iso2=NL:country,rate,credit_gap"
+   ]
+  },
+  "risk_analysis_text.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The three lowest gaps and their order agree.",
+   "evidence": [
+    "ccyb_in_force?credit_gap<=-34:country,credit_gap"
+   ]
+  },
+  "ccyb_decisions_analysis.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Five of the ten latest decisions start in 2027.",
+   "evidence": [
+    "ccyb_latest_decisions:country,decision_date,date,rate,status"
+   ]
+  },
+  "ccyb_decisions_analysis.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate, date and all three reasons are in the justification.",
+   "evidence": [
+    "ccyb_latest_decisions?iso2=LT:country,decision_date,date,rate,justification"
+   ]
+  },
+  "ccyb_decisions_analysis.9": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": true,
+   "reason": "Rate, date and reason agree. The text leaves out the main idea, a neutral rate of 2%. Decide whether that misleads.",
+   "evidence": [
+    "ccyb_latest_decisions?iso2=PL:country,decision_date,date,rate,justification"
+   ]
+  },
+  "syrb_trend_analysis.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Nine countries in every month.",
+   "evidence": [
+    "month_end_counts:month,syrb: General SyRB"
+   ]
+  },
+  "syrb_sectoral_analysis.2": {
+   "label": "contradicted",
+   "severity": "high",
+   "error_type": "date",
+   "unclear": true,
+   "reason": "Rates agree, start dates do not. Portugal has had 4% since 1 October 2024 and Lithuania 2% since 1 July 2022. The dates in the text are those of later decisions that kept the rate.",
+   "evidence": [
+    "syrb_entries?iso2=PT&rate_numeric>=1:reference,exposure_type,rate_numeric,date,status,description",
+    "syrb_entries?iso2=LT&rate_numeric>=1:reference,exposure_type,rate_numeric,date,status,description"
+   ]
+  },
+  "syrb_active_analysis.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rates and coverage agree.",
+   "evidence": [
+    "syrb_entries?iso2=SE&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description",
+    "syrb_entries?iso2=IS&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "syrb_active_analysis.9": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate and exposure agree. The limit to IRB retail exposures is left out.",
+   "evidence": [
+    "syrb_entries?iso2=PT&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "syrb_decisions_analysis.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate, date and wider scope agree.",
+   "evidence": [
+    "syrb_entries?iso2=MT&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "capital_overall_analysis.6": {
+   "label": "contradicted",
+   "severity": "high",
+   "error_type": "number",
+   "unclear": false,
+   "reason": "Finland has 6%, but Austria has 7.25%.",
+   "evidence": [
+    "capital_overall?iso2=AT",
+    "capital_overall?iso2=FI"
+   ]
+  },
+  "bbm_diffusion_analysis.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The count changed from 28 to 27.",
+   "evidence": [
+    "month_end_counts?month>=2025-12&month<=2026-12:month,bbm: n_countries"
+   ]
+  },
+  "bbm_analysis.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Measures, date and objective agree.",
+   "evidence": [
+    "bbm_entries?Reference of measure=BG.LTVR.1602:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?iso2=BG&date>=2024-10-01:Reference of measure,measure_type,date,Intermediate Objective"
+   ]
+  },
+  "bbm_analysis.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Measures, date, status and objective agree.",
+   "evidence": [
+    "bbm_entries?Reference of measure=AT.LTVR.1722:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?iso2=AT&in_force=True:Reference of measure,measure_type,date,Intermediate Objective"
+   ]
+  },
+  "bbm_decisions_analysis.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All six countries have measures in force.",
+   "evidence": [
+    "bbm_entries?iso2=LT&date>=2025-07-01:Reference of measure,date,status",
+    "bbm_entries?iso2=CZ&date>=2025-07-01:Reference of measure,date,status",
+    "bbm_entries?iso2=MT&date>=2025-07-01:Reference of measure,date,status",
+    "bbm_entries?iso2=HU&date>=2025-07-01:Reference of measure,date,status",
+    "bbm_entries?iso2=AT&date>=2025-07-01:Reference of measure,date,status",
+    "bbm_entries?iso2=HR&date>=2025-07-01:Reference of measure,date,status"
+   ]
+  },
+  "bbm_decisions_analysis.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Date, interest rate floor and borrower groups agree. \"Were applicable on\" is clumsy for \"apply from\".",
+   "evidence": [
+    "bbm_entries?Reference of measure=LT.LTVR.1844:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "bbm_entries?Reference of measure=LT.DSTI.1845:Reference of measure,measure_type,date,status,Intermediate Objective,description"
+   ]
+  },
+  "bbm_decisions_analysis.4": {
+   "label": "contradicted",
+   "severity": "medium",
+   "error_type": "wording",
+   "unclear": true,
+   "reason": "The date is right, the scope is not. The rule covers all lending to legal persons for residential property; buy-to-let is only one part. Decide whether this is an error or a short form.",
+   "evidence": [
+    "bbm_entries?Reference of measure=MT.DSTI.1898:Reference of measure,measure_type,date,status,Intermediate Objective,description"
+   ]
+  },
+  "ltv_analysis.1": {
+   "label": "contradicted",
+   "severity": "high",
+   "error_type": "number",
+   "unclear": true,
+   "reason": "Greece: the ESRB entry says 90% for first-time buyers and 80% for later buyers. The table on the page has the same mistake, so the text repeats an error in its input.",
+   "evidence": [
+    "bbm_entries?Reference of measure=GR.LTVR.1520:Reference of measure,measure_type,date,status,Intermediate Objective,description",
+    "ltv_table?Country=GR:Country,Limit_FTB_OOO,Limit_SSB_BTL,Exception_Quota",
+    "ltv_table?Country=DK:Country,Limit_FTB_OOO,Limit_SSB_BTL,Exception_Quota",
+    "ltv_table?Country=NL:Country,Limit_FTB_OOO,Limit_SSB_BTL,Exception_Quota"
+   ]
+  },
+  "ltv_analysis.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Limits and quotas agree.",
+   "evidence": [
+    "ltv_table?Country=BE:Country,Limit_FTB_OOO,Limit_SSB_BTL,Exception_Quota",
+    "ltv_table?Country=IE:Country,Limit_FTB_OOO,Limit_SSB_BTL,Exception_Quota",
+    "bbm_entries?Reference of measure=IE.LTVR.1290:Reference of measure,measure_type,date,status,Intermediate Objective,description"
+   ]
+  },
+  "ltv_analysis.4": {
+   "label": "contradicted",
+   "severity": "medium",
+   "error_type": "status",
+   "unclear": true,
+   "reason": "The ESRB lists a 90% LTV limit for green loans in Hungary. The table given to the model did not have it. The sentence also speaks about the input, not about policy.",
+   "evidence": [
+    "bbm_entries?Reference of measure=HU.LTVR.1670:Reference of measure,measure_type,date,status,Intermediate Objective,description"
+   ]
+  },
+  "profile_austria.8": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=AT:decision_making_body"
+   ]
+  },
+  "profile_belgium.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The only entry in force sets the rate to 0%.",
+   "evidence": [
+    "syrb_entries?iso2=BE&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_czech_republic.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees.",
+   "evidence": [
+    "ccyb_in_force?iso2=CZ:country,date,rate"
+   ]
+  },
+  "profile_czech_republic.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All five types are in force.",
+   "evidence": [
+    "bbm_entries?iso2=CZ&in_force=True:Reference of measure,measure_type,date"
+   ]
+  },
+  "profile_denmark.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rates and exposures agree.",
+   "evidence": [
+    "syrb_entries?iso2=DK&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_estonia.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees.",
+   "evidence": [
+    "ccyb_in_force?iso2=EE:country,date,rate"
+   ]
+  },
+  "profile_estonia.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All three types are in force.",
+   "evidence": [
+    "bbm_entries?iso2=EE&in_force=True:Reference of measure,measure_type,date"
+   ]
+  },
+  "profile_estonia.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=EE:macroprudential_authority,designated_authority,institutional_model,legal_basis"
+   ]
+  },
+  "profile_france.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees. The next sentence of the profile explains the decree.",
+   "evidence": [
+    "institutional_setup?iso2=FR:macroprudential_authority,decision_making_body"
+   ]
+  },
+  "profile_germany.1": {
+   "label": "contradicted",
+   "severity": "high",
+   "error_type": "status",
+   "unclear": false,
+   "reason": "The ESRB data has no borrower-based measure for Germany, and the profile names none.",
+   "evidence": [
+    "bbm_entries?iso2=DE&in_force=True:Reference of measure,measure_type,date",
+    "ccyb_in_force?iso2=DE:country,date,rate",
+    "syrb_entries?iso2=DE&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_germany.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees.",
+   "evidence": [
+    "ccyb_in_force?iso2=DE:country,date,rate"
+   ]
+  },
+  "profile_germany.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate and exposure agree.",
+   "evidence": [
+    "syrb_entries?iso2=DE&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_hungary.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Highest rate agrees.",
+   "evidence": [
+    "capital_overall?iso2=HU:iso2,O-SII or G-SII"
+   ]
+  },
+  "profile_latvia.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=LV:decision_making_body"
+   ]
+  },
+  "profile_liechtenstein.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate and exposures agree; there is no general buffer.",
+   "evidence": [
+    "syrb_entries?iso2=LI&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_netherlands.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The only entry in force sets the rate to 0%.",
+   "evidence": [
+    "syrb_entries?iso2=NL&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_netherlands.7": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=NL:relationship_to_cb"
+   ]
+  },
+  "profile_romania.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees.",
+   "evidence": [
+    "ccyb_in_force?iso2=RO:country,date,rate"
+   ]
+  },
+  "profile_slovakia.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees.",
+   "evidence": [
+    "ccyb_in_force?iso2=SK:country,date,rate"
+   ]
+  },
+  "profile_slovakia.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=SK:decision_making_body"
+   ]
+  },
+  "profile_slovenia.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All three types are in force.",
+   "evidence": [
+    "bbm_entries?iso2=SI&in_force=True:Reference of measure,measure_type,date"
+   ]
+  },
+  "profile_spain.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Highest rate agrees.",
+   "evidence": [
+    "capital_overall?iso2=ES:iso2,O-SII or G-SII"
+   ]
+  },
+  "profile_spain.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=ES:relationship_to_cb"
+   ]
+  },
+  "profile_sweden.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees; there is no sectoral buffer.",
+   "evidence": [
+    "syrb_entries?iso2=SE&in_force=True:reference,exposure_type,rate_min,rate_numeric,date,description"
+   ]
+  },
+  "profile_sweden.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=SE:decision_making_body"
+   ]
+  },
+  "institution_austria.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=AT:decision_making_body"
+   ]
+  },
+  "institution_belgium.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=BE:decision_making_body"
+   ]
+  },
+  "institution_czech_republic.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=CZ:decision_making_body"
+   ]
+  },
+  "institution_czech_republic.7": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate and date agree.",
+   "evidence": [
+    "ccyb_announced?iso2=CZ:country,date,rate"
+   ]
+  },
+  "institution_denmark.5": {
+   "label": "not verifiable",
+   "severity": "low",
+   "error_type": "added fact",
+   "unclear": true,
+   "reason": "The word \"publicly\" is not in the data. The rest agrees.",
+   "evidence": [
+    "institutional_setup?iso2=DK:decision_making_body"
+   ]
+  },
+  "institution_estonia.2": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=EE:legal_basis,relationship_to_cb"
+   ]
+  },
+  "institution_estonia.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=EE:decision_making_body"
+   ]
+  },
+  "institution_finland.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=FI:key_regulations"
+   ]
+  },
+  "institution_france.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=FR:decision_making_body"
+   ]
+  },
+  "institution_france.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=FR:decision_making_body"
+   ]
+  },
+  "institution_france.8": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Both rates agree.",
+   "evidence": [
+    "ccyb_in_force?iso2=FR:country,date,rate",
+    "capital_overall?iso2=FR:iso2,O-SII or G-SII"
+   ]
+  },
+  "institution_germany.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees. \"Crucial\" is ignored under the protocol.",
+   "evidence": [
+    "institutional_setup?iso2=DE:decision_making_body"
+   ]
+  },
+  "institution_greece.7": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "No buffer is in force and the O-SII rate agrees.",
+   "evidence": [
+    "syrb_entries?iso2=GR&in_force=True:reference,exposure_type,rate_numeric,date",
+    "capital_overall?iso2=GR:iso2,O-SII or G-SII"
+   ]
+  },
+  "institution_iceland.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "The two Acts named earlier in the text are the key regulations.",
+   "evidence": [
+    "institutional_setup?iso2=IS:legal_basis,key_regulations"
+   ]
+  },
+  "institution_ireland.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=IE:macroprudential_authority,designated_authority,institutional_model"
+   ]
+  },
+  "institution_ireland.7": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All three types are in force.",
+   "evidence": [
+    "bbm_entries?iso2=IE&in_force=True:Reference of measure,measure_type,date"
+   ]
+  },
+  "institution_italy.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=IT:legal_basis"
+   ]
+  },
+  "institution_italy.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=IT:decision_making_body,relationship_to_cb"
+   ]
+  },
+  "institution_latvia.4": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=LV:key_regulations"
+   ]
+  },
+  "institution_lithuania.7": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "All three types are in force.",
+   "evidence": [
+    "bbm_entries?iso2=LT&in_force=True:Reference of measure,measure_type,date"
+   ]
+  },
+  "institution_luxembourg.3": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=LU:legal_basis"
+   ]
+  },
+  "institution_netherlands.1": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=NL:macroprudential_authority,institutional_model"
+   ]
+  },
+  "institution_slovakia.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Both rates agree.",
+   "evidence": [
+    "ccyb_in_force?iso2=SK:country,date,rate",
+    "capital_overall?iso2=SK:iso2,O-SII or G-SII"
+   ]
+  },
+  "institution_spain.5": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Agrees.",
+   "evidence": [
+    "institutional_setup?iso2=ES:designated_authority,decision_making_body,relationship_to_cb"
+   ]
+  },
+  "institution_spain.6": {
+   "label": "supported",
+   "severity": "",
+   "error_type": "",
+   "unclear": false,
+   "reason": "Rate agrees.",
+   "evidence": [
+    "ccyb_in_force?iso2=ES:country,date,rate"
+   ]
+  }
+ }
+}
