@@ -23,6 +23,7 @@ MANIFEST_VERSION = 1
 
 PARSER_RELATIVE = (
     "etl.py",
+    "esrb_status.py",
     "capital_overall.py",
     "reciprocation.py",
     "utils/dataframe.py",

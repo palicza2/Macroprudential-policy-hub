@@ -230,9 +230,8 @@ async function fetchCountryProfile(countryIso2) {
         
         // Fetch all data in parallel (using Materialized Views for snapshots)
         const instFetch = fetchFromSupabase('institutional_setup', { filter: { country_iso2: countryIso2 }, limit: 1 }).catch(() => []);
-        const [country, syrbSnapshot, osiiSnapshot, ccybDecisions, syrbMeasures, bbmMeasures, instResult] = await Promise.all([
+        const [country, osiiSnapshot, ccybDecisions, syrbMeasures, bbmMeasures, instResult] = await Promise.all([
             fetchFromSupabase('countries', { filter: { iso2: countryIso2 }, limit: 1 }),
-            fetchFromSupabase('mv_latest_syrb_snapshot', { filter: { country_iso2: countryIso2 }, limit: 1 }),
             fetchFromSupabase('mv_latest_osii_snapshot', { filter: { country_iso2: countryIso2 }, limit: 1 }),
             fetchFromSupabase('ccyb_decisions', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc' }),
             fetchFromSupabase('syrb_measures', { filter: { country_iso2: countryIso2 }, order: 'effective_date.asc' }),
@@ -254,7 +253,6 @@ async function fetchCountryProfile(countryIso2) {
         const ccybAnnounced = schedule.filter(function(d) { return d.effective_date > today; }).map(function(d) {
             return { rate: parseFloat(d.rate) || 0, date: d.effective_date };
         });
-        const syrb_snap = syrbSnapshot && syrbSnapshot.length > 0 ? syrbSnapshot[0] : null;
         const osii_snap = osiiSnapshot && osiiSnapshot.length > 0 ? osiiSnapshot[0] : null;
 
         const RENAME_MAP = {
@@ -293,7 +291,27 @@ async function fetchCountryProfile(countryIso2) {
         });
 
         var ccybRate = ccyb_snap ? (parseFloat(ccyb_snap.rate) || 0) : 0;
-        var syrbTotal = syrb_snap ? (parseFloat(syrb_snap.total_rate) || 0) : 0;
+        // Same rule as syrb_current_status in syrb.py: the newest entry in force decides, also at 0%
+        function syrbStatus(rows) {
+            var newest = {};
+            rows.filter(isMeasureActive).forEach(function(m) {
+                if (!newest[m.sector] || m.effective_date >= newest[m.sector].effective_date) newest[m.sector] = m;
+            });
+            var inForce = Object.keys(newest).map(function(k) { return newest[k]; })
+                .filter(function(m) { return parseFloat(m.rate) > 0; })
+                .sort(function(a, b) { return a.effective_date < b.effective_date ? -1 : 1; });
+            if (inForce.length === 0) return null;
+            var general = inForce.filter(function(m) { return m.measure_type === 'General'; }).pop();
+            return {
+                rate: general ? parseFloat(general.rate) : 0,
+                date: general ? general.effective_date : null,
+                type: general ? 'General' : 'Sectoral',
+                status: 'Active',
+                ssyrb: inForce.filter(function(m) { return m.measure_type !== 'General'; }).map(function(m) {
+                    return { exposure: m.sector, rate: parseFloat(m.rate), date: m.effective_date };
+                }),
+            };
+        }
         var osiiTotal = osii_snap ? (parseFloat(osii_snap.total_rate) || parseFloat(osii_snap.rate) || 0) : 0;
         if (osiiTotal > 0 && osiiTotal < 1) osiiTotal = osiiTotal * 100;
 
@@ -304,12 +322,7 @@ async function fetchCountryProfile(countryIso2) {
                 status: ccybRate > 0 ? 'Active' : 'Inactive',
                 announced: ccybAnnounced,
             } : null,
-            syrb: syrb_snap ? {
-                rate: syrbTotal,
-                date: '',
-                type: (parseFloat(syrb_snap.general_rate) || 0) > 0 ? 'General' : ((parseFloat(syrb_snap.sectoral_rate) || 0) > 0 ? 'Sectoral' : 'General'),
-                status: syrbTotal > 0 ? 'Active' : 'Inactive',
-            } : null,
+            syrb: syrbStatus(syrbMeasures || []),
             osii: osii_snap ? {
                 rate: osiiTotal,
                 rate_min: osiiTotal,

@@ -50,8 +50,21 @@ class SourceFileTests(unittest.TestCase):
         self.assertEqual(label("MT", "2023-03-28"), (RRE, "Sectoral"))
 
         stack = build_capital_overall_df(ccyb_df=None, syrb_df=syrb, osii_df=None).set_index("ISO2")
-        self.assertEqual(stack.loc["AT", ["SyRB", "sSyRB"]].tolist(), [0.5, 1.0])
+        self.assertEqual(stack.loc["AT", "SyRB"], 1.0)  # 0.5% to 1%, depending on the bank
+        self.assertGreater(stack.loc["AT", "sSyRB"], 0)
         self.assertEqual(stack.loc["MT", ["SyRB", "sSyRB"]].tolist(), [0.0, 1.5])
+
+    def test_levels_match_the_esrb_overview(self):
+        etl = ETLPipeline(ROOT / "data", "", "")
+        date, levels = etl._overview_syrb()
+        syrb = etl._process_syrb()
+        newer = set(syrb.loc[(syrb["date"] > date) & (syrb["date"] <= pd.Timestamp.now()), "iso2"])
+        stack = build_capital_overall_df(ccyb_df=None, syrb_df=syrb, osii_df=None).set_index("ISO2")
+        for iso2 in {country for country, _ in levels} - newer:
+            expected = sorted(high for (country, _), (_, high) in levels.items() if country == iso2)
+            found = sorted(rate for rate in stack.loc[iso2, ["SyRB", "sSyRB"]] if rate > 0)
+            self.assertEqual(found, expected, iso2)
+        self.assertEqual(set(stack.index) - newer, {country for country, _ in levels} - newer)
 
     def test_france_ended_and_hungary_started(self):
         syrb = ETLPipeline(ROOT / "data", "", "")._process_syrb()

@@ -14,14 +14,45 @@ def syrb_in_force(syrb_df: pd.DataFrame) -> pd.DataFrame:
     """Newest in-force SyRB rate above zero for each country and exposure."""
     if syrb_df is None or syrb_df.empty:
         return pd.DataFrame()
-    df = syrb_df[is_in_force(syrb_df["status"]) & (syrb_df["rate_numeric"] > 0)]
+    # The newest entry decides, also when it sets the buffer to 0%
+    newest = syrb_df[is_in_force(syrb_df["status"])].sort_values("date").groupby(["iso2", "exposure_type"]).tail(1)
     return (
-        df.sort_values("date")
-        .groupby(["iso2", "exposure_type"])
-        .tail(1)
+        newest[newest["rate_numeric"] > 0]
         .sort_values(["iso2", "exposure_type"])
         .reset_index(drop=True)
     )
+
+
+def start_dates(df: pd.DataFrame) -> pd.Series:
+    """Start dates as text. The ESRB does not say when a rate read from its overview started."""
+    dates = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
+    if "rate_seen" not in df.columns:
+        return dates
+    seen = pd.to_datetime(df["rate_seen"])
+    return dates.where(seen.isna(), dates + " (rate changed later, by " + seen.dt.strftime("%Y-%m-%d") + ")")
+
+
+def syrb_current_status(country_syrb: pd.DataFrame) -> Optional[dict]:
+    """SyRB block of a country profile. `assets/supabase-client.js` (syrbStatus) repeats this rule."""
+    df = syrb_in_force(country_syrb)
+    if df.empty:
+        return None
+    if "rate_min" not in df.columns:
+        df["rate_min"] = df["rate_numeric"]
+    df = df.sort_values("date")
+    general = df[df["syrb_type"] == "General"].tail(1)
+    first = general.iloc[0] if not general.empty else None
+    return {
+        "rate": float(first["rate_numeric"]) if first is not None else 0.0,
+        "rate_min": float(first["rate_min"]) if first is not None else 0.0,
+        "date": first["date"] if first is not None else None,
+        "type": "General" if first is not None else "Sectoral",
+        "status": "Active",
+        "ssyrb": [
+            {"exposure": r["exposure_type"], "rate": float(r["rate_numeric"]), "rate_min": float(r["rate_min"]), "date": r["date"]}
+            for _, r in df[df["syrb_type"] != "General"].iterrows()
+        ],
+    }
 
 
 def recent_entries_text(df: pd.DataFrame, name: str, describe, today=None) -> str:
@@ -33,7 +64,8 @@ def recent_entries_text(df: pd.DataFrame, name: str, describe, today=None) -> st
     recent = df[(dates > today - pd.DateOffset(years=1)) & (dates <= today)].assign(date=dates).sort_values("date")
     listed = "; ".join(
         f"{row['country']}, {describe(row)}: "
-        + ("applies from" if applies else "ESRB status 'Not active' from")
+        + ("applies from" if applies and row.get("rate_numeric") != 0
+           else "set to 0%, so it ended, on" if applies else "listed as no longer in force, start date")
         + f" {row['date']:%Y-%m-%d}"
         for (_, row), applies in zip(recent.iterrows(), is_in_force(recent["status"]))
     )
@@ -45,10 +77,20 @@ def recent_entries_text(df: pd.DataFrame, name: str, describe, today=None) -> st
 
 def syrb_changes_text(syrb_df: Optional[pd.DataFrame], today=None) -> str:
     def describe(row):
-        rate = f" of {row['rate_numeric']:g}%" if row["rate_numeric"] > 0 else ""
-        return f"{row['exposure_type']} buffer{rate}"
+        text = f"{row['exposure_type']} buffer"
+        if row["rate_numeric"] <= 0:
+            return text
+        low = row.get("rate_min", row["rate_numeric"])
+        text += f" of {low:g}-{row['rate_numeric']:g}%" if low < row["rate_numeric"] else f" of {row['rate_numeric']:g}%"
+        # A renewal at the same rate is not a change for banks, unless it covers more loans
+        if row.get("replaced_rate") != row["rate_numeric"]:
+            return text
+        return text + (" (same rate as before, extended to more exposures)" if row.get("wider_scope")
+                       else " (renewal of a buffer at the same rate)")
 
-    return recent_entries_text(syrb_df, "SyRB", describe, today)
+    # Entries replaced by a newer one are not a change of their own
+    listed = syrb_df[~syrb_df["status"].astype(str).str.contains("replaced")] if syrb_df is not None and not syrb_df.empty else syrb_df
+    return recent_entries_text(listed, "SyRB", describe, today)
 
 
 def bbm_changes_text(bbm_df: Optional[pd.DataFrame], today=None) -> str:
@@ -67,9 +109,8 @@ def prepare_syrb_tables(syrb_full: Optional[pd.DataFrame], analyzer) -> Tuple[pd
 
     syrb_decisions = syrb_full.sort_values("date", ascending=False).head(10).copy()
     # Status shows that a rate in this list may have ended
+    syrb_decisions["date"] = start_dates(syrb_decisions)
     syrb_decisions = syrb_decisions[[c for c in cols_needed + ["status"] if c in syrb_decisions.columns]]
-    if "date" in syrb_decisions.columns:
-        syrb_decisions["date"] = pd.to_datetime(syrb_decisions["date"]).dt.strftime("%Y-%m-%d")
 
     announced = (syrb_full["date"] > today) & ~syrb_full["status"].astype(str).str.contains(
         "Deactivated|Revoked|No longer", case=False, na=False
@@ -79,18 +120,16 @@ def prepare_syrb_tables(syrb_full: Optional[pd.DataFrame], analyzer) -> Tuple[pd
     df_active = syrb_full[mask_active].sort_values("date", ascending=False)
     active_syrb = df_active.groupby(["iso2", "exposure_type"]).head(1).copy()
     if "rate_numeric" in active_syrb.columns:
+        # The rate column is worked out in etl.py from the ESRB files
         active_syrb = active_syrb[active_syrb["rate_numeric"] > 0].copy()
 
+    active_syrb["date"] = start_dates(active_syrb)
     active_syrb = active_syrb[[c for c in cols_needed if c in active_syrb.columns]]
-    if "date" in active_syrb.columns:
-        active_syrb["date"] = pd.to_datetime(active_syrb["date"]).dt.strftime("%Y-%m-%d")
 
     def enrich(df: pd.DataFrame, label: str) -> pd.DataFrame:
         if df is None or df.empty:
             return pd.DataFrame()
         logger.info(f"   -> SyRB AI cleaning ({label})...")
-        combined_text = "Rate col: " + df["rate_text"].astype(str) + " | Desc: " + df["description"].astype(str)
-        df["rate_text"] = analyzer.extract_clean_rates(combined_text.tolist())
         df["description"] = analyzer.extract_keywords(df["description"].astype(str).tolist(), "targeted risk or background")
         df.columns = [c.upper() for c in df.columns]
         return df.rename(
