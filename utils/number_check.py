@@ -58,6 +58,7 @@ _THRESHOLD_BEFORE = re.compile(
 _THRESHOLD_AFTER = re.compile(r"\s*(?:or|and)\s+(?:more|higher|above|less|lower|below|over)\b", re.IGNORECASE)
 _BACK_REFERENCE = re.compile(r"\b(?:the|these|those)\s*$", re.IGNORECASE)
 _NEGATIVE_BEFORE = re.compile(r"\b(?:negative|minus|below)\b[^;]{0,30}$", re.IGNORECASE)
+_NEGATIVE_AFTER = re.compile(r"\s*(?:lower|below|less|under|down)\b", re.IGNORECASE)
 _JOIN = re.compile(r"\s*(?:-|,|to|or|and|,\s*(?:and|or))\s*", re.IGNORECASE)
 
 _URL = re.compile(r"(?:https?://|www\.)\S+")
@@ -344,7 +345,7 @@ def check_numbers(text: str, source: str, today: Optional[date] = None) -> List[
     for clause, numbers in claims:
         groups = _country_groups(clause) if by_country else []
         for claim in numbers:
-            negative = bool(_NEGATIVE_BEFORE.search(clause[:claim.start]))
+            negative = bool(_NEGATIVE_BEFORE.search(clause[:claim.start]) or _NEGATIVE_AFTER.match(clause, claim.end))
             stated = [u for u in units if any(_matches(claim, given, negative) for given in u.numbers)]
             wanted = _belongs_to(claim, clause, groups)
             if stated and (not wanted or any(not u.countries or u.countries & wanted for u in stated)):

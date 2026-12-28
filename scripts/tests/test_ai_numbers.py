@@ -87,6 +87,7 @@ class SupportedTextTests(unittest.TestCase):
     def test_negative_gaps(self):
         self.assert_passes(GAPS, "Norway has a gap of -6.4.", "Norway has a gap of \u22126.4.", "Norway has a negative gap of 6.4.",
                            "Ireland has the lowest gap at -98.8 percentage points.")
+        self.assert_passes("investment: -10 pp vs own-use", "The limit for investment is 10 percentage points lower.")
 
     def test_law_numbers(self):
         self.assert_passes(SETUP, "The FMABG, section 13, and the BWG, section 23a.", "Law 4261/2014 and the Law of April 25, 2014.",

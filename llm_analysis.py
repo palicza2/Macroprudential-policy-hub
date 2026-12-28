@@ -837,7 +837,7 @@ Return a concise summary."""
         if not setup_data:
             return ""
         setup_str = "\n".join(f"- {k}: {v}" for k, v in setup_data.items() if v is not None and str(v).strip())
-        extra = f"ADDITIONAL CONTEXT: {profile_context[:800]}" if profile_context else ""
+        extra = f"ADDITIONAL CONTEXT: {profile_context[:2000]}" if profile_context else ""
         prompt = f"""TASK: Write a 2-3 paragraph description of the institutional setup of macroprudential policy for {country}.
 Use ONLY the data below. Do not add facts that are not in it. If the data is sparse, write less.
 
