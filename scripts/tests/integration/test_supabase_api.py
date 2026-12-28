@@ -8,15 +8,14 @@ import os
 import sys
 from typing import Dict, Any, List
 from datetime import datetime
+from pathlib import Path
 
 # Add parent directory to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from supabase import create_client, Client
 # Import from archived supabase_migration
-import sys
-from pathlib import Path
-_base_dir = Path(__file__).parent.parent.parent
+_base_dir = Path(__file__).resolve().parents[3]
 _archive_dir = _base_dir / "archive"
 if _archive_dir.exists():
     sys.path.insert(0, str(_archive_dir))
