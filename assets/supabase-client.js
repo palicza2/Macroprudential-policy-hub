@@ -366,9 +366,7 @@ async function fetchCountryProfile(countryIso2) {
             relationship_to_cb: instRow.relationship_to_cb,
             key_regulations: instRow.key_regulations || [],
             ai_description: instRow.ai_description,
-            ai_confidence_score: instRow.ai_confidence_score != null ? parseFloat(instRow.ai_confidence_score) : null,
-            ai_grounding_notes: instRow.ai_grounding_notes,
-            ai_sources_cited: instRow.ai_sources_cited || [],
+            source_url: instRow.source_url,
         } : null;
 
         return {

@@ -70,7 +70,8 @@ The model is **Gemini 2.5 Flash Lite**, called through LangChain during the buil
 
 - Prompts allow a reason or objective only if the data states it.
 - If a country text denies a systemic risk buffer that is in force, the figures are shown instead.
-- Descriptions of institutions show their sources and a confidence score. The model gives this score itself, so it is a hint and not a measurement.
+- When the model quotes an ESRB description, for example to propose a new borrower limit, the code checks that the quote is really there. Without a valid quote the result is not used. This shows that the passage exists, not that the model understood it correctly.
+- Descriptions of institutions show the stored legal basis and a link to the authority. The model is not asked to rate itself.
 - An optional LangGraph step checks claims against the data and, if set up, a web search. It is **off by default** (`RUN_GROUNDING`).
 
 **Limits**

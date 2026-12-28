@@ -5,6 +5,8 @@ LTV validation: fill missing FTB/OOO, SSB/BTL, and other-limit fields.
 import logging
 from typing import Any, Dict, List, Optional
 
+from utils.evidence import quote_in_source
+
 from .ltv_extractor import parse_ai_limit_field
 from .ltv_model import LABEL_BTL, LABEL_OOO, LTVRule
 
@@ -42,6 +44,9 @@ def validate_rules_with_ai(
             if i >= len(validated) or not validated[i]:
                 continue
             val = validated[i]
+            if not quote_in_source(val.get("evidence"), descriptions[i]):
+                logger.warning("   -> %s LTV: AI changes ignored, their quote is not in the ESRB description", rule.country_iso2)
+                continue
             if val.get("limit_ftb_ooo"):
                 filled = parse_ai_limit_field(val.get("limit_ftb_ooo"), LABEL_OOO)
                 if filled:

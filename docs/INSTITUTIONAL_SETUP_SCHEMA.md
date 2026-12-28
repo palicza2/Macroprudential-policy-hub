@@ -60,16 +60,15 @@ When the Supabase table is empty or not used, the pipeline loads from `data/inst
 }
 ```
 
-## AI Description & Grounding
+## AI description
 
 For each country with institutional setup data, the pipeline generates:
 
 - **ai_description:** 2–3 paragraph prose describing the institutional framework
-- **ai_confidence_score:** 0.0–1.0 (higher = more grounded in structured data)
-- **ai_grounding_notes:** Brief explanation of sources/facts used
-- **ai_sources_cited:** Array of source references
 
-The UI shows a confidence badge (high/medium/low) and grounding notes.
+Under the text, the page shows the stored `legal_basis` and a link to `source_url`.
+
+The columns `ai_confidence_score`, `ai_grounding_notes` and `ai_sources_cited` are no longer used. The model filled them itself, and every country had a score of 1.0. The build sets them to null.
 
 ## Migration
 

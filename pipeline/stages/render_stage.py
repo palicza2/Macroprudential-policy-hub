@@ -190,9 +190,8 @@ class RenderStage:
                     iso = row.get("country_iso2")
                     if iso:
                         r = dict(row)
-                        for k in ("key_regulations", "ai_sources_cited"):
-                            if k in r and r[k] is None:
-                                r[k] = []
+                        if r.get("key_regulations") is None:
+                            r["key_regulations"] = []
                         inst_by_iso2[iso] = r
             except Exception as inst_exc:
                 logger.debug("institutional_setup table not available: %s", inst_exc)

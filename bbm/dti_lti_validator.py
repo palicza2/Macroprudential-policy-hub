@@ -7,6 +7,8 @@ import logging
 from typing import List, Dict, Optional, Any
 import pandas as pd
 
+from utils.evidence import quote_in_source
+
 from .dti_lti_model import DTILTIRule, rules_to_dataframe
 
 logger = logging.getLogger(__name__)
@@ -84,9 +86,13 @@ def validate_rules_with_ai(
     from .dti_lti_model import IncomeBasis, LegalForm
     
     updated_rules = []
-    for rule, validation in zip(rules, validated_rules):
-        if not isinstance(validation, dict):
+    for rule, validation, source in zip(rules, validated_rules, validation_inputs):
+        if not isinstance(validation, dict) or not validation:
             # Keep rule even if validation failed
+            updated_rules.append(rule)
+            continue
+        if not quote_in_source(validation.get("evidence"), source["description"]):
+            logger.warning("   -> %s %s: AI changes ignored, their quote is not in the ESRB description", rule.country, rule.measure_code.value)
             updated_rules.append(rule)
             continue
         

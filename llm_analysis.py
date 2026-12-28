@@ -17,6 +17,7 @@ from llm_tasks import NO_DATA, build_chart_tasks, build_section_tasks, build_glo
 from llm_runner import run_tasks, run_task
 from knowledge_graph import KnowledgeGraphRAG
 from llm.cache import LLMCache
+from utils.evidence import quote_in_source
 from utils.json_parser import safe_json_loads_list, safe_json_loads_dict
 
 load_dotenv()
@@ -242,6 +243,18 @@ INPUT:
             logger.error(f"Error in extract_ltv_fields: {e}")
             return [{} for _ in text_list]
 
+    @staticmethod
+    def _with_checked_quotes(results: list, items: list[dict]) -> list:
+        """Empty every evidence_excerpt that is not in its Description. Callers don't use results without one."""
+        checked = []
+        for result, item in zip(results, items):
+            quote = result.get("evidence_excerpt") if isinstance(result, dict) else None
+            if quote and not quote_in_source(quote, item.get("description")):
+                logger.warning("Quote not found in the ESRB description (%s): %.120s", item.get("iso2") or "?", quote)
+                result = {**result, "evidence_excerpt": ""}
+            checked.append(result)
+        return checked
+
     def extract_dti_lti_fields(self, items: list[dict]) -> list[dict]:
         """
         Extract structured DTI/LTI policy details from ESRB BBM items.
@@ -321,7 +334,7 @@ INPUT:
             parsed = safe_json_loads_list(res, default=[{} for _ in items])
             if len(parsed) < len(items):
                 parsed.extend([{}] * (len(items) - len(parsed)))
-            return parsed[: len(items)]
+            return self._with_checked_quotes(parsed, items)
         except Exception as e:
             logger.error(f"Error in extract_dti_lti_fields: {e}")
             return [{} for _ in items]
@@ -386,7 +399,7 @@ INPUT:
             parsed = safe_json_loads_list(res, default=[{} for _ in items])
             if len(parsed) < len(items):
                 parsed.extend([{}] * (len(items) - len(parsed)))
-            return parsed[: len(items)]
+            return self._with_checked_quotes(parsed, items)
         except Exception as e:
             logger.error(f"Error in verify_dti_lti_fields: {e}")
             return [{} for _ in items]
@@ -473,7 +486,7 @@ FIELDS (all required):
 - allowance_share (extract and fill if missing, or correct if wrong, or keep original)
 - regulation_url (extract URL if mentioned in description, or null)
 - corrections (array of strings describing any corrections or fillings made)
-- evidence (short quote supporting the validation/filling)
+- evidence (exact quote from the ESRB description that supports the result; put "..." where you leave text out; without a quote the result is not used)
 
 {search_note}
 {search_results_text}
@@ -633,7 +646,7 @@ INPUT:
             parsed = safe_json_loads_list(res, default=[{} for _ in items])
             if len(parsed) < len(items):
                 parsed.extend([{}] * (len(items) - len(parsed)))
-            return parsed[: len(items)]
+            return self._with_checked_quotes(parsed, items)
         except Exception as e:
             logger.error(f"Error in confirm_dti_lti_presence: {e}")
             return [{} for _ in items]
@@ -727,28 +740,23 @@ Return a concise summary."""
         country: str,
         setup_data: Dict[str, Any],
         profile_context: str = "",
-    ) -> Dict[str, Any]:
+    ) -> str:
         """
-        Generate AI description of institutional setup with grounding metadata.
-        Returns dict with: description, confidence_score (0-1), grounding_notes, sources_cited.
+        Describe the institutional setup from the structured data, or return "" on failure.
+        The page shows the stored legal basis and website next to it; the model is not asked for sources or a score.
         """
         if not setup_data:
-            return {"description": "", "confidence_score": 0.0, "grounding_notes": "", "sources_cited": []}
+            return ""
         setup_str = "\n".join(f"- {k}: {v}" for k, v in setup_data.items() if v is not None and str(v).strip())
         prompt = f"""TASK: Write a 2-3 paragraph description of the institutional setup of macroprudential policy for {country}.
-Use the following structured data as your PRIMARY source. Do not invent facts not present in the data.
+Use ONLY the data below. Do not add facts that are not in it. If the data is sparse, write less.
 
 STRUCTURED DATA:
 {setup_str}
 {f"ADDITIONAL CONTEXT: {profile_context[:800]}" if profile_context else ""}
 
-OUTPUT: Return valid JSON only, with these exact keys:
-- "description": string, 2-3 paragraphs of prose (HTML allowed: <b>, <p>)
-- "confidence_score": number 0.0-1.0 (1.0 = fully grounded in data, 0.5 = partial inference, 0.0 = no data)
-- "grounding_notes": string, brief explanation of what sources/facts the description is based on
-- "sources_cited": array of strings, e.g. ["ESRB list of NMAs", "national central bank", "legal basis in data"]
-
-Be factual. If data is sparse, lower confidence_score accordingly."""
+OUTPUT: Return valid JSON only, with this exact key:
+- "description": string, 2-3 paragraphs of prose (HTML allowed: <b>, <p>)"""
         model_name = self.config.get("model_name", "")
         cached_response = _cache.get(prompt=prompt, model=model_name, temperature=0.2)
         if cached_response:
@@ -760,22 +768,9 @@ Be factual. If data is sparse, lower confidence_score accordingly."""
                 _cache.set(prompt=prompt, response=res, model=model_name, temperature=0.2)
             except Exception as e:
                 logger.error(f"Error in generate_institutional_description: {e}")
-                return {"description": "", "confidence_score": 0.0, "grounding_notes": "Generation failed", "sources_cited": []}
+                return ""
         out = safe_json_loads_dict(res, default={})
-        desc = out.get("description", "")
-        if desc:
-            desc = self._clean_text(desc, is_global=False)
-        conf = out.get("confidence_score", 0.5)
-        if isinstance(conf, (int, float)):
-            conf = max(0.0, min(1.0, float(conf)))
-        else:
-            conf = 0.5
-        return {
-            "description": desc,
-            "confidence_score": conf,
-            "grounding_notes": out.get("grounding_notes", ""),
-            "sources_cited": out.get("sources_cited") or [],
-        }
+        return self._clean_text(str(out.get("description") or ""), is_global=False)
 
     def summarize_news_items(self, text_list):
         if not text_list:
@@ -1094,7 +1089,7 @@ FIELDS (all required):
 - legal_form (extract and fill if missing, or correct if wrong, or keep original)
 - notes (extract and fill if missing, or null)
 - corrections (array of strings describing any corrections or fillings made)
-- evidence (short quote supporting the validation/filling)
+- evidence (exact quote from the ESRB description that supports the result; put "..." where you leave text out; without a quote the result is not used)
 
 {search_note}
 {search_results_text}

@@ -89,10 +89,12 @@ def build_ltv_comparison_df_structured(
     
     # Extract rules
     rules: List[LTVRule] = []
+    rule_items = []  # the item behind each rule, so that a rule is checked against its own description
     for item in items:
         rule = extract_ltv_rule_from_item(item, analyzer)
         if rule:
             rules.append(rule)
+            rule_items.append(item)
     
     logger.info(f"   -> Extracted {len(rules)} LTV rules before validation")
     
@@ -101,7 +103,7 @@ def build_ltv_comparison_df_structured(
     
     # Validate with AI (fill missing data)
     if validate_with_ai and analyzer:
-        rules = validate_rules_with_ai(rules, items, analyzer, False, search_config)
+        rules = validate_rules_with_ai(rules, rule_items, analyzer, False, search_config)
     
     # Convert to DataFrame
     df = rules_to_dataframe(rules)

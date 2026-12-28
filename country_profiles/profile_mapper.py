@@ -37,13 +37,8 @@ INSTITUTIONAL_TABLE_FIELDS = (
     "key_regulations",
 )
 
-INSTITUTIONAL_AI_FIELDS = (
-    "ai_description",
-    "ai_confidence_score",
-    "ai_grounding_notes",
-    "ai_sources_cited",
-    "ai_generated_at",
-)
+# The model's own score, notes and source list. No longer used, but older rows and caches still hold them.
+RETIRED_AI_FIELDS = ("ai_confidence_score", "ai_grounding_notes", "ai_sources_cited")
 
 
 def empty_profile(country: str = "", iso2: Optional[str] = None) -> Dict[str, Any]:
@@ -108,10 +103,9 @@ def normalize_institutional_setup(inst: Any) -> Optional[Dict[str, Any]]:
     """Normalize a DB row or pipeline dict. Empty / all-null → None."""
     if not inst or not isinstance(inst, dict):
         return None
-    out = dict(inst)
-    for k in ("key_regulations", "ai_sources_cited"):
-        if k in out and out[k] is None:
-            out[k] = []
+    out = {k: v for k, v in inst.items() if k not in RETIRED_AI_FIELDS}
+    if "key_regulations" in out and out["key_regulations"] is None:
+        out["key_regulations"] = []
     has_table = any(out.get(k) for k in INSTITUTIONAL_TABLE_FIELDS)
     has_ai = bool(out.get("ai_description"))
     if not has_table and not has_ai:
