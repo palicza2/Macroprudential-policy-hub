@@ -1,0 +1,30 @@
+# Settings of the secret scan (.github/workflows/check-secrets.yml).
+# Add an allow-list entry only for a confirmed false alarm, with its reason.
+
+[extend]
+useDefault = true
+
+# Any .env file is an error, whatever it contains.
+[[rules]]
+id = "env-file"
+description = "A .env file is tracked in git"
+path = '''(^|/)\.env(\.[^/]+)?$'''
+
+  [[rules.allowlists]]
+  description = "The example file holds only placeholders"
+  paths = ['''(^|/)\.env\.example$''']
+
+[[allowlists]]
+description = "Old dashboards made in R: the table widget reactable stores a checksum of its data as dataKey"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "match"
+regexes = ['''^dataKey":"[0-9a-f]{32}"$''']
+paths = ['''^index\.html$''', '''^output/CCyB_Tracker\.html$''']
+
+[[allowlists]]
+description = "Supabase guides: the text YOUR_ANON_KEY, and the cut-off start of a key (its fixed header, then dots)"
+targetRules = ["curl-auth-header", "generic-api-key"]
+condition = "AND"
+regexes = ['''^YOUR_ANON_KEY$''', '''^eyJ[A-Za-z0-9]{33}\.\.\.$''']
+paths = ['''^docs/.*SUPABASE_[A-Z_]+\.md$''']

@@ -1,3 +1,7 @@
+# Direct packages only. Builds install the exact versions in requirements-lock.txt.
+# After a change here, update that file with the command at its top (needs uv; add
+# --upgrade to renew the indirect packages too). For a new package, also add its
+# name to .github/dependabot.yml.
 pandas==3.1.2
 requests==2.34.2
 plotly==7.3.0
