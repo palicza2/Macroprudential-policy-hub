@@ -29,7 +29,7 @@ Canonical country-profile shape is `country_profiles/profile_mapper.py` (`canoni
 python main.py
 ```
 
-Optional Docker: `docker-compose run --rm pipeline`. Monthly GitHub Action: **Build Dashboard**.
+Optional Docker: `docker-compose run --rm pipeline`. Weekly GitHub Action: **Build Dashboard**.
 
 Requires `.env` with `GOOGLE_API_KEY`. Do not commit `.env`.
 
