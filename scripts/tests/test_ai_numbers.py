@@ -103,6 +103,14 @@ class SupportedTextTests(unittest.TestCase):
             "In the last 12 months, as of December 2026.", "Over the past twelve months.")
         self.assert_passes("a rate of 1.5%", "The 1.5% points to a risk.")
 
+    def test_year_with_a_prefix(self):
+        self.assert_passes("- 2025-07-01: BBM", "Set for mid-2025.", "The level at end-2025.")
+
+    def test_doubling_that_the_input_shows(self):
+        self.assert_passes(CHANGES, "Poland doubled its rate.")
+        self.assert_passes("- 2026-10-01: CCyB 0.50% \u2192 1.00%", "By doubling the buffer, banks become safer.")
+        self.assertEqual(rejected("The rate tripled.", "- 2026-10-01: CCyB 0.50% \u2192 1.00%"), ["tripled"])
+
     def test_numbers_of_several_countries_in_one_sentence(self):
         self.assert_passes(
             CHANGES,
@@ -132,7 +140,9 @@ class PlantedErrorTests(unittest.TestCase):
         (CHANGES, "Poland raised its rate in the second quarter of 2026.", "second quarter of 2026"),
         (CHANGES, "Rates have risen since 2019.", "2019"),
         (CHANGES, "Poland's rate rose by 1 percentage point.", "1 percentage point"),
-        (CHANGES, "Poland doubled its rate.", "doubled"),
+        (CHANGES, "Belgium doubled its rate.", "doubled"),
+        (LEVELS, "Norway doubled its rate.", "doubled"),
+        (CHANGES, "Rates have risen since mid-2019.", "2019"),
         (CHANGES, "Half of the countries raised their rate.", "Half of"),
         (CHANGES, "Poland has the second-highest rate.", "second-highest"),
         (LEVELS, "Six countries have a rate of 0%.", "Six"),

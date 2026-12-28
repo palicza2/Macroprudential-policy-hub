@@ -76,7 +76,7 @@ _DATES = [re.compile(p) for p in (
     r"\bQ(?P<quarter>[1-4])\b",
     r"\b(?:[Ii]n|[Ss]ince|[Ff]rom|[Bb]y|[Uu]ntil|[Dd]uring|[Oo]f|[Ee]arly|[Mm]id|[Ll]ate|and|to)[ -](?P<month>"
     + "|".join(MONTHS) + r")\b",
-    r"(?<![\w.,/:-])(?P<year>(?:19|20)\d{2})(?:-(?P<year2>(?:19|20)\d{2}))?(?![\w%]|[.,/:]\d)(?!\s?(?:%|per ?cent|million|billion|bn))",
+    r"(?:(?<![\w.,/:-])|(?<=[a-z]-))(?P<year>(?:19|20)\d{2})(?:-(?P<year2>(?:19|20)\d{2}))?(?![\w%]|[.,/:]\d)(?!\s?(?:%|per ?cent|million|billion|bn))",
 )]
 # "1 and 14 January 2026": the first day belongs to the month as well
 _SHARED_DAY = re.compile(rf"(?<![\d.,])(\d{{1,2}})(?=\s*(?:-|and|or|to)\s*\d{{1,2}}\s+{_MONTH}(?:\s+(\d{{4}}))?)")
@@ -238,6 +238,27 @@ def extract_numbers(text: str) -> List[Number]:
     return sorted(found + loose, key=lambda n: n.start)
 
 
+_TIMES = {"doubl": 2, "tripl": 3, "halv": 0.5}
+
+
+def _changes(text: str, numbers: List[Number]) -> List[Number]:
+    """"doubled" and the like where the text gives a rate moving from one value to another."""
+    found = []
+    for old, new in zip(numbers, numbers[1:]):
+        if old.kind != new.kind or old.kind not in ("percent", "points") or old.value <= 0 \
+                or not re.fullmatch(r"\s*(?:to|->|\u2192)\s*", text[old.end:new.start]):
+            continue
+        for stem, times in _TIMES.items():
+            if abs(new.value - times * old.value) < 1e-9:
+                found += [Number("derived", stem + end, new.raw, new.start, new.end) for end in ("ed", "es", "ing")]
+    return found
+
+
+def _with_changes(text: str) -> List[Number]:
+    numbers = extract_numbers(text)
+    return numbers + _changes(text, numbers)
+
+
 def _codes(text) -> set:
     return {code for code, _, _ in find_countries(text)}
 
@@ -255,7 +276,7 @@ def _read_source(source: str) -> List[_Unit]:
         if not line.startswith("|"):
             header = None
             for clause in _CLAUSES.split(line):
-                units.append(_Unit(_codes(clause), extract_numbers(clause)))
+                units.append(_Unit(_codes(clause), _with_changes(clause)))
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if re.fullmatch(r"[|:\-\s]+", line):
@@ -269,7 +290,7 @@ def _read_source(source: str) -> List[_Unit]:
         for title, cell in zip(header or [""] * len(cells), cells):
             if "%" in title and re.fullmatch(r"-?[\d.]+(?:-[\d.]+)?", cell):
                 cell += "%"
-            unit.numbers += extract_numbers(cell)
+            unit.numbers += _with_changes(cell)
         units.append(unit)
     return units
 
