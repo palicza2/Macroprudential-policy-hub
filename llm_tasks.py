@@ -107,7 +107,7 @@ def build_chart_tasks(
             id="syrb_decisions_analysis",
             data=syrb_decisions_str,
             temp=0.2,
-            prompt="Summarize the SyRB changes of the last 12 months in date order, naming countries, exposures, rates and dates. If the ESRB status is 'Not active', say the buffer does not apply from that date. Start with a strong topic sentence. Write ONE paragraph of 4-6 sentences.",
+            prompt="Summarize the SyRB changes of the last 12 months in date order, naming countries, exposures, rates and dates. Say that a buffer ended only if DATA says it was set to 0%. Call a renewal at the same rate a renewal, not an increase or a new buffer. A range such as 0-2% depends on the bank. Start with a strong topic sentence. Write ONE paragraph of 4-6 sentences.",
         ),
         LLMTask(
             id="bbm_analysis",

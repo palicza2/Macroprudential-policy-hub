@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from config import LLM_CONFIG
 from prompts import SYSTEM_CONTEXT_LAST_12M
 from ccyb import ccyb_changes_text, ccyb_gap_groups, ccyb_level_groups
-from syrb import bbm_changes_text, syrb_changes_text
+from syrb import bbm_changes_text, syrb_changes_text, start_dates
 from llm_tasks import NO_DATA, build_chart_tasks, build_section_tasks, build_global_task, build_osii_analysis_task
 from llm_runner import run_tasks, run_task
 from knowledge_graph import KnowledgeGraphRAG
@@ -163,12 +163,13 @@ class LLMAnalyzer:
         
         # Szigorúbb szakmai fókusz
         instr = (
-            "Focus ONLY on targeted risks (e.g., credit growth, real estate, cyclical risks) and regulatory intent. "
+            "Focus on the exposures covered and on the risk or intent, but name a risk only if that item states it. "
+            "Take every keyword from the text of its own item; give fewer keywords if the item says little. "
             "NEVER include technical terms like 'press release', 'notification', 'official', or authority names. "
             "NO generic phrases."
         )
         
-        prompt = f"""TASK: Extract 3-4 professional keywords/phrases for each numbered item.
+        prompt = f"""TASK: Extract up to 4 professional keywords/phrases for each numbered item.
         {instr}
         FORMAT: Return a numbered list matching the input count. Each line should ONLY contain keywords separated by commas.
         INPUT:
@@ -828,10 +829,13 @@ INPUT:
         osii_data_str = osii_by_country_table(data_inputs.get('latest_osii_df'))
         in_force = data_inputs.get('syrb_in_force_df')
         if in_force is not None and not in_force.empty:
+            in_force = in_force.assign(date=start_dates(in_force), rate_numeric=[
+                f"{low:g}-{high:g}" if low < high else f"{high:g}"
+                for low, high in zip(in_force.get('rate_min', in_force['rate_numeric']), in_force['rate_numeric'])
+            ])
             in_force = in_force[['country', 'exposure_type', 'rate_numeric', 'date']].rename(
                 columns={'exposure_type': 'applies to', 'rate_numeric': 'rate (%)', 'date': 'in force since'}
             )
-            in_force['in force since'] = pd.to_datetime(in_force['in force since']).dt.strftime('%Y-%m-%d')
         
         # 1) Chart/table tasks
         chart_tasks = build_chart_tasks(

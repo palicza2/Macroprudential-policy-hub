@@ -6,6 +6,9 @@ from pathlib import Path
 from utils import clean_columns, find_header_row, extract_rate, ensure_dirs, download_file_safely
 from utils.dataframe import ccyb_in_force, ccyb_schedule
 from config import FILES
+from esrb_status import (
+    apply_overview, has_started, overview_syrb, parse_rate, rate_label, retire_replaced, settle_status, workbook_date,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +21,11 @@ def classify_syrb_exposure(exposure_type, description) -> str:
     """
     scope = "" if pd.isna(exposure_type) else str(exposure_type).lower()
     desc = "" if pd.isna(description) else str(description).lower()
+
+    # "Domestic (Faroe Islands)": one part of the country, so not the national level
+    region = re.fullmatch(r"\s*domestic\s*\(([^)]+)\)\s*", "" if pd.isna(exposure_type) else str(exposure_type), re.I)
+    if region:
+        return f"{region.group(1)} only"
 
     sectoral = bool(re.search(r"\bsectoral\b|\bssyrb\b|real estate[- ]related", desc))
     if not sectoral and ("all exposures" in scope or "domestic" in scope):
@@ -51,37 +59,17 @@ class ETLPipeline:
         self.measures_overview_file = FILES.get("measures_overview_source", self.syrb_file)
 
     def _extract_rate_from_text(self, text):
-        if pd.isna(text): return 0.0
-        text = str(text).replace(',', '.')
-        # Először próbáljuk meg a specifikus mintákat (SRB of X%, buffer of X%, rate of X%)
-        specific_patterns = [
-            r'(?:SRB|SyRB|systemic\s+risk\s+buffer|buffer)\s+(?:of|is|at|:)\s*(\d+(?:\.\d+)?)\s*%',
-            r'rate\s*(?:of|is|at|:)\s*(\d+(?:\.\d+)?)\s*%',
-            r'(\d+(?:\.\d+)?)\s*(?:%|per\s?cent)\s*(?:SRB|s?SyRB|systemic\s+risk\s+buffer|buffer)',
-        ]
-        for pattern in specific_patterns:
-            matches = re.findall(pattern, text, re.IGNORECASE)
-            if matches:
-                rates = [float(r) for r in matches if 0 <= float(r) <= 20.0]  # Ráta általában 0-20% között van
-                if rates:
-                    return max(rates)  # Ha több specifikus minta van, a legnagyobbat választjuk
-        
-        # Fallback: általános százalék keresés, de csak az elsőt vagy a legkisebbet (hogy elkerüljük a GDP%-ot stb.)
-        matches = re.findall(r'(\d+(?:\.\d+)?)\s*%', text)
-        if matches:
-            rates = [float(r) for r in matches if 0 <= float(r) <= 20.0]
-            if rates:
-                # Ha több érték van, válasszuk a legkisebbet (hogy elkerüljük a GDP%-ot, stb.)
-                # De ha csak egy van, azt használjuk
-                return min(rates) if len(rates) > 1 else rates[0]
-        
-        # Utolsó fallback: "rate of X" (százalékjel nélkül)
-        matches = re.findall(r'rate\s*(?:of|is)\s*(\d+(?:\.\d+)?)', text, re.IGNORECASE)
-        if matches:
-            rates = [float(r) for r in matches if 0 <= float(r) <= 20.0]
-            if rates:
-                return max(rates) if rates else 0.0
-        return 0.0
+        return parse_rate(text)
+
+    def _overview_syrb(self):
+        path = self.capital_measures_file
+        if not path or not Path(path).exists():
+            return None, {}
+        try:
+            return overview_syrb(pd.read_excel(path, sheet_name="Overview of measures", header=None))
+        except Exception as e:
+            logger.warning(f"SyRB levels not read from the ESRB overview: {e}")
+            return None, {}
 
     def _process_syrb(self):
         if not self.syrb_file.exists(): return pd.DataFrame()
@@ -164,7 +152,13 @@ class ETLPipeline:
                     df.get('exposure_type', pd.Series(index=df.index, dtype=object)), df['description']
                 )
             ]
-            df['syrb_type'] = df['exposure_type'].apply(lambda x: 'General' if 'General' in x else 'Sectoral')
+            df['syrb_type'] = df['exposure_type'].apply(
+                lambda x: 'General' if 'General' in x else 'Regional' if x.endswith(' only') else 'Sectoral'
+            )
+
+            # Status and level as they are today, not as on the day the file was written
+            df = retire_replaced(settle_status(df, workbook_date(xl)))
+            df = apply_overview(df, *self._overview_syrb())
 
             # --- Trend-specifikus feldolgozás: Duplikáljuk a sorokat a visszavonásokhoz ---
             trend_events = []
@@ -174,7 +168,7 @@ class ETLPipeline:
                     is_latest = (i == len(group) - 1)
                     status = str(row.get('status', '')).lower()
                     event = row.to_dict()
-                    if is_latest and 'not active' in status and pd.isna(row.get('revocation_date')):
+                    if is_latest and status == 'not active' and pd.isna(row.get('revocation_date')):
                         event['rate_numeric'] = 0.0
                     trend_events.append(event)
                     if not pd.isna(row.get('revocation_date')):
@@ -191,7 +185,8 @@ class ETLPipeline:
                 rev_mask = df['status'].astype(str).str.contains('Revoked', case=False, na=False)
                 df.loc[rev_mask, 'rate_numeric'] = 0.0
 
-            df['rate_text'] = df['rate_numeric'].apply(lambda x: f"{x}%" if x > 0 else "0% / Inactive")
+            df['rate_min'] = df['rate_min'].where(df['rate_numeric'] > 0, 0.0)
+            df['rate_text'] = [rate_label(low, high) for low, high in zip(df['rate_min'], df['rate_numeric'])]
             return df.sort_values(['country', 'date'], ascending=[True, False]).reset_index(drop=True)
         except Exception as e:
             logger.error(f"SyRB Error: {e}")
@@ -230,6 +225,7 @@ class ETLPipeline:
             df = df.dropna(subset=['country'])
             df['iso2'] = coco.convert(names=df['country'].tolist(), to='iso2', not_found=None)
             
+            df = settle_status(df, workbook_date(xl))
             # Határozzuk meg az aktív státuszt
             def check_active(row):
                 status = str(row.get('status', '')).lower()
@@ -678,6 +674,15 @@ class ETLPipeline:
         if new_rates:
             logger.info("   -> CCyB rates in force changed since the last run")
             self._write_parquet(latest_ccyb, FILES["latest_ccyb"])
+        # The same goes for listed measures that had not started when the file was written
+        new_measures = has_started(syrb_df) or has_started(bbm_df)
+        if new_measures:
+            logger.info("   -> A listed measure has started since the last run")
+            syrb_df, bbm_df = self._process_syrb(), self._process_bbm()
+            self._write_parquet(syrb_df, FILES["syrb_processed"])
+            self._write_parquet(bbm_df, FILES["bbm_processed"])
+            self._write_parquet(self._get_latest(syrb_df), FILES["latest_syrb"])
+            self._write_parquet(bbm_df[bbm_df["active_status"] == "Active"].reset_index(drop=True), FILES["latest_bbm"])
         latest_syrb = self._read_parquet(FILES["latest_syrb"])
         latest_bbm = self._read_parquet(FILES["latest_bbm"])
         latest_osii = self._read_parquet(FILES["latest_osii"])
@@ -690,7 +695,7 @@ class ETLPipeline:
         agg_trend = self._read_parquet(FILES["trend_ccyb"])
         syrb_trend = self._read_parquet(FILES["trend_syrb"])
         bbm_trend = self._read_parquet(FILES["trend_bbm"])
-        if new_rates or agg_trend.empty or syrb_trend.empty or bbm_trend.empty:
+        if new_rates or new_measures or agg_trend.empty or syrb_trend.empty or bbm_trend.empty:
             agg_trend, syrb_trend, bbm_trend = self.calculate_trends(ccyb_df, syrb_df, bbm_df)
         return {
             "ccyb_df": ccyb_df,
@@ -740,6 +745,9 @@ class ETLPipeline:
             logger.info("   -> SyRB/BBM: reuse parquet")
             syrb_df = self._read_parquet(FILES["syrb_processed"])
             bbm_df = self._read_parquet(FILES["bbm_processed"])
+            # SyRB levels also come from the capital overview
+            if not skip_capital or has_started(syrb_df) or has_started(bbm_df):
+                syrb_df, bbm_df = self._process_syrb(), self._process_bbm()
             reciprocation_data = self._load_reciprocation()
         else:
             syrb_df = self._process_syrb()

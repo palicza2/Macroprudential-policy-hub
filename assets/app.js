@@ -592,6 +592,17 @@ function announcedCCyB(ccyb) {
     }).join('');
 }
 
+// "0.50–1.00%" when the buffer differs between banks
+function buffersRate(item) {
+    var high = (item.rate || 0).toFixed(2) + '%';
+    return item.rate_min != null && item.rate_min < item.rate ? item.rate_min.toFixed(2) + '–' + high : high;
+}
+
+// A buffer for one region ("Faroe Islands only") is not a sectoral one
+function syrbLabel(exposure) {
+    return / only$/.test(exposure || '') ? 'SyRB, ' + exposure : (exposure || 'Sectoral') + ' sSyRB';
+}
+
 function renderCurrentStatus(status) {
     var grid = document.getElementById('key-measures-grid');
     if (!grid) return;
@@ -617,11 +628,10 @@ function renderCurrentStatus(status) {
     if (syrbRate > 0 || ssyrbList.length > 0) {
         syrbContent = '<div class="syrb-details-list">';
         if (syrbRate > 0) {
-            syrbContent += '<div class="syrb-item-line">SyRB: ' + syrbRate.toFixed(2) + '%</div>';
+            syrbContent += '<div class="syrb-item-line">SyRB: ' + buffersRate(status.syrb) + '</div>';
         }
         ssyrbList.forEach(function(ssyrb) {
-            var exposureLabel = ssyrb.exposure || 'Sectoral';
-            syrbContent += '<div class="syrb-item-line">' + exposureLabel + ' sSyRB: ' + ssyrb.rate.toFixed(2) + '%</div>';
+            syrbContent += '<div class="syrb-item-line">' + syrbLabel(ssyrb.exposure) + ': ' + buffersRate(ssyrb) + '</div>';
         });
         syrbContent += '</div>';
     }
@@ -630,7 +640,7 @@ function renderCurrentStatus(status) {
         icon: '🛡️',
         label: 'SyRB',
         description: 'Systemic Risk Buffer',
-        rate: syrbRate,
+        rate: syrbRate || Math.max.apply(null, [0].concat(ssyrbList.map(function(s) { return s.rate; }))),
         status: (syrbRate > 0 || ssyrbList.length > 0) ? 'Active' : 'Inactive',
         color: '#10b981',
         customContent: syrbContent
@@ -1218,17 +1228,16 @@ function renderCapitalMeasures(measures, container) {
         var sectoralSyRB = measures.syrb.filter(function(s) { return s.type === 'Sectoral' || (s.exposure && s.exposure !== 'General'); });
         
         var generalRate = generalSyRB.length > 0 ? generalSyRB[0].rate : 0;
-        var totalRate = generalRate;
-        sectoralSyRB.forEach(function(s) { totalRate += (s.rate || 0); });
+        // Sectoral buffers cover different loans, so they are not added to each other
+        var totalRate = generalRate + Math.max.apply(null, [0].concat(sectoralSyRB.map(function(s) { return s.rate || 0; })));
         
         // Részletek listája
         var syrbDetails = '<div class="syrb-measures-list">';
         if (generalRate > 0) {
-            syrbDetails += '<div class="syrb-measure-item"><span class="syrb-measure-label">SyRB:</span><span class="syrb-measure-value">' + generalRate.toFixed(2) + '%</span></div>';
+            syrbDetails += '<div class="syrb-measure-item"><span class="syrb-measure-label">SyRB:</span><span class="syrb-measure-value">' + buffersRate(generalSyRB[0]) + '</span></div>';
         }
         sectoralSyRB.forEach(function(s) {
-            var exposureLabel = s.exposure || 'Sectoral';
-            syrbDetails += '<div class="syrb-measure-item"><span class="syrb-measure-label">' + exposureLabel + ' sSyRB:</span><span class="syrb-measure-value">' + (s.rate || 0).toFixed(2) + '%</span></div>';
+            syrbDetails += '<div class="syrb-measure-item"><span class="syrb-measure-label">' + syrbLabel(s.exposure) + ':</span><span class="syrb-measure-value">' + buffersRate(s) + '</span></div>';
         });
         syrbDetails += '</div>';
         

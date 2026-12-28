@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from bbm.matrix_builder import RENAME_MAP, is_bbm_row_active
+from syrb import syrb_current_status
 from utils.dataframe import ccyb_announced, ccyb_in_force
 
 
@@ -194,7 +195,6 @@ def _bbm_short(measure_type: str) -> str:
 def profile_from_supabase_rows(
     country_name: str,
     iso2: str,
-    syrb_snap: Optional[Dict[str, Any]] = None,
     osii_snap: Optional[Dict[str, Any]] = None,
     osii_rates: Optional[List[float]] = None,
     ccyb_decisions: Optional[List[Dict[str, Any]]] = None,
@@ -230,6 +230,13 @@ def profile_from_supabase_rows(
     decisions = pd.DataFrame(ccyb_decisions).rename(columns={"effective_date": "date"})
     now = ccyb_in_force(decisions.assign(iso2=iso2))
     ccyb_rate = _safe_float(now.iloc[0]["rate"]) if not now.empty else 0.0
+    syrb_now = None
+    if syrb_measures:
+        rows = pd.DataFrame(syrb_measures).rename(columns={
+            "effective_date": "date", "measure_type": "syrb_type", "sector": "exposure_type", "rate": "rate_numeric",
+        })
+        rows["date"] = pd.to_datetime(rows["date"])
+        syrb_now = syrb_current_status(rows.assign(iso2=iso2))
     current_status = {
         "ccyb": {
             "rate": ccyb_rate,
@@ -240,20 +247,7 @@ def profile_from_supabase_rows(
                 for _, row in ccyb_announced(decisions.assign(iso2=iso2)).iterrows()
             ],
         } if not now.empty else None,
-        "syrb": {
-            "rate": _safe_float((syrb_snap or {}).get("total_rate") or (syrb_snap or {}).get("rate")),
-            "date": "",
-            "type": (
-                "General"
-                if _safe_float((syrb_snap or {}).get("general_rate")) > 0
-                else (
-                    "Sectoral"
-                    if _safe_float((syrb_snap or {}).get("sectoral_rate")) > 0
-                    else "General"
-                )
-            ),
-            "status": "Active" if _safe_float((syrb_snap or {}).get("total_rate")) > 0 else "Inactive",
-        } if syrb_snap else None,
+        "syrb": syrb_now,
         "osii": osii_status_from_rates(osii_snap, osii_rates),
         "bbm": bbm_types,
         "total_capital": None,

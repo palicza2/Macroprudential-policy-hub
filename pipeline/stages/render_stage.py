@@ -158,13 +158,11 @@ class RenderStage:
             countries = {row["iso2"]: row for row in countries_resp.data}
             
             # Fetch latest snapshots (using Materialized Views)
-            syrb_snapshots_resp = self.supabase_client.table("mv_latest_syrb_snapshot").select("*").execute()
             osii_snapshots_resp = self.supabase_client.table("mv_latest_osii_snapshot").select("*").execute()
             
             # Fetch actual O-SII banks to calculate min/max rates
             osii_banks_resp = self.supabase_client.table("osii_banks").select("*").filter("status", "eq", "Active").execute()
             
-            syrb_snapshots = {row["country_iso2"]: row for row in syrb_snapshots_resp.data}
             osii_snapshots = {row["country_iso2"]: row for row in osii_snapshots_resp.data}
             
             # Group O-SII banks by country to calculate min/max
@@ -230,7 +228,6 @@ class RenderStage:
                 countries_data[country_name] = profile_from_supabase_rows(
                     country_name=country_name,
                     iso2=iso2,
-                    syrb_snap=syrb_snapshots.get(iso2),
                     osii_snap=osii_snapshots.get(iso2),
                     osii_rates=osii_by_country_iso2.get(iso2, []),
                     ccyb_decisions=ccyb_by_country.get(iso2, []),

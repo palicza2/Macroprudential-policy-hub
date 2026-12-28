@@ -22,17 +22,26 @@ def _rate(value):
     return f"{round(float(value or 0), 2):g}%"
 
 
+def _level(item):
+    """A buffer that differs between banks: 0-2%, depending on the bank."""
+    low, high = item.get('rate_min'), item.get('rate') or 0
+    return f"{low:g}-{_rate(high)}, depending on the bank" if low is not None and low < high else _rate(high)
+
+
 def syrb_facts(status):
     """One line per kind of SyRB, so a 0% general rate cannot hide a sectoral buffer."""
     syrb = status.get('syrb') or {}
     general = syrb.get('rate') or 0
-    lines = [f"General SyRB: {_rate(general)}" if general > 0 else "General SyRB: none"]
+    lines = [f"General SyRB: {_level(syrb)}" if general > 0 else "General SyRB: none"]
     for item in syrb.get('ssyrb') or []:
         exposure = item.get('exposure') or 'Other'
         if exposure == 'Other':
             exposure = 'other sectoral exposures'
+        if exposure.endswith(' only'):
+            lines.append(f"SyRB on exposures in the {exposure[:-5]}: {_level(item)}, already in force")
+            continue
         # No start date: the model takes recent dates for the future ("will be in force from 2026")
-        lines.append(f"Sectoral SyRB on {exposure}: {_rate(item.get('rate'))}, already in force")
+        lines.append(f"Sectoral SyRB on {exposure}: {_level(item)}, already in force")
     if len(lines) == 1:
         lines.append("Sectoral SyRB: none")
     return lines

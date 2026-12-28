@@ -7,8 +7,9 @@ from pathlib import Path
 
 import pandas as pd
 from typing import Dict, List, Any, Optional
-from datetime import datetime, timedelta
+from datetime import datetime
 
+from syrb import syrb_current_status, syrb_in_force
 from utils.dataframe import (
     ccyb_announced,
     ccyb_change_only_points,
@@ -52,57 +53,9 @@ def get_current_status(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str,
     # SyRB - General és Sectoral (sSyRB) együtt
     syrb_df = data.get('syrb_df')
     if syrb_df is not None and not syrb_df.empty:
-        country_syrb = syrb_df[syrb_df['country'] == country]
-        if not country_syrb.empty:
-            # Aktív SyRB-k szűrése
-            active = country_syrb[is_in_force(country_syrb['status'])]
-            if not active.empty:
-                # Szűrjük az ésszerű értékeket (0-10% között)
-                active = active.copy()
-                active['rate_numeric'] = pd.to_numeric(active.get('rate_numeric', 0), errors='coerce').fillna(0.0)
-                active = active[(active['rate_numeric'] > 0) & (active['rate_numeric'] <= 10.0)]
-                
-                if not active.empty:
-                    # General SyRB (legfrissebb)
-                    general = active[
-                        (active.get('syrb_type', '').astype(str).str.contains('General', case=False, na=False)) |
-                        (active.get('exposure_type', '').astype(str).str.contains('General', case=False, na=False))
-                    ]
-                    general_rate = 0.0
-                    general_date = None
-                    if not general.empty:
-                        latest_general = general.sort_values('date').iloc[-1]
-                        general_rate = float(latest_general.get('rate_numeric', 0))
-                        if general_rate > 10.0:
-                            general_rate = 0.0
-                        general_date = latest_general.get('date')
-                    
-                    # Sectoral SyRB-k (sSyRB) - lista
-                    sectoral = active[
-                        (active.get('syrb_type', '').astype(str).str.contains('Sectoral', case=False, na=False)) |
-                        (~active.get('exposure_type', '').astype(str).str.contains('General', case=False, na=False) &
-                         active.get('exposure_type', '').astype(str).str.len() > 0)
-                    ]
-                    ssyrb_list = []
-                    if not sectoral.empty:
-                        # Csoportosítás exposure_type szerint, legfrissebb dátum szerint
-                        for exposure_type, group in sectoral.sort_values('date').groupby('exposure_type'):
-                            latest_sectoral = group.iloc[-1]
-                            rate = float(latest_sectoral.get('rate_numeric', 0))
-                            if 0 < rate <= 10.0:
-                                ssyrb_list.append({
-                                    'exposure': exposure_type or 'Sectoral',
-                                    'rate': rate,
-                                    'date': latest_sectoral.get('date'),
-                                })
-                    
-                    status['syrb'] = {
-                        'rate': general_rate,
-                        'date': general_date,
-                        'type': 'General',
-                        'status': 'Active' if general_rate > 0 else 'Inactive',
-                        'ssyrb': ssyrb_list,  # Sectoral SyRB lista
-                    }
+        syrb_now = syrb_current_status(syrb_df[syrb_df['country'] == country])
+        if syrb_now:
+            status['syrb'] = syrb_now
     
     # O-SII - min-max intervallum számítása
     osii_df = data.get('osii_df')
@@ -236,7 +189,7 @@ def get_historical_evolution(country: str, data: Dict[str, pd.DataFrame]) -> Dic
 def get_recent_changes(country: str, data: Dict[str, pd.DataFrame], months: int = 12) -> List[Dict[str, Any]]:
     """Legutóbbi változások."""
     changes = []
-    cutoff_date = datetime.now() - timedelta(days=months * 30)
+    cutoff_date = pd.Timestamp.now().normalize() - pd.DateOffset(months=months)
     
     # CCyB változások
     ccyb_df = data.get('ccyb_df')
@@ -273,11 +226,18 @@ def get_recent_changes(country: str, data: Dict[str, pd.DataFrame], months: int 
         
         for _, row in active.iterrows():
             rate = float(row.get('rate_numeric', 0)) if pd.notna(row.get('rate_numeric')) else 0.0
+            low = row.get('rate_min', rate)
+            level = f"{low:.2f}–{rate:.2f}%" if low < rate else f"{rate:.2f}%"
             changes.append({
                 'date': row.get('date'),
                 'type': 'SyRB',
-                'change': f"Activated: {rate:.2f}%",
-                'direction': 'activation',
+                'change': (
+                    "Ended (set to 0%)" if rate == 0
+                    else f"Extended to more exposures: {level}" if row.get('wider_scope') and row.get('replaced_rate') == rate
+                    else f"Renewed: {level}" if row.get('replaced_rate') == rate
+                    else f"Activated: {level}"
+                ),
+                'direction': 'activation' if rate > 0 else 'change',
             })
     
     # BBM változások
@@ -330,41 +290,16 @@ def get_active_measures(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str
     # SyRB részletek - General és Sectoral (sSyRB) együtt
     syrb_df = data.get('syrb_df')
     if syrb_df is not None and not syrb_df.empty:
-        country_syrb = syrb_df[(syrb_df['country'] == country) & is_in_force(syrb_df['status'])]
-        
-        # General SyRB
-        general_syrb = country_syrb[
-            (country_syrb.get('syrb_type', '').astype(str).str.contains('General', case=False, na=False)) |
-            (country_syrb.get('exposure_type', '').astype(str).str.contains('General', case=False, na=False))
-        ]
-        for _, row in general_syrb.iterrows():
-            rate = float(row.get('rate_numeric', 0)) if pd.notna(row.get('rate_numeric')) else 0.0
-            if 0 < rate <= 10.0:  # Ésszerű érték
-                measures['syrb'].append({
-                    'rate': rate,
-                    'type': 'General',
-                    'exposure': 'General',
-                    'date': row.get('date'),
-                    'description': row.get('description', ''),
-                })
-        
-        # Sectoral SyRB (sSyRB)
-        sectoral_syrb = country_syrb[
-            (country_syrb.get('syrb_type', '').astype(str).str.contains('Sectoral', case=False, na=False)) |
-            (~country_syrb.get('exposure_type', '').astype(str).str.contains('General', case=False, na=False) &
-             country_syrb.get('exposure_type', '').astype(str).str.len() > 0)
-        ]
-        for _, row in sectoral_syrb.iterrows():
-            rate = float(row.get('rate_numeric', 0)) if pd.notna(row.get('rate_numeric')) else 0.0
-            if 0 < rate <= 10.0:  # Ésszerű érték
-                exposure = row.get('exposure_type', 'Sectoral')
-                measures['syrb'].append({
-                    'rate': rate,
-                    'type': 'Sectoral',
-                    'exposure': exposure,
-                    'date': row.get('date'),
-                    'description': row.get('description', ''),
-                })
+        for _, row in syrb_in_force(syrb_df[syrb_df['country'] == country]).iterrows():
+            general = row['syrb_type'] == 'General'
+            measures['syrb'].append({
+                'rate': float(row['rate_numeric']),
+                'rate_min': float(row.get('rate_min', row['rate_numeric'])),
+                'type': 'General' if general else 'Sectoral',
+                'exposure': 'General' if general else row['exposure_type'],
+                'date': row.get('date'),
+                'description': row.get('description', ''),
+            })
     
     # BBM részletek - same logic as BBM overview (get_active_bbm_for_country)
     bbm_df = data.get('bbm_df')

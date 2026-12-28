@@ -138,7 +138,7 @@ class TextInputTests(unittest.TestCase):
             "status": ["Is currently applicable", "Is currently applicable", "Not active"]}), TODAY)
         self.assertNotIn("Denmark", text)
         self.assertIn("Hungary, RRE buffer of 1%: applies from 2026-01-01", text)
-        self.assertIn("Finland, General buffer of 1%: ESRB status 'Not active' from 2026-07-01", text)
+        self.assertIn("Finland, General buffer of 1%: listed as no longer in force, start date 2026-07-01", text)
 
     def test_countries_are_grouped_by_rate(self):
         self.assertEqual(ccyb_level_groups(CCYB, TODAY).splitlines(), [
