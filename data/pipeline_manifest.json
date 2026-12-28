@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T18:31:12.077754+00:00",
+  "updated_at": "2026-12-28T18:36:11.301212+00:00",
   "bronze": {
     "ccyb": "df22921eb56e745f",
     "measures": "79d7d74140746cc3",
@@ -15,10 +15,10 @@
   "supabase_code": "a2486a8525cd6783",
   "news_fetched_at": "2026-09-08T22:20:29.464754+00:00",
   "skipped": {
-    "etl": false,
-    "viz": false,
-    "llm": false,
-    "supabase": false,
+    "etl": true,
+    "viz": true,
+    "llm": true,
+    "supabase": true,
     "news": false
   }
 }
