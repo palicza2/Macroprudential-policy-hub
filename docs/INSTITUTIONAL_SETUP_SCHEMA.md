@@ -4,12 +4,27 @@ This document describes the `institutional_setup` table used for the Country Pro
 
 ## Overview
 
-The institutional setup section displays the framework of macroprudential policy per country: National Macroprudential Authority (NMA), National Designated Authority (NDA), legal basis, and AI-generated descriptions with confidence/grounding metadata.
+The institutional setup section displays the framework of macroprudential policy per country: National Macroprudential Authority (NMA), National Designated Authority (NDA), legal basis, and an AI-generated description.
 
 ## Data Sources
 
-- **ESRB:** [List of National Macroprudential Authorities and National Designated Authorities in EEA Member States](https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.191125_list_national_macroprudential_authorities_and_national_designated_authorities_in_EEA_Member_States.en.pdf)
-- **National sources:** Central bank websites, legal databases, financial stability reports
+- **ESRB:** [List of National Macroprudential Authorities and National Designated Authorities in EEA Member States](https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.051126_list_national_macroprudential_authorities_and_national_designated_authorities_in_EEA_Member_States.en.pdf)
+- **National sources:** Laws, decisions and authority websites
+
+All 30 countries were compared with the ESRB list of 5 November 2026 on 28 December 2026, and differences were checked in national sources. Points to know:
+
+- **Norway:** the list names the Ministry of Finance for both roles. Norges Bank sets the CCyB under a delegated power.
+- **Sweden:** the list names the Riksbank for both roles. It has set the CCyB since 1 April 2026. Who now sets the O-SII and systemic risk buffers is not confirmed.
+- **Poland:** the list has Poland in both of its tables. The data follows the one with two institutions, because the Minister of Finance issues the CCyB regulation.
+- **Romania:** the list names the National Committee for both roles. The National Bank of Romania puts the buffers in force.
+- **Decision body not confirmed:** Belgium, Cyprus, Czech Republic, Malta and Portugal.
+
+## Rules for the data
+
+- `institutional_model` is `unified` when the same institutions have both roles, otherwise `separate`.
+- `source_url` points to the page that supports the entry where there is one, otherwise to the website of the authority.
+
+`scripts/tests/test_institutional_setup.py` checks the file.
 
 ## Supabase Table Schema
 
@@ -41,21 +56,21 @@ CREATE TABLE institutional_setup (
 );
 ```
 
-## Fallback: `data/institutional_setup.json`
+## Source file: `data/institutional_setup.json`
 
-When the Supabase table is empty or not used, the pipeline loads from `data/institutional_setup.json`, keyed by ISO2. The file includes all 30 EEA countries (EU-27 + Iceland, Liechtenstein, Norway).
+The pipeline loads the data from `data/institutional_setup.json`, keyed by ISO2. Each build writes it to the Supabase table, so make corrections in this file. The file includes all 30 EEA countries (EU-27 + Iceland, Liechtenstein, Norway).
 
 ```json
 {
   "AT": {
-    "macroprudential_authority": "Oesterreichische Nationalbank (OeNB)",
-    "designated_authority": "Oesterreichische Nationalbank (OeNB)",
-    "institutional_model": "unified",
-    "legal_basis": "Nationalbank Act; Financial Market Stability Act (FMStG)",
-    "decision_making_body": "Governing Council of OeNB",
-    "relationship_to_cb": "Central bank acts as both NMA and NDA",
-    "key_regulations": ["FMStG", "Nationalbank Act"],
-    "source_url": "https://www.esrb.europa.eu/national_policy/"
+    "macroprudential_authority": "Financial Market Stability Board (FMSB)",
+    "designated_authority": "Financial Market Authority (FMA)",
+    "institutional_model": "separate",
+    "legal_basis": "Financial Market Authority Act (FMABG), section 13; Banking Act (BWG), section 23a and following",
+    "decision_making_body": "The FMSB recommends; the FMA sets the buffers by regulation",
+    "relationship_to_cb": "OeNB provides analysis and FMSB secretariat; FMA implements instruments",
+    "key_regulations": ["FMABG", "BWG", "CRR/CRD IV"],
+    "source_url": "https://www.fmsg.at/en/"
   }
 }
 ```
