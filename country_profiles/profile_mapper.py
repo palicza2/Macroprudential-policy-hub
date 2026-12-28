@@ -11,7 +11,7 @@ import pandas as pd
 
 from bbm.matrix_builder import RENAME_MAP, is_bbm_row_active
 from syrb import syrb_current_status
-from utils.dataframe import ccyb_announced, ccyb_in_force
+from utils.dataframe import ccyb_announced, ccyb_in_force, ccyb_schedule
 
 
 # Keys the dashboard (assets/app.js) reads from window.countriesData / fetchCountryProfile.
@@ -253,13 +253,14 @@ def profile_from_supabase_rows(
         "total_capital": None,
     }
 
+    # One rate per start date: the table also holds decisions that were revised before they applied
     ccyb_history = [
         {
-            "date": d.get("effective_date") or d.get("date") or "",
-            "rate": _safe_float(d.get("rate")),
-            "credit_gap": _safe_float(d.get("credit_gap"), default=None) if d.get("credit_gap") is not None else None,
+            "date": d["date"].strftime("%Y-%m-%d"),
+            "rate": _safe_float(d["rate"]),
+            "credit_gap": _safe_float(d["credit_gap"]) if pd.notna(d.get("credit_gap")) else None,
         }
-        for d in ccyb_decisions
+        for d in ccyb_schedule(decisions.assign(iso2=iso2)).to_dict("records")
     ]
     syrb_history = [
         {

@@ -178,7 +178,7 @@ class RenderStage:
                     osii_by_country_iso2[iso2].append(rate)
             
             # Fetch historical data
-            ccyb_decisions_resp = self.supabase_client.table("ccyb_decisions").select("*").order("effective_date").execute()
+            ccyb_decisions_resp = self.supabase_client.table("ccyb_decisions").select("*").order("effective_date").order("decision_date").execute()
             syrb_measures_resp = self.supabase_client.table("syrb_measures").select("*").order("effective_date").execute()
             bbm_measures_resp = self.supabase_client.table("bbm_measures").select("*").order("effective_date").execute()
 

@@ -15,7 +15,7 @@ from config import (
 from utils import ensure_dirs
 
 from pipeline.context import PipelineContext
-from pipeline.manifest import PipelineManifest
+from pipeline.manifest import PipelineManifest, now_iso, save_json
 from pipeline.quality_gate import check_analyses, check_tables
 from syrb import syrb_in_force
 from pipeline.stages import (
@@ -28,6 +28,8 @@ from pipeline.stages import (
 )
 
 logger = logging.getLogger(__name__)
+
+RUN_REPORT_PATH = DATA_DIR / "run_report.json"
 
 
 class PipelineOrchestrator:
@@ -57,9 +59,14 @@ class PipelineOrchestrator:
             supabase_config=SUPABASE_RENDER_CONFIG,
         )
 
+    def write_run_report(self) -> None:
+        """What reached the database. The build reads this after publishing, so a failed write is not missed."""
+        save_json(RUN_REPORT_PATH, {"generated_at": now_iso(), "database": self.supabase_writer.report()})
+
     def run(self, run_grounding: bool = False, force: bool = None) -> None:
         logger.info("STARTING...")
         ensure_dirs(DATA_DIR, FIGURES_DIR, REPORTS_DIR)
+        RUN_REPORT_PATH.unlink(missing_ok=True)  # a run that stops early must not leave an old report
         force = FORCE_REBUILD if force is None else force
         if force:
             logger.info("FORCE_REBUILD: all manifest skips disabled")
@@ -184,6 +191,7 @@ class PipelineOrchestrator:
             news_fetched=ctx.news_fetched,
             supabase_wrote=supabase_wrote,
         )
+        self.write_run_report()
         logger.info("DONE: index.html")
 
 
