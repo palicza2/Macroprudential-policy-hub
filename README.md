@@ -26,7 +26,7 @@ This is a demonstration project that shows how an AI tool can be built around of
 | **Reciprocation** | Which countries apply each other's measures |
 | **Country profiles** | Measures in force, history, recent changes, institutions and peers for 31 countries (EEA and the UK) |
 
-The data is updated by a monthly build, so the site can be up to a month behind the ESRB. The ESRB files themselves are also updated only from time to time.
+The data is updated by a weekly build, so the site can be up to a week behind the ESRB. The ESRB files themselves are also updated only from time to time.
 
 ## How it works
 
@@ -140,7 +140,7 @@ Set `FORCE_REBUILD=true` to rebuild everything, even if the inputs have not chan
 
 ## Automated build
 
-`.github/workflows/build.yml` runs on the 1st of each month at 06:00 UTC, or by hand under **Actions → Build Dashboard → Run workflow**. It has three jobs, and each needs the one before:
+`.github/workflows/build.yml` runs every Monday at 06:00 UTC, or by hand under **Actions → Build Dashboard → Run workflow**. It has three jobs, and each needs the one before:
 
 1. **Test:** runs the offline tests, as on every pull request.
 2. **Build:** builds the Docker image and runs the pipeline.
