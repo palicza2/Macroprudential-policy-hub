@@ -28,3 +28,9 @@ targetRules = ["curl-auth-header", "generic-api-key"]
 condition = "AND"
 regexes = ['''^YOUR_ANON_KEY$''', '''^eyJ[A-Za-z0-9]{33}\.\.\.$''']
 paths = ['''^docs/.*SUPABASE_[A-Z_]+\.md$''']
+
+# Only this one key: the last part of a key (its signature) is different for every key.
+[[allowlists]]
+description = "The public read key (role anon) that index.html needs in the browser. Row-level security allows it to read only."
+targetRules = ["jwt"]
+regexes = ['''^eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.Ha2pHwu8HK77ZxOnmM6ZCAPonm37sm_diGhctYlTpuQ$''']
