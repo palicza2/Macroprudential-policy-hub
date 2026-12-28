@@ -89,6 +89,10 @@ def check_snapshot() -> dict:
     return manifest
 
 
+def load_checks() -> dict:
+    return json.loads((HERE / "check_flags.json").read_text(encoding="utf-8"))
+
+
 def judgements(rows: list, sample: list, columns: tuple) -> list:
     """One label per claim from the final or the AI columns, in full words and checked."""
     types = {c["claim_id"]: c["text_type"] for c in sample}
@@ -159,6 +163,15 @@ def agreement(proposed: list, final: list) -> dict:
     chance = sum(first[label] * second[label] for label in LABELS) / n ** 2
     return {"n": n, "same": same, "kappa": None if chance == 1 else (same - chance) / (1 - chance),
             "changed": [(f["claim_id"], a, b) for f, (a, b) in zip(final, pairs) if a != b]}
+
+
+def check_performance(items: list, checks: dict) -> list:
+    """For each check: claims covered, contradicted claims caught, and other claims flagged by mistake."""
+    wrong = {i["claim_id"] for i in items if i["label"] == "contradicted"}
+    others = {i["claim_id"] for i in items} - wrong
+    return [{"name": name, "covered": len(check["covered"]), "caught": len(wrong & set(check["flagged"])),
+             "wrong": len(wrong), "false_alarms": len(others & set(check["flagged"])), "others": len(others)}
+            for name, check in checks.items()]
 
 
 def overall_judgement(contradicted: dict, high: dict) -> str:
@@ -234,6 +247,10 @@ def fill_report(items: list, proposed: list, frame: list, manifest: dict, provis
                         [[f"`{i['claim_id']}`", i["claim"], i["label"], i["severity"], i["error_type"], i["note"]]
                          for i in errors]) if errors else "No errors.",
         "agreement": agreement_text,
+        "checks": table(
+            ["Check", "Claims covered", "Contradicted claims caught", "Other claims flagged by mistake"],
+            [[c["name"], c["covered"], f"{c['caught']} of {c['wrong']}", f"{c['false_alarms']} of {c['others']}"]
+             for c in check_performance(items, load_checks())]),
         "commit": manifest["commit"][:7],
         "published": manifest["published"][:10],
         "text_model": manifest["text_model"],

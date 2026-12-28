@@ -58,6 +58,12 @@ class CommittedFilesTests(unittest.TestCase):
             for column in ("source_data", *results.AI):
                 self.assertEqual(results._letters(row[column]), results._letters(built[row["claim_id"]][column]))
 
+    def test_checks_name_only_sampled_claims(self):
+        ids = {c["claim_id"] for c in self.sample}
+        for check in results.load_checks().values():
+            self.assertLessEqual(set(check["flagged"]), set(check["covered"]))
+            self.assertLessEqual(set(check["covered"]), ids)
+
     def test_ai_proposals_are_allowed_labels(self):
         self.assertEqual(len(results.judgements(self.rows, self.sample, results.AI)), 90)
 
@@ -162,6 +168,13 @@ class StatisticsTests(unittest.TestCase):
         self.assertAlmostEqual(result["kappa"], 0.5)
         self.assertEqual(result["changed"], [("3", c, s)])
         self.assertIsNone(results.agreement(labels(s, s), labels(s, s))["kappa"])
+
+    def test_check_performance(self):
+        items = [{"claim_id": i, "label": label} for i, label in
+                 (("a", "contradicted"), ("b", "contradicted"), ("c", "supported"), ("d", "not verifiable"))]
+        checks = {"x": {"covered": ["a", "c", "d"], "flagged": ["a", "d"]}}
+        self.assertEqual(results.check_performance(items, checks), [
+            {"name": "x", "covered": 3, "caught": 1, "wrong": 2, "false_alarms": 1, "others": 2}])
 
     def test_judgement_limits(self):
         def judge(upper, high):

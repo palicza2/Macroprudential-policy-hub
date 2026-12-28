@@ -126,12 +126,24 @@ AI model, and still need the owner's confirmation.
 
 ## 8. Automatic checks
 
-Not measured yet. This part follows when the final labels exist and the number check is merged. For each check it will
-show how many contradicted claims it catches and how often it flags a correct one. With so few contradicted claims in
-the sample, the catch rate will be a rough indication only.
+Each check was run again on the 90 claims, without calling a model, and compared with the labels used in section 6:
 
-One expectation can be stated now: a check that compares numbers with the model's input can find a wrong total, but
-not a wrong value that was already in the input, and not a wrong statement without a number.
+| Check | Claims covered | Contradicted claims caught | Other claims flagged by mistake |
+| --- | --- | --- | --- |
+| Denied systemic risk buffer | 25 | 0 of 6 | 0 of 84 |
+| Quote is in the source | 0 | 0 of 6 | 0 of 84 |
+
+Read this table with care:
+
+- **Denied systemic risk buffer.** It covers country profiles only. The build replaces a text that this check flags, so
+  the published texts have already passed it. The table shows what is left over, not how well the check works.
+- **Quote is in the source.** It tests quotes behind extracted LTV, DTI and LTI values. The texts in this report have
+  no such quotes, so it cannot protect them.
+- **Numbers match the input.** This check is still being built and was not measured. It will be added when it is
+  merged. It can find a wrong total, but not a wrong value that was already in the input, and not a wrong statement
+  without a number.
+
+With so few contradicted claims in the sample, any catch rate is a rough indication only.
 
 ## 9. Limits
 
