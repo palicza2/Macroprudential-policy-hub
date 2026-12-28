@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T13:33:15.520994+00:00",
+  "generated_at": "2026-12-28T14:25:25.208680+00:00",
   "dti": {
     "unchanged": 5,
     "changed": 0,
@@ -63,11 +63,11 @@
         "conflicting_fields": [
           "Legal_Form"
         ],
-        "evidence_excerpt": "the legally binding 90% Loan-to-Value (LTV) limit, initially introduced on 29 June 2022, to a non-binding measure while maintaining the same limit.",
+        "evidence_excerpt": "On 1 July 2025, the Austrian Financial Market Authority (FMA) transitioned the legally binding 90% Loan-to-Value (LTV) limit, initially introduced on 29 June 2022, to a non-binding measure while maintaining the same limit.",
         "proposed_patch": {
           "Legal_Form": "Non-binding"
         },
-        "reason": "ESRB states the measure is now non-binding, contradicting the gold row's 'Binding' status."
+        "reason": "ESRB states the measure transitioned to non-binding, contradicting the gold row's binding status."
       },
       "gold_row": {
         "Country": "AT",
@@ -192,7 +192,7 @@
         "proposed_patch": {
           "Limit_FTB_OOO": "90% (FTB)"
         },
-        "reason": "ESRB states the LTV for first-time buyers increased to 90%, contradicting the gold row's 85%."
+        "reason": "ESRB states LTV increased to 90% for first-time buyers, contradicting the gold row's 85%."
       },
       "gold_row": {
         "Country": "LT",
