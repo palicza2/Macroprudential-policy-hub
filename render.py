@@ -6,7 +6,7 @@ from typing import Any, Dict
 import pandas as pd
 from jinja2 import Environment, FileSystemLoader
 
-from exports import ensure_report_dirs, rel_path, write_download, write_partial, write_plot_html
+from exports import ensure_report_dirs, plotly_script_tag, rel_path, write_download, write_partial, write_plot_html
 
 
 def _iso2_to_flag_img(iso2: str) -> str:
@@ -207,6 +207,7 @@ def render_report(
     
     html = env.get_template(template_name).render(
         generation_date=generation_date,
+        plotly_script=plotly_script_tag(),
         analyses=analyses,
         plots_inline=plots_inline,
         plot_files=plot_files,

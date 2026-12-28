@@ -235,8 +235,11 @@ def build_all_sii_institutions_table_html(osii_df: Optional[pd.DataFrame]) -> st
     df_sorted = df.sort_values(['country', 'bank_name']).copy()
     
     # Build HTML table
-    html = """
-    <div class="osii-table-wrapper" style="max-height: 600px; overflow-y: auto;">
+    # Folded, because the full list is far longer than the rest of the page
+    html = f"""
+    <details class="osii-all">
+    <summary>Show all {len(df_sorted)} institutions</summary>
+    <div class="osii-table-wrapper">
     <table class="osii-table">
         <thead>
             <tr>
@@ -291,6 +294,7 @@ def build_all_sii_institutions_table_html(osii_df: Optional[pd.DataFrame]) -> st
         </tbody>
     </table>
     </div>
+    </details>
     """
     
     return html

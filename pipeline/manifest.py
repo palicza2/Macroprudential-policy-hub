@@ -31,6 +31,7 @@ PARSER_RELATIVE = (
 
 VIZ_RELATIVE = (
     "visualizer.py",
+    "exports.py",
     "syrb.py",
     "utils/dataframe.py",
 )

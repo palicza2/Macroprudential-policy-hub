@@ -528,6 +528,10 @@ h2::before {
     height: 520px;
 }
 
+.plot-inline {
+    height: 450px;
+}
+
 .plot-inline>div {
     max-width: 100%;
 }
@@ -943,7 +947,12 @@ h2::before {
     }
 
     .plot-frame {
-        height: 320px;
+        height: 380px;
+    }
+
+    /* Room for the country legend, which has fewer columns here */
+    .plot-inline {
+        height: 880px;
     }
 
     .table-frame {
@@ -1128,7 +1137,6 @@ h2::before {
 
     .mermaid-container .mermaid {
         min-height: 250px;
-        max-height: 400px;
     }
 }
 
@@ -2028,6 +2036,13 @@ h2::before {
 /* OSII Table Styles - Compact and Modern */
 #osii-table-container {
     overflow-x: auto;
+}
+
+.osii-all summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--secondary);
+    padding: 8px 0;
 }
 
 .osii-table-wrapper {
