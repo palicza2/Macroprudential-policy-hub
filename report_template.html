@@ -4,19 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EU Macroprudential Dashboard</title>
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.5/dist/mermaid.min.js"></script>
-    <script type="text/javascript" src="https://unpkg.com/vis-network@latest/standalone/umd/vis-network.min.js"></script>
+    <meta name="description" content="Capital buffers and mortgage limits in Europe today: CCyB, SyRB, O-SII and borrower-based measures from ESRB data, with charts and country profiles.">
+    <link rel="canonical" href="https://map-hub.paliczek.hu/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Macroprudential Hub">
+    <meta property="og:title" content="EU Macroprudential Dashboard">
+    <meta property="og:description" content="Capital buffers and mortgage limits in Europe today: CCyB, SyRB, O-SII and borrower-based measures from ESRB data, with charts and country profiles.">
+    <meta property="og:url" content="https://map-hub.paliczek.hu/">
+    <meta property="og:image" content="https://map-hub.paliczek.hu/assets/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Macroprudential Hub: capital buffers and mortgage limits in Europe">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EU Macroprudential Dashboard">
+    <meta name="twitter:description" content="Capital buffers and mortgage limits in Europe today: CCyB, SyRB, O-SII and borrower-based measures from ESRB data, with charts and country profiles.">
+    <meta name="twitter:image" content="https://map-hub.paliczek.hu/assets/social-preview.png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="96x96">
+    {{ plotly_script | safe }}
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.min.js" integrity="sha384-N3QqR/7q+xm3BGX+CBbNI8AUmRRqcsDzToy+0z1NLDI0QmTKW8zvwLvqulJgk3dP" crossorigin="anonymous"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js" integrity="sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="assets/styles.css">
     <script src="assets/supabase-client.js"></script>
     <script src="assets/app.js" defer></script>
     <script>
-        // Initialize Mermaid with proper settings for version 10.x
+        // app.js draws the diagrams when their tab opens
         if (typeof mermaid !== 'undefined') {
             mermaid.initialize({ 
-                startOnLoad: true,  // Enable auto-start
+                startOnLoad: false,
                 theme: 'default',
                 flowchart: {
                     useMaxWidth: true,
@@ -41,53 +57,6 @@
         // Embed countries data for country profiles (fallback)
         window.countriesData = {{ countries_data_json|safe }};
         
-        // Re-render mermaid diagrams after page load to ensure they display
-        document.addEventListener('DOMContentLoaded', function() {
-            // Wait for mermaid to be fully loaded and then render
-            function renderMermaid() {
-                if (typeof mermaid !== 'undefined') {
-                    try {
-                        // For Mermaid 10.x, use contentLoaded() method
-                        if (typeof mermaid.contentLoaded === 'function') {
-                            mermaid.contentLoaded();
-                        } else if (typeof mermaid.run === 'function') {
-                            // Fallback: use run() method
-                            var mermaidElements = document.querySelectorAll('.mermaid:not([data-processed])');
-                            if (mermaidElements.length > 0) {
-                                mermaid.run({
-                                    nodes: Array.from(mermaidElements)
-                                });
-                                mermaidElements.forEach(function(el) {
-                                    el.setAttribute('data-processed', 'true');
-                                });
-                            }
-                        } else {
-                            // Last resort: try to trigger rendering by re-initializing
-                            console.warn('Mermaid API not found, attempting re-initialization');
-                            mermaid.initialize({ 
-                                startOnLoad: true,
-                                theme: 'default'
-                            });
-                        }
-                    } catch (error) {
-                        console.error('Mermaid rendering error:', error);
-                        // Log the error details for debugging
-                        if (error.message) {
-                            console.error('Error message:', error.message);
-                        }
-                        if (error.stack) {
-                            console.error('Error stack:', error.stack);
-                        }
-                    }
-                } else {
-                    // Retry if mermaid is not loaded yet
-                    setTimeout(renderMermaid, 200);
-                }
-            }
-            
-            // Try rendering after a short delay
-            setTimeout(renderMermaid, 500);
-        });
     </script>
 </head>
 <body>

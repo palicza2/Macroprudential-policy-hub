@@ -87,8 +87,8 @@ class Visualizer:
                 xaxis_title="Date",
                 yaxis_title="Rate (%)",
                 yaxis=dict(range=[0, 3.0]),
-                legend=dict(orientation="h", y=-0.2, x=0.5, xanchor="center"),
-                margin=dict(b=100),
+                legend=dict(orientation="h", yref="container", y=0, yanchor="bottom", maxheight=1.0),
+                margin=dict(l=50, r=20, t=50),
                 hovermode='closest'
             )
             
@@ -136,7 +136,7 @@ class Visualizer:
                 fig.add_trace(go.Scatter(x=df_syrb_trend['date'], y=df_syrb_trend['General SyRB'], name='General'))
             if 'Sectoral SyRB' in df_syrb_trend.columns: 
                 fig.add_trace(go.Scatter(x=df_syrb_trend['date'], y=df_syrb_trend['Sectoral SyRB'], name='Sectoral'))
-            fig.update_layout(title='Active SyRB Measures Count', template='plotly_white', legend=dict(orientation="h", y=-0.2))
+            fig.update_layout(title='Active SyRB Measures Count', template='plotly_white', legend=dict(orientation="h", yref="container", y=0, yanchor="bottom"))
             plot_figs['syrb_counts_trend'] = fig
             if p := self._save(fig, "syrb_counts_trend.png"): paths['syrb_counts_trend'] = p
         else:
@@ -158,7 +158,8 @@ class Visualizer:
                     template="plotly_white"
                 )
                 # --- CLUSTERED MODE ---
-                fig_bar.update_layout(barmode='group', xaxis={'categoryorder':'total descending'})
+                fig_bar.update_layout(barmode='group', xaxis={'categoryorder':'total descending'},
+                    legend=dict(title_side="top", orientation="h", yref="container", y=0, yanchor="bottom"))
                 
                 plot_figs['syrb_sector'] = fig_bar
                 if p := self._save(fig_bar, "syrb_sector.png"): paths['syrb_sector'] = p
@@ -249,8 +250,7 @@ class Visualizer:
                 template="plotly_white",
                 xaxis_title="Country (ISO2)",
                 yaxis_title="Buffer rate (%)",
-                legend=dict(orientation="h", y=-0.25),
-                margin=dict(b=110),
+                legend=dict(orientation="h", yref="container", y=0, yanchor="bottom"),
             )
             plot_figs["capital_overall_buffers"] = fig
             download_data["capital_overall_buffers"] = df_plot

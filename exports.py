@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import base64
+import hashlib
+import html
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -45,12 +48,59 @@ def write_partial(base_dir: Path, partials_dir: Path, name: str, html: str) -> s
     return rel_path(base_dir, path)
 
 
+def plotly_script_tag() -> str:
+    """Load the plotly.js version bundled with the installed Python package, so page and exported charts match."""
+    from plotly.offline import get_plotlyjs, get_plotlyjs_version
+    digest = base64.b64encode(hashlib.sha384(get_plotlyjs().encode("utf-8")).digest()).decode("ascii")
+    return (
+        f'<script charset="utf-8" src="https://cdn.plot.ly/plotly-{get_plotlyjs_version()}.min.js" '
+        f'integrity="sha384-{digest}" crossorigin="anonymous"></script>'
+    )
+
+
+# The chart fills the frame exactly. The title is page text because Plotly titles do not wrap on narrow screens.
+PLOT_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <style>
+        html, body {{ height: 100%; margin: 0; }}
+        body {{ display: flex; flex-direction: column; font-family: "Open Sans", verdana, arial, sans-serif; color: #2a3f5f; }}
+        h1 {{ margin: 0; padding: 14px 16px 4px; font-size: 17px; font-weight: 400; }}
+        #chart {{ flex: 1; min-height: 0; }}
+        #chart > div {{ height: 100%; }}
+    </style>
+    {plotly_script}
+</head>
+<body>
+    <h1>{title}</h1>
+    <div id="chart">{plot}</div>
+    <script>
+        // The frame can load or change size while its tab is hidden
+        new ResizeObserver(function() {{
+            var plot = document.getElementById("plot");
+            if (plot.offsetWidth && plot.offsetHeight) Plotly.Plots.resize(plot);
+        }}).observe(document.getElementById("chart"));
+    </script>
+</body>
+</html>"""
+
+
 def write_plot_html(base_dir: Path, plots_dir: Path, name: str, fig: Any) -> str:
     if fig is None:
         return ""
-    plot_html = fig.to_html(full_html=True, include_plotlyjs="cdn", config={"responsive": True})
+    title = fig.layout.title.text or ""
+    fig = type(fig)(fig)  # the caller keeps its title
+    margin = {"l": 50, "r": 20, "t": 20, "b": 50, **fig.layout.margin.to_plotly_json()}
+    fig.update_layout(title=None, margin=margin)
+    plot = fig.to_html(full_html=False, include_plotlyjs=False, div_id="plot")
     path = plots_dir / f"{name}.html"
-    path.write_text(plot_html, encoding="utf-8")
+    path.write_text(
+        PLOT_PAGE.format(title=html.escape(title), plotly_script=plotly_script_tag(), plot=plot),
+        encoding="utf-8",
+    )
     return rel_path(base_dir, path)
 
 

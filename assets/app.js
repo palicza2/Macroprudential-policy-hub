@@ -101,29 +101,47 @@ function activateTab(tabName, updateHash, clickedLink) {
     var newTitle = titleMap[tabName] || 'EU Macroprudential Dashboard';
     document.title = newTitle;
     
-    // Re-render Mermaid diagrams when About tab becomes active
-    if (tabName === 'about' && typeof mermaid !== 'undefined') {
-        setTimeout(function() {
-            var mermaidElements = document.querySelectorAll('.mermaid');
-            mermaidElements.forEach(function(element) {
-                // Remove any existing processed markers
-                element.removeAttribute('data-processed');
-                // Get the original text content
-                var graphDefinition = element.textContent.trim();
-                // Clear and reset
-                element.innerHTML = '';
-                element.textContent = graphDefinition;
-            });
-            // Re-initialize Mermaid
-            try {
-                mermaid.run({
-                    querySelector: '.mermaid'
-                });
-            } catch (error) {
-                console.error('Mermaid rendering error:', error);
-            }
-        }, 200);
-    }
+    if (tabName === 'about') drawDiagrams();
+}
+
+// Mermaid measures the text, so a diagram can only be drawn while its tab is visible.
+function drawDiagrams() {
+    if (typeof mermaid === 'undefined') return;
+    var nodes = Array.from(document.querySelectorAll('.mermaid[data-source]'));
+    if (!nodes.length) return;
+    nodes.forEach(function(element) {
+        var source = element.dataset.source;
+        // Left to right is too wide to read on a phone
+        if (window.innerWidth <= 640) source = source.replace(/^flowchart LR/, 'flowchart TB');
+        element.textContent = source;
+        element.removeAttribute('data-source');
+        element.removeAttribute('data-processed');
+    });
+    mermaid.run({ nodes: nodes }).catch(function(error) {
+        console.error('Mermaid rendering error:', error);
+    });
+}
+
+function keepDiagramSources() {
+    document.querySelectorAll('.mermaid').forEach(function(element) {
+        element.dataset.source = element.textContent.trim();
+    });
+}
+
+// A table frame is as high as its table, so only the page itself scrolls.
+function initTableFrames() {
+    document.querySelectorAll('.table-frame').forEach(function(frame) {
+        function fit() {
+            var wrapper = frame.contentDocument && frame.contentDocument.querySelector('.embed-wrapper');
+            if (!wrapper) return;
+            // The wrapper has no size while the tab is hidden
+            new ResizeObserver(function() {
+                if (wrapper.offsetWidth) frame.style.height = Math.ceil(wrapper.getBoundingClientRect().height) + 'px';
+            }).observe(wrapper);
+        }
+        frame.addEventListener('load', fit);
+        fit();
+    });
 }
 
 function initTabs() {
@@ -906,13 +924,14 @@ function updateChartPeriod(period) {
         return;
     }
     
+    var narrow = chartDiv.clientWidth < 480;  // Plotly does not wrap titles
     var layout = {
-        title: 'Rate progression for CCyB vs SyRB (' + (period === 'max' ? 'All Time' : period) + ')',
-        xaxis: { title: 'Date' },
-        yaxis: { title: 'Rate (%)' },
+        title: { text: 'Rate progression for' + (narrow ? '<br>' : ' ') + 'CCyB vs SyRB (' + (period === 'max' ? 'All Time' : period) + ')' },
+        xaxis: { title: { text: 'Date' } },
+        yaxis: { title: { text: 'Rate (%)' } },
         hovermode: 'x unified',
         height: 400,
-        margin: { t: 50, r: 20, b: 50, l: 60 },
+        margin: { t: narrow ? 70 : 50, r: 20, b: 50, l: 60 },
         legend: { x: 0, y: 1 }
     };
     
@@ -2001,6 +2020,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (window.lucide) {
         window.lucide.createIcons();
     }
+    keepDiagramSources();
+    initTableFrames();
     initTabs();
     initPlotFilter();
     initResize();
