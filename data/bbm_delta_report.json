@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:21:16.695290+00:00",
+  "generated_at": "2026-12-28T12:36:03.568523+00:00",
   "dti": {
     "unchanged": 5,
     "changed": 0,
@@ -7,8 +7,8 @@
     "withdrawn": 0
   },
   "ltv": {
-    "unchanged": 12,
-    "changed": 2,
+    "unchanged": 11,
+    "changed": 3,
     "new": 11,
     "withdrawn": 0
   },
@@ -63,11 +63,11 @@
         "conflicting_fields": [
           "Legal_Form"
         ],
-        "evidence_excerpt": "On 1 July 2025, the Austrian Financial Market Authority (FMA) transitioned the legally binding 90% Loan-to-Value (LTV) limit, initially introduced on 29 June 2022, to a non-binding measure while maintaining the same limit.",
+        "evidence_excerpt": "the legally binding 90% Loan-to-Value (LTV) limit, initially introduced on 29 June 2022, to a non-binding measure while maintaining the same limit.",
         "proposed_patch": {
           "Legal_Form": "Non-binding"
         },
-        "reason": "ESRB states the LTV limit transitioned to a non-binding measure, contradicting the gold row's binding status."
+        "reason": "ESRB states the measure is now non-binding, contradicting the gold row's 'Binding' status."
       },
       "gold_row": {
         "Country": "AT",
@@ -146,7 +146,7 @@
         "proposed_patch": {
           "Limit_FTB_OOO": "85% (FTB)"
         },
-        "reason": "ESRB states the LTV limit for first-time buyers decreased to 85%, contradicting the gold row's 90% limit."
+        "reason": "ESRB states the LTV limit for first-time buyers decreased to 85%, contradicting the gold row's 90%."
       },
       "gold_row": {
         "Country": "IS",
@@ -170,6 +170,41 @@
       "current_hash": "a8e6b3e83ef09b6b",
       "approved_hash": null,
       "description_excerpt": "(1) 70% LTV requirement for the BTL (or otherwise deriving income from real estate transactions by the borrower) housing loans is included in the scope of the BBMs to which 10 % tolerance margin is applicable. (2) 70% LTV requirement for housing loans, if the borrower's income from real estate exceeds 20% of the total income, is revoked. Instead, a qualitative principle-based requirements is in place to apply prudent LTV for such borrowers. (3) The requirement stating that up to 70% of borrower’"
+    },
+    {
+      "key": "ltv:LT",
+      "family": "ltv",
+      "country": "LT",
+      "measure": null,
+      "kind": "changed",
+      "reason": "ESRB description changed since gold was last accepted",
+      "current_hash": "78a02c878c12dd37",
+      "approved_hash": "29cd374b7be2d55f",
+      "verdict": {
+        "key": "ltv:LT",
+        "country": "LT",
+        "measure": null,
+        "verdict": "conflict",
+        "conflicting_fields": [
+          "Limit_FTB_OOO"
+        ],
+        "evidence_excerpt": "LTV increased from 85% to 90% (reduction of down payment from 15% to 10%) for first time buyers, this measure applies to those who have not owned any property within the last 5 years.",
+        "proposed_patch": {
+          "Limit_FTB_OOO": "90% (FTB)"
+        },
+        "reason": "ESRB states the LTV for first-time buyers increased to 90%, contradicting the gold row's 85%."
+      },
+      "gold_row": {
+        "Country": "LT",
+        "Implementation_Status": "Active",
+        "Legal_Form": "Binding",
+        "Limit_FTB_OOO": "85% (FTB)",
+        "Limit_SSB_BTL": null,
+        "Other_Limits": null,
+        "Exception_Quota": null,
+        "Notes": null
+      },
+      "description_excerpt": "LTV increased from 85% to 90% (reduction of down payment from 15% to 10%) for first time buyers, this measure applies to those who have not owned any property within the last 5 years. For first loans not satisfying this condition, 85% LTV continues to apply. The exemption for second and subsequent buyers is adjusted, the 85% LTV limit will only be applicable if the repaid principal of the previous loan(s) is above 50%. Otherwise 70% LTV continues to apply. Introduction of LTV limit for second an"
     },
     {
       "key": "ltv:LU",
