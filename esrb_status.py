@@ -186,7 +186,7 @@ def apply_overview(df: pd.DataFrame, date: Optional[pd.Timestamp], levels: dict,
             for i in gone:
                 old_rule = "higher" in str(df.at[i, "Interaction with O-SII"]).lower() and df.at[i, "date"] < CRD_V
                 df.at[i, "revocation_date"] = CRD_V if old_rule else date
-                df.at[i, "status"] = f"Not active (not in the ESRB overview of {label})"
+                df.at[i, "status"] = f"Not active (not in ESRB overview {date:%Y-%m-%d})"
             if len(gone):
                 logger.info("SyRB %s %s: not in the overview of %s, no longer in force", iso2, kind, label)
             continue
