@@ -1,0 +1,695 @@
+country,iso2,decision_date,date,rate,status,credit_gap
+Austria,AT,2020-11-30,2021-01-01,0.0,Confirmation,-2.37
+Austria,AT,2020-09-01,2020-10-01,0.0,Confirmation,-2.37
+Austria,AT,2020-05-26,2020-07-01,0.0,Confirmation,-6.39
+Austria,AT,2019-12-17,2020-01-01,0.0,Confirmation,-5.1
+Austria,AT,2019-09-05,2019-10-01,0.0,Confirmation,-6.33
+Austria,AT,2019-05-29,2019-07-01,0.0,Confirmation,-5.99
+Austria,AT,2019-03-01,2019-04-01,0.0,Confirmation,-6.3
+Austria,AT,2018-12-12,2019-01-01,0.0,Confirmation,-7.64
+Austria,AT,2018-09-11,2018-10-01,0.0,Confirmation,-7.37
+Austria,AT,2018-04-25,2018-07-01,0.0,Confirmation,-5.66
+Austria,AT,2018-02-15,2018-04-01,0.0,Confirmation,-8.45
+Austria,AT,2017-12-04,2018-01-01,0.0,Confirmation,-5.61
+Austria,AT,2017-08-22,2017-10-01,0.0,Confirmation,-5.55
+Austria,AT,2017-06-14,2017-07-01,0.0,Confirmation,-5.7
+Austria,AT,2017-02-16,2017-04-01,0.0,Confirmation,-9.6
+Austria,AT,2016-11-15,2017-01-01,0.0,Confirmation,-8.0
+Austria,AT,2016-08-30,2016-10-01,0.0,Confirmation,-8.1
+Austria,AT,2016-06-15,2016-07-01,0.0,Confirmation,-6.8
+Austria,AT,2016-03-09,2016-04-01,0.0,Confirmation,-5.7
+Austria,AT,2015-11-13,2016-01-01,0.0,First time setting,-8.0
+Belgium,BE,2025-10-16,2026-07-01,1.25,Increase,-34.4
+Belgium,BE,2023-07-18,2024-10-01,1.0,Increase,-30.0
+Belgium,BE,2023-07-18,2024-04-01,0.5,Increase,-30.0
+Belgium,BE,2020-12-22,2021-01-01,0.0,Confirmation,-7.5
+Belgium,BE,2020-09-29,2020-10-01,0.0,Confirmation,-15.0
+Belgium,BE,2019-06-28,2020-07-01,0.5,Increase,-16.5
+Belgium,BE,2019-09-16,2020-07-01,0.5,Confirmation,-16.0
+Belgium,BE,2019-12-16,2020-07-01,0.5,Confirmation,-19.4
+Belgium,BE,2020-06-24,2020-07-01,0.0,Confirmation,-15.8
+Belgium,BE,2020-03-27,2020-04-01,0.0,Decrease,-18.4
+Belgium,BE,2019-03-29,2020-04-01,0.0,Confirmation,-10.9
+Belgium,BE,2018-12-28,2019-01-01,0.0,Confirmation,-11.3
+Belgium,BE,2018-06-26,2018-07-01,0.0,Confirmation,-9.2
+Belgium,BE,2018-03-26,2018-04-01,0.0,Confirmation,-8.9
+Belgium,BE,2017-12-22,2018-01-01,0.0,Confirmation,-1.8
+Belgium,BE,2017-09-19,2017-10-01,0.0,Confirmation,-4.0
+Belgium,BE,2017-06-27,2017-07-01,0.0,Confirmation,2.5
+Belgium,BE,2016-12-21,2017-01-01,0.0,Confirmation,11.5
+Belgium,BE,2016-09-28,2016-10-01,0.0,Confirmation,13.5
+Belgium,BE,2016-06-24,2016-07-01,0.0,Confirmation,-0.77
+Belgium,BE,2016-03-17,2016-04-01,0.0,Confirmation,-5.1
+Belgium,BE,2015-11-24,2016-01-01,0.0,First time setting,-4.95
+Bulgaria,BG,2026-03-31,2027-04-01,2.25,Increase,-16.86
+Bulgaria,BG,2022-09-29,2023-10-01,2.0,Increase,-32.0
+Bulgaria,BG,2021-12-16,2023-01-01,1.5,Increase,-29.5
+Bulgaria,BG,2021-09-16,2022-10-01,1.0,Increase,-30.4
+Bulgaria,BG,2019-12-20,2021-01-01,1.5,Increase,-40.1
+Bulgaria,BG,2020-12-17,2021-01-01,0.5,Confirmation,-29.8
+Bulgaria,BG,2019-09-17,2020-10-01,1.0,Confirmation,-41.0
+Bulgaria,BG,2020-09-29,2020-10-01,0.5,Confirmation,-33.5
+Bulgaria,BG,2019-06-25,2020-07-01,1.0,Confirmation,-42.3
+Bulgaria,BG,2020-06-23,2020-07-01,0.5,Confirmation,-37.1
+Bulgaria,BG,2019-03-28,2020-04-01,1.0,Increase,-44.0
+Bulgaria,BG,2020-03-19,2020-04-01,0.5,Decrease,-38.9
+Bulgaria,BG,2018-12-13,2020-01-01,0.5,Confirmation,-43.3
+Bulgaria,BG,2018-09-25,2019-10-01,0.5,Increase,-42.7
+Bulgaria,BG,2018-06-26,2018-07-01,0.0,Confirmation,-44.5
+Bulgaria,BG,2018-03-29,2018-04-01,0.0,Confirmation,-46.5
+Bulgaria,BG,2017-12-14,2018-01-01,0.0,Confirmation,-47.1
+Bulgaria,BG,2017-09-26,2017-10-01,0.0,Confirmation,-46.1
+Bulgaria,BG,2017-06-20,2017-07-01,0.0,Confirmation,-46.8
+Bulgaria,BG,2017-03-16,2017-04-01,0.0,Confirmation,-47.6
+Bulgaria,BG,2016-12-16,2017-01-01,0.0,Confirmation,-47.4
+Bulgaria,BG,2016-09-29,2016-10-01,0.0,Confirmation,-45.1
+Bulgaria,BG,2016-06-16,2016-07-01,0.0,Confirmation,-47.3
+Bulgaria,BG,2016-03-31,2016-04-01,0.0,Confirmation,-46.1
+Bulgaria,BG,2015-12-12,2016-01-01,0.0,First time setting,-46.3
+Croatia,HR,2026-09-30,2027-10-01,2.25,Increase,-7.4
+Croatia,HR,2025-12-05,2027-01-01,2.0,Increase,-11.1
+Croatia,HR,2023-06-30,2024-06-30,1.5,Increase,-17.2
+Croatia,HR,2022-12-15,2023-12-31,1.0,Increase,-15.6
+Croatia,HR,2022-03-28,2023-03-31,0.5,Increase,-15.57
+Croatia,HR,2020-12-29,2022-01-01,0.0,Confirmation,-13.9
+Croatia,HR,2020-09-30,2021-10-01,0.0,Confirmation,-16.2
+Croatia,HR,2020-03-30,2021-04-01,0.0,Confirmation,-21.1
+Croatia,HR,2019-12-27,2021-01-01,0.0,Confirmation,-22.3
+Croatia,HR,2019-12-27,2021-01-01,0.0,Confirmation,-22.3
+Croatia,HR,2019-09-30,2020-10-01,0.0,Confirmation,-21.8
+Croatia,HR,2019-06-18,2020-07-01,0.0,Confirmation,-24.2
+Croatia,HR,2020-06-30,2020-07-01,0.0,Confirmation,-18.7
+Croatia,HR,2019-03-25,2020-04-01,0.0,Confirmation,-24.7
+Croatia,HR,2018-12-28,2020-01-01,0.0,Confirmation,-24.9
+Croatia,HR,2018-09-26,2019-10-01,0.0,Confirmation,-25.2
+Croatia,HR,2018-06-20,2019-07-01,0.0,Confirmation,-26.1
+Croatia,HR,2018-03-23,2019-04-01,0.0,Confirmation,-25.7
+Croatia,HR,2017-12-27,2019-01-01,0.0,Confirmation,-24.5
+Croatia,HR,2017-09-26,2018-10-01,0.0,Confirmation,-23.8
+Croatia,HR,2017-06-13,2018-07-01,0.0,Confirmation,-23.0
+Croatia,HR,2017-03-21,2018-04-01,0.0,Confirmation,-21.2
+Croatia,HR,2016-12-28,2018-01-01,0.0,Confirmation,-21.3
+Croatia,HR,2016-06-28,2017-07-01,0.0,Confirmation,-20.4
+Croatia,HR,2016-09-29,2017-07-01,0.0,Confirmation,-20.6
+Croatia,HR,2016-03-22,2017-04-01,0.0,Confirmation,-16.9
+Croatia,HR,2015-12-31,2017-01-01,0.0,Confirmation,-16.3
+Croatia,HR,2015-09-30,2016-10-01,0.0,Confirmation,-14.58
+Croatia,HR,2015-06-30,2016-07-01,0.0,Confirmation,-12.9
+Croatia,HR,2015-03-31,2016-04-01,0.0,Confirmation,-14.25
+Croatia,HR,2015-01-19,2016-01-01,0.0,First time setting,-13.23
+Cyprus,CY,2025-01-10,2026-01-14,1.5,Increase,-71.0
+Cyprus,CY,2023-06-02,2024-06-02,1.0,Increase,-67.0
+Cyprus,CY,2022-11-30,2023-11-30,0.5,Increase,-62.0
+Cyprus,CY,2021-02-24,2021-04-01,0.0,Confirmation,-61.0
+Cyprus,CY,2020-11-24,2021-01-01,0.0,Confirmation,-67.7
+Cyprus,CY,2020-09-14,2020-10-01,0.0,Confirmation,-75.0
+Cyprus,CY,2020-06-29,2020-07-01,0.0,Confirmation,-78.0
+Cyprus,CY,2020-02-27,2020-04-01,0.0,Confirmation,-78.0
+Cyprus,CY,2020-12-10,2020-01-01,0.0,Confirmation,-78.0
+Cyprus,CY,2019-09-10,2019-10-01,0.0,Confirmation,-61.0
+Cyprus,CY,2019-06-18,2019-07-01,0.0,Confirmation,-64.0
+Cyprus,CY,2019-03-19,2019-04-01,0.0,Confirmation,-69.0
+Cyprus,CY,2018-12-13,2019-01-01,0.0,Confirmation,-67.0
+Cyprus,CY,2018-08-21,2018-10-01,0.0,Confirmation,-66.0
+Cyprus,CY,2018-05-30,2018-07-01,0.0,Confirmation,-51.0
+Cyprus,CY,2018-02-27,2018-04-01,0.0,Confirmation,-46.0
+Cyprus,CY,2017-12-05,2018-01-01,0.0,Confirmation,-40.0
+Cyprus,CY,2017-08-14,2017-10-01,0.0,Confirmation,-41.0
+Cyprus,CY,2017-05-31,2017-07-01,0.0,Confirmation,-41.0
+Cyprus,CY,2017-02-28,2017-04-01,0.0,Confirmation,-37.0
+Cyprus,CY,2016-11-29,2017-01-01,0.0,Confirmation,-28.0
+Cyprus,CY,2016-09-07,2016-10-01,0.0,Confirmation,-31.0
+Cyprus,CY,2016-06-01,2016-07-01,0.0,Confirmation,-30.0
+Cyprus,CY,2016-03-01,2016-04-01,0.0,Confirmation,-15.0
+Cyprus,CY,2015-12-30,2016-01-01,0.0,First time setting,-13.0
+Czech Republic,CZ,2026-06-04,2027-07-01,1.5,Increase,-4.8
+Czech Republic,CZ,2024-06-06,2024-07-01,1.25,Decrease,-10.2
+Czech Republic,CZ,2024-03-07,2024-04-01,1.75,Decrease,-13.1
+Czech Republic,CZ,2023-09-14,2023-10-01,2.0,Decrease,-11.8
+Czech Republic,CZ,2023-06-01,2023-07-01,2.25,Decrease,-8.6
+Czech Republic,CZ,2022-03-10,2023-04-01,2.5,Increase,-4.6
+Czech Republic,CZ,2021-11-25,2023-01-01,2.0,Increase,-4.0
+Czech Republic,CZ,2021-08-26,2022-10-01,1.5,Increase,-2.0
+Czech Republic,CZ,2021-05-27,2022-07-01,1.0,Increase,-1.3
+Czech Republic,CZ,2021-03-04,2022-04-01,0.5,Confirmation,-1.6
+Czech Republic,CZ,2020-11-26,2022-01-01,0.5,Confirmation,-2.2
+Czech Republic,CZ,2020-08-27,2021-10-01,0.5,Confirmation,-3.2
+Czech Republic,CZ,2020-03-05,2021-04-01,2.0,Confirmation,-3.4
+Czech Republic,CZ,2019-11-28,2021-01-01,2.0,Confirmation,-3.1
+Czech Republic,CZ,2019-05-23,2020-07-01,2.0,Increase,-2.4
+Czech Republic,CZ,2020-06-18,2020-07-01,0.5,Decrease,-4.4
+Czech Republic,CZ,2019-03-07,2020-04-01,1.75,Confirmation,-1.0
+Czech Republic,CZ,2019-08-29,2020-04-01,2.0,Confirmation,-2.7
+Czech Republic,CZ,2020-03-26,2020-04-01,1.0,Decrease,-3.4
+Czech Republic,CZ,2018-11-29,2020-01-01,1.75,Increase,-2.2
+Czech Republic,CZ,2018-08-30,2019-10-01,1.5,Confirmation,-3.0
+Czech Republic,CZ,2018-05-17,2019-07-01,1.5,Increase,-1.3
+Czech Republic,CZ,2018-03-08,2019-04-01,1.25,Confirmation,-1.4
+Czech Republic,CZ,2017-12-06,2019-01-01,1.25,Increase,-0.4
+Czech Republic,CZ,2017-08-31,2018-10-01,1.0,Confirmation,0.3
+Czech Republic,CZ,2017-05-25,2018-07-01,1.0,Increase,1.4
+Czech Republic,CZ,2017-03-16,2018-04-01,0.5,Confirmation,1.5
+Czech Republic,CZ,2016-12-08,2018-01-01,0.5,Confirmation,0.9
+Czech Republic,CZ,2016-09-01,2017-10-01,0.5,Confirmation,1.7
+Czech Republic,CZ,2016-05-19,2017-07-01,0.5,Confirmation,4.3
+Czech Republic,CZ,2016-03-16,2017-04-01,0.5,Confirmation,3.4
+Czech Republic,CZ,2015-12-03,2017-01-01,0.5,Increase,3.1
+Czech Republic,CZ,2015-09-03,2016-10-01,0.0,Confirmation,4.4
+Czech Republic,CZ,2015-05-21,2016-07-01,0.0,Confirmation,6.0
+Czech Republic,CZ,2015-03-18,2016-04-01,0.0,Confirmation,6.1
+Czech Republic,CZ,2014-12-04,2016-01-01,0.0,Confirmation,7.3
+Czech Republic,CZ,2014-08-28,2015-10-01,0.0,First time setting,8.4
+Denmark,DK,2022-03-30,2023-03-31,2.5,Increase,-29.91
+Denmark,DK,2021-12-14,2022-12-31,2.0,Increase,-24.33
+Denmark,DK,2021-06-23,2022-09-30,1.0,Increase,-19.94
+Denmark,DK,2020-12-14,2021-12-17,0.0,Confirmation,-19.89
+Denmark,DK,2020-09-28,2021-09-30,0.0,Confirmation,-33.03
+Denmark,DK,2020-06-22,2021-06-24,0.0,Confirmation,-33.21
+Denmark,DK,2019-10-01,2020-12-30,2.0,Increase,-31.62
+Denmark,DK,2019-06-26,2020-09-30,1.5,Confirmation,-31.62
+Denmark,DK,2019-07-04,2020-06-30,1.5,Increase,-29.57
+Denmark,DK,2019-03-25,2020-03-31,1.0,Confirmation,-29.89
+Denmark,DK,2020-03-12,2020-03-12,0.0,Decrease,-31.73
+Denmark,DK,2018-12-17,2019-12-31,1.0,Confirmation,-29.38
+Denmark,DK,2018-09-24,2019-09-30,1.0,Increase,-31.72
+Denmark,DK,2018-06-25,2019-06-01,0.5,Confirmation,-34.17
+Denmark,DK,2018-03-14,2019-03-31,0.5,Increase,-36.68
+Denmark,DK,2017-09-25,2018-10-01,0.0,Confirmation,-36.0
+Denmark,DK,2017-12-21,2018-01-01,0.0,Confirmation,-37.0
+Denmark,DK,2016-09-20,2017-10-01,0.0,Confirmation,-33.0
+Denmark,DK,2016-06-20,2017-07-01,0.0,Confirmation,-34.0
+Denmark,DK,2017-06-20,2017-07-01,0.0,Confirmation,-34.0
+Denmark,DK,2016-03-29,2017-04-01,0.0,Confirmation,-31.0
+Denmark,DK,2017-03-29,2017-04-01,0.0,Confirmation,-31.0
+Denmark,DK,2016-12-13,2017-01-01,0.0,Confirmation,-33.0
+Denmark,DK,2014-12-19,2016-01-01,0.0,First time setting,-18.13
+Denmark,DK,2015-03-30,2016-01-01,0.0,Confirmation,-20.91
+Denmark,DK,2015-09-30,2016-01-01,0.0,Confirmation,-24.21
+Denmark,DK,2015-12-17,2016-01-01,0.0,Confirmation,-30.36
+Estonia,EE,2022-11-28,2023-12-01,1.5,Increase,-11.0
+Estonia,EE,2021-11-29,2022-12-07,1.0,Increase,-3.0
+Estonia,EE,2016-01-01,2020-03-23,0.0,Confirmation,-17.0
+Estonia,EE,2015-11-30,2016-01-01,0.0,First time setting,-16.0
+Estonia,EE,2016-02-29,2016-01-01,0.0,Confirmation,-14.0
+Estonia,EE,2016-05-30,2016-01-01,0.0,Confirmation,-14.0
+Estonia,EE,2016-09-05,2016-01-01,0.0,Confirmation,-12.0
+Estonia,EE,2016-12-05,2016-01-01,0.0,Confirmation,-12.0
+Estonia,EE,2017-03-06,2016-01-01,0.0,Confirmation,-11.0
+Estonia,EE,2017-06-06,2016-01-01,0.0,Confirmation,-12.0
+Estonia,EE,2017-09-25,2016-01-01,0.0,Confirmation,-13.0
+Estonia,EE,2017-12-11,2016-01-01,0.0,Confirmation,-14.0
+Estonia,EE,2018-03-26,2016-01-01,0.0,Confirmation,-16.0
+Estonia,EE,2018-06-11,2016-01-01,0.0,Confirmation,-18.0
+Estonia,EE,2018-09-24,2016-01-01,0.0,Confirmation,-17.0
+Estonia,EE,2018-12-10,2016-01-01,0.0,Confirmation,-15.0
+Estonia,EE,2019-03-25,2016-01-01,0.0,Confirmation,-15.0
+Estonia,EE,2019-06-12,2016-01-01,0.0,Confirmation,-17.0
+Estonia,EE,2019-09-30,2016-01-01,0.0,Confirmation,-14.0
+Estonia,EE,2019-12-16,2016-01-01,0.0,Confirmation,-17.0
+Estonia,EE,2020-06-17,2016-01-01,0.0,Confirmation,-15.0
+Estonia,EE,2020-09-21,2016-01-01,0.0,Confirmation,-13.0
+Estonia,EE,2020-12-14,2016-01-01,0.0,Confirmation,-11.0
+Finland,FI,2020-12-18,2021-12-18,0.0,Confirmation,-1.573
+Finland,FI,2020-09-30,2021-09-30,0.0,Confirmation,-7.193
+Finland,FI,2020-06-29,2021-06-29,0.0,Confirmation,-10.331
+Finland,FI,2020-03-17,2021-03-17,0.0,Confirmation,-10.316
+Finland,FI,2019-12-13,2020-12-31,0.0,Confirmation,-10.212
+Finland,FI,2020-09-27,2020-09-27,0.0,Confirmation,-8.492
+Finland,FI,2019-06-28,2020-06-28,0.0,Confirmation,-11.373
+Finland,FI,2019-03-22,2020-03-22,0.0,Confirmation,-7.114
+Finland,FI,2018-12-20,2019-12-20,0.0,Confirmation,-4.361
+Finland,FI,2018-09-26,2019-09-26,0.0,Confirmation,-8.517
+Finland,FI,2018-06-29,2019-06-29,0.0,Confirmation,-7.419
+Finland,FI,2018-03-28,2019-03-28,0.0,Confirmation,-4.6
+Finland,FI,2017-12-21,2018-12-21,0.0,Confirmation,-4.12
+Finland,FI,2017-09-26,2018-09-26,0.0,Confirmation,-7.96
+Finland,FI,2017-06-26,2018-06-26,0.0,Confirmation,-2.92
+Finland,FI,2017-03-27,2018-03-27,0.0,Confirmation,-1.34
+Finland,FI,2016-12-20,2017-12-31,0.0,Confirmation,-0.7
+Finland,FI,2016-06-14,2017-06-14,0.0,Confirmation,2.55
+Finland,FI,2016-03-22,2017-03-22,0.0,Confirmation,2.9
+Finland,FI,2015-12-21,2016-12-21,0.0,Confirmation,7.9
+Finland,FI,2015-09-29,2015-09-29,0.0,Confirmation,3.45
+Finland,FI,2015-06-30,2015-06-30,0.0,Confirmation,1.94
+Finland,FI,2015-03-16,2015-03-16,0.0,First time setting,4.7
+France,FR,2023-01-02,2024-01-02,1.0,Increase,3.3
+France,FR,2022-04-07,2023-04-07,0.5,Increase,6.4
+France,FR,2020-12-29,2021-01-02,0.0,Confirmation,15.3
+France,FR,2020-10-06,2020-10-06,0.0,Confirmation,5.0
+France,FR,2019-09-30,2020-10-01,0.5,Confirmation,1.5
+France,FR,2019-07-09,2020-07-10,0.5,Confirmation,1.1
+France,FR,2019-04-02,2020-04-02,0.5,Increase,2.9
+France,FR,2020-04-01,2020-04-01,0.0,Decrease,3.2
+France,FR,2018-09-28,2019-10-01,0.25,Confirmation,3.3
+France,FR,2018-06-29,2019-07-01,0.25,Increase,3.8
+France,FR,2019-01-23,2019-07-01,0.25,Confirmation,3.4
+France,FR,2018-03-29,2018-03-29,0.0,Confirmation,4.1
+France,FR,2017-12-29,2018-01-02,0.0,Confirmation,5.4
+France,FR,2017-09-29,2017-10-01,0.0,Confirmation,3.0
+France,FR,2017-06-30,2017-07-01,0.0,Confirmation,1.9
+France,FR,2016-06-30,2016-07-01,0.0,Confirmation,1.2
+France,FR,2016-04-01,2016-04-01,0.0,Confirmation,1.7
+France,FR,2015-12-30,2015-12-30,0.0,First time setting,5.6
+Germany,DE,2022-01-31,2023-02-01,0.75,Increase,10.4
+Germany,DE,2021-01-29,2021-02-01,0.0,Confirmation,11.71
+Germany,DE,2020-10-30,2020-11-01,0.0,Confirmation,7.51
+Germany,DE,2020-07-31,2020-08-01,0.0,Confirmation,6.99
+Germany,DE,2019-06-28,2020-07-01,0.25,Increase,0.57
+Germany,DE,2019-09-30,2020-07-01,0.25,Confirmation,1.65
+Germany,DE,2019-12-30,2020-07-01,0.25,Confirmation,4.36
+Germany,DE,2020-03-31,2020-04-01,0.0,Decrease,6.02
+Germany,DE,2019-03-28,2019-04-01,0.0,Confirmation,-0.42
+Germany,DE,2018-12-28,2019-01-01,0.0,Confirmation,-0.86
+Germany,DE,2018-09-28,2018-10-01,0.0,Confirmation,-3.53
+Germany,DE,2018-06-29,2018-07-01,0.0,Confirmation,-3.34
+Germany,DE,2018-03-29,2018-04-01,0.0,Confirmation,-4.29
+Germany,DE,2017-12-29,2018-01-01,0.0,Confirmation,-3.9
+Germany,DE,2017-09-29,2017-10-01,0.0,Confirmation,-4.28
+Germany,DE,2017-06-30,2017-07-01,0.0,Confirmation,-4.78
+Germany,DE,2017-03-31,2017-04-01,0.0,Confirmation,-5.6
+Germany,DE,2016-12-19,2017-01-01,0.0,Confirmation,-6.83
+Germany,DE,2016-09-23,2016-10-01,0.0,Confirmation,-6.9
+Germany,DE,2016-06-27,2016-07-01,0.0,Confirmation,-7.41
+Germany,DE,2016-03-18,2016-04-01,0.0,Confirmation,-7.13
+Germany,DE,2015-12-15,2016-01-01,0.0,First time setting,-5.65
+Greece,GR,2025-10-06,2026-10-01,0.5,Increase,-23.4
+Greece,GR,2024-10-07,2025-10-01,0.25,Increase,-31.8
+Greece,GR,2020-12-17,2021-01-01,0.0,Confirmation,-23.7
+Greece,GR,2020-09-16,2020-10-01,0.0,Confirmation,-29.4
+Greece,GR,2020-06-12,2020-07-01,0.0,Confirmation,-31.3
+Greece,GR,2020-03-17,2020-04-01,0.0,Confirmation,-32.7
+Greece,GR,2019-12-13,2020-01-01,0.0,Confirmation,-32.1
+Greece,GR,2019-09-16,2019-10-01,0.0,Confirmation,-35.4
+Greece,GR,2019-06-12,2019-07-01,0.0,Confirmation,-32.0
+Greece,GR,2019-03-12,2019-04-01,0.0,Confirmation,-32.0
+Greece,GR,2018-12-17,2019-01-01,0.0,Confirmation,-30.0
+Greece,GR,2018-09-06,2018-10-01,0.0,Confirmation,-28.91
+Greece,GR,2018-06-15,2018-07-01,0.0,Confirmation,-25.99
+Greece,GR,2018-03-14,2018-04-01,0.0,Confirmation,-25.33
+Greece,GR,2017-12-11,2018-01-01,0.0,Confirmation,-24.51
+Greece,GR,2017-09-12,2017-10-01,0.0,Confirmation,-23.57
+Greece,GR,2017-06-15,2017-07-01,0.0,Confirmation,-22.57
+Greece,GR,2017-03-15,2017-04-01,0.0,Confirmation,-22.85
+Greece,GR,2016-12-19,2017-01-01,0.0,Confirmation,-21.1
+Greece,GR,2016-09-06,2016-10-01,0.0,Confirmation,-20.13
+Greece,GR,2016-06-16,2016-07-01,0.0,Confirmation,-19.63
+Greece,GR,2016-03-18,2016-04-01,0.0,Confirmation,-18.76
+Greece,GR,2015-12-18,2016-01-01,0.0,First time setting,-17.37
+Hungary,HU,2024-06-18,2025-07-01,1.0,Increase,-9.3
+Hungary,HU,2023-06-19,2024-07-01,0.5,Increase,-2.8
+Hungary,HU,2020-12-18,2021-01-01,0.0,Confirmation,-19.4
+Hungary,HU,2020-09-30,2020-10-01,0.0,Confirmation,-20.9
+Hungary,HU,2020-06-23,2020-07-01,0.0,Confirmation,-23.9
+Hungary,HU,2020-03-24,2020-04-01,0.0,Confirmation,-26.5
+Hungary,HU,2019-12-17,2020-01-01,0.0,Confirmation,-27.2
+Hungary,HU,2019-09-24,2019-10-01,0.0,Confirmation,-28.6
+Hungary,HU,2019-06-21,2019-07-01,0.0,Confirmation,-28.9
+Hungary,HU,2019-03-26,2019-04-01,0.0,Confirmation,-29.0
+Hungary,HU,2018-12-18,2019-01-01,0.0,Confirmation,-32.6
+Hungary,HU,2018-09-18,2018-10-01,0.0,Confirmation,-35.8
+Hungary,HU,2018-06-19,2018-07-01,0.0,Confirmation,-36.1
+Hungary,HU,2018-03-27,2018-04-01,0.0,Confirmation,-35.3
+Hungary,HU,2017-12-19,2018-01-01,0.0,Confirmation,-35.6
+Hungary,HU,2017-09-19,2017-10-01,0.0,Confirmation,-36.3
+Hungary,HU,2017-06-20,2017-07-01,0.0,Confirmation,-35.4
+Hungary,HU,2017-03-28,2017-04-01,0.0,Confirmation,-35.6
+Hungary,HU,2016-12-22,2017-01-01,0.0,Confirmation,-30.9
+Hungary,HU,2016-09-06,2016-10-01,0.0,Confirmation,-30.2
+Hungary,HU,2016-06-07,2016-07-01,0.0,Confirmation,-27.7
+Hungary,HU,2016-03-22,2016-04-01,0.0,Confirmation,-29.8
+Hungary,HU,2015-12-15,2016-01-01,0.0,First time setting,-27.8
+Iceland,IS,2023-03-15,2024-03-15,2.5,Increase,-16.4
+Iceland,IS,2021-09-29,2022-09-29,2.0,Increase,-15.7
+Iceland,IS,2020-12-16,2021-12-16,0.0,Confirmation,-19.5
+Iceland,IS,2020-09-23,2021-09-23,0.0,Confirmation,-30.0
+Iceland,IS,2020-07-01,2021-07-01,0.0,Confirmation,-36.1
+Iceland,IS,2019-10-01,2020-10-01,2.0,Confirmation,-48.6
+Iceland,IS,2019-06-28,2020-06-28,2.0,Confirmation,-51.4
+Iceland,IS,2019-04-01,2020-04-01,2.0,Confirmation,-54.6
+Iceland,IS,2020-03-18,2020-03-18,0.0,Decrease,-44.2
+Iceland,IS,2019-02-01,2020-02-01,2.0,Increase,-56.9
+Iceland,IS,2019-12-20,2020-02-01,2.0,Confirmation,-47.3
+Iceland,IS,2018-10-09,2019-10-09,1.75,Confirmation,-65.2
+Iceland,IS,2018-06-29,2019-06-29,1.75,Confirmation,-72.8
+Iceland,IS,2018-05-15,2019-05-15,1.75,Increase,-76.9
+Iceland,IS,2018-01-05,2019-01-05,1.25,Confirmation,-82.0
+Iceland,IS,2017-10-17,2018-10-17,1.25,Confirmation,-87.0
+Iceland,IS,2017-06-28,2018-06-28,1.25,Confirmation,-92.0
+Iceland,IS,2017-04-06,2018-04-06,1.25,Confirmation,-61.0
+Iceland,IS,2016-12-16,2017-12-16,1.25,Confirmation,-70.0
+Iceland,IS,2016-11-01,2017-11-01,1.25,Increase,-70.0
+Iceland,IS,2016-07-05,2017-07-05,1.0,Confirmation,-74.0
+Iceland,IS,2016-05-18,2017-05-18,1.0,Confirmation,-74.0
+Iceland,IS,2016-03-01,2017-03-01,1.0,First time setting,-50.0
+Ireland,IE,2023-06-02,2024-06-07,1.5,Increase,-98.8
+Ireland,IE,2022-11-21,2023-11-24,1.0,Increase,-93.66
+Ireland,IE,2022-06-13,2023-06-15,0.5,Increase,-95.3
+Ireland,IE,2020-04-01,2020-04-01,0.0,Decrease,-79.0
+Ireland,IE,2020-05-29,2020-04-01,0.0,Confirmation,-90.0
+Ireland,IE,2020-09-24,2020-04-01,0.0,Confirmation,-96.0
+Ireland,IE,2020-11-24,2020-04-01,0.0,Confirmation,-80.02
+Ireland,IE,2021-02-22,2020-04-01,0.0,Confirmation,-94.0
+Ireland,IE,2018-07-05,2019-07-05,1.0,Increase,-87.0
+Ireland,IE,2018-09-25,2019-07-05,1.0,Confirmation,-93.0
+Ireland,IE,2019-04-17,2019-07-05,1.0,Confirmation,-91.0
+Ireland,IE,2019-07-04,2019-07-05,1.0,Confirmation,-90.0
+Ireland,IE,2019-09-24,2019-07-05,1.0,Confirmation,-86.6
+Ireland,IE,2019-12-03,2019-07-05,1.0,Confirmation,-80.0
+Ireland,IE,2018-04-01,2019-04-01,0.0,Confirmation,-79.0
+Ireland,IE,2018-01-01,2019-01-01,0.0,Confirmation,-76.0
+Ireland,IE,2017-09-29,2018-10-01,0.0,Confirmation,-64.0
+Ireland,IE,2017-06-19,2017-12-31,0.0,Confirmation,-51.0
+Ireland,IE,2017-03-30,2017-04-01,0.0,Confirmation,-60.0
+Ireland,IE,2016-12-13,2017-01-01,0.0,Confirmation,-25.0
+Ireland,IE,2016-09-30,2016-10-01,0.0,Confirmation,-29.0
+Ireland,IE,2016-07-01,2016-07-01,0.0,Confirmation,-62.7
+Ireland,IE,2016-03-23,2016-04-01,0.0,Confirmation,-65.0
+Ireland,IE,2015-12-08,2016-01-01,0.0,First time setting,-60.0
+Italy,IT,2020-12-15,2021-01-01,0.0,Confirmation,-5.8
+Italy,IT,2020-09-22,2020-10-01,0.0,Confirmation,-11.6
+Italy,IT,2020-03-24,2020-04-01,0.0,Confirmation,-16.6
+Italy,IT,2019-12-17,2020-01-01,0.0,Confirmation,-17.7
+Italy,IT,2019-09-17,2019-10-01,0.0,Confirmation,-18.0
+Italy,IT,2019-06-18,2019-07-01,0.0,Confirmation,-17.9
+Italy,IT,2019-03-19,2019-04-01,0.0,Confirmation,-17.5
+Italy,IT,2018-12-18,2019-01-01,0.0,Confirmation,-17.4
+Italy,IT,2018-09-18,2018-09-01,0.0,Confirmation,-16.9
+Italy,IT,2018-06-19,2018-07-01,0.0,Confirmation,-18.4
+Italy,IT,2018-03-20,2018-04-01,0.0,Confirmation,-17.9
+Italy,IT,2017-12-19,2018-01-01,0.0,Confirmation,-16.9
+Italy,IT,2017-09-19,2017-10-01,0.0,Confirmation,-14.7
+Italy,IT,2017-06-21,2017-07-01,0.0,Confirmation,-15.0
+Italy,IT,2017-03-21,2017-04-01,0.0,Confirmation,-14.1
+Italy,IT,2016-12-13,2017-01-01,0.0,Confirmation,-14.0
+Italy,IT,2016-09-20,2016-10-01,0.0,Confirmation,-13.0
+Italy,IT,2016-06-21,2016-07-01,0.0,Confirmation,-11.0
+Italy,IT,2016-03-22,2016-04-01,0.0,Confirmation,-11.0
+Italy,IT,2015-12-29,2016-01-01,0.0,First time setting,-9.9
+Latvia,LV,2023-12-19,2025-06-18,1.0,Increase,-22.0
+Latvia,LV,2023-12-18,2024-12-18,0.5,First time setting,-24.6
+Latvia,LV,2021-01-26,2022-02-01,0.0,Confirmation,-31.0
+Latvia,LV,2020-10-27,2021-11-01,0.0,Confirmation,-33.0
+Latvia,LV,2020-07-27,2021-08-01,0.0,Confirmation,-35.0
+Latvia,LV,2020-04-28,2021-05-01,0.0,Confirmation,-36.0
+Latvia,LV,2020-01-28,2021-02-01,0.0,Confirmation,-38.0
+Latvia,LV,2019-10-29,2020-11-01,0.0,Confirmation,-36.0
+Latvia,LV,2019-08-08,2020-08-01,0.0,Confirmation,-37.0
+Latvia,LV,2019-04-30,2020-05-01,0.0,Confirmation,-37.0
+Latvia,LV,2019-01-29,2020-02-01,0.0,Confirmation,-35.0
+Latvia,LV,2018-10-30,2019-11-01,0.0,Confirmation,-34.0
+Latvia,LV,2018-07-24,2019-08-01,0.0,Confirmation,-34.0
+Latvia,LV,2018-04-24,2019-05-01,0.0,Confirmation,-39.0
+Latvia,LV,2018-01-30,2019-02-01,0.0,Confirmation,-39.0
+Latvia,LV,2017-07-25,2018-08-01,0.0,Confirmation,-38.0
+Latvia,LV,2017-05-09,2018-05-01,0.0,Confirmation,-38.0
+Latvia,LV,2017-01-24,2018-02-01,0.0,Confirmation,-38.0
+Latvia,LV,2016-10-26,2017-11-01,0.0,Confirmation,-39.0
+Latvia,LV,2017-10-24,2017-11-01,0.0,Confirmation,-39.0
+Latvia,LV,2016-07-25,2017-08-01,0.0,Confirmation,-42.0
+Latvia,LV,2016-04-26,2017-05-01,0.0,Confirmation,-42.0
+Latvia,LV,2016-01-27,2017-02-01,0.0,Confirmation,-41.0
+Latvia,LV,2015-10-28,2016-11-01,0.0,Confirmation,-34.0
+Latvia,LV,2015-07-29,2016-08-01,0.0,Confirmation,-35.0
+Latvia,LV,2015-04-29,2016-05-01,0.0,Confirmation,-36.1
+Latvia,LV,2015-01-21,2016-02-01,0.0,First time setting,-36.2
+Liechtenstein,LI,2015-02-01,2021-01-01,0.0,Confirmation,0.3
+Liechtenstein,LI,2015-02-01,2020-10-01,0.0,Confirmation,0.3
+Liechtenstein,LI,2015-02-01,2020-07-01,0.0,Confirmation,2.9
+Liechtenstein,LI,2015-02-01,2020-04-01,0.0,Confirmation,2.9
+Liechtenstein,LI,2015-02-01,2020-01-01,0.0,Confirmation,-0.15
+Liechtenstein,LI,2015-02-01,2019-07-01,0.0,First time setting,-7.9
+Lithuania,LT,2026-07-21,2027-08-01,1.25,Increase,-0.8
+Lithuania,LT,2022-09-30,2023-10-01,1.0,Increase,-11.0
+Lithuania,LT,2020-12-23,2020-12-31,0.0,Confirmation,-11.3
+Lithuania,LT,2020-09-29,2020-10-01,0.0,Confirmation,-9.8
+Lithuania,LT,2020-03-31,2020-04-01,0.0,Decrease,-9.1
+Lithuania,LT,2019-12-20,2019-12-31,1.0,Confirmation,-9.4
+Lithuania,LT,2019-09-27,2019-09-30,1.0,Confirmation,-10.9
+Lithuania,LT,2018-06-20,2019-06-30,1.0,Increase,-12.2
+Lithuania,LT,2018-09-25,2019-06-30,1.0,Confirmation,-11.5
+Lithuania,LT,2018-12-20,2019-06-30,1.0,Confirmation,-9.3
+Lithuania,LT,2019-03-26,2019-06-30,1.0,Confirmation,-9.6
+Lithuania,LT,2019-06-25,2019-06-30,1.0,Confirmation,-10.5
+Lithuania,LT,2017-12-20,2018-12-31,0.5,Increase,-13.7
+Lithuania,LT,2018-03-29,2018-12-31,0.5,Confirmation,-12.0
+Lithuania,LT,2017-09-28,2017-09-30,0.0,Confirmation,-14.1
+Lithuania,LT,2017-06-28,2017-06-30,0.0,Confirmation,-14.9
+Lithuania,LT,2017-03-29,2017-03-31,0.0,Confirmation,-13.3
+Lithuania,LT,2016-12-22,2016-12-31,0.0,Confirmation,-15.3
+Lithuania,LT,2016-09-29,2016-09-30,0.0,Confirmation,-16.5
+Lithuania,LT,2016-06-29,2016-06-30,0.0,Confirmation,-20.0
+Lithuania,LT,2016-03-29,2016-03-31,0.0,Confirmation,-20.0
+Lithuania,LT,2015-12-22,2015-12-31,0.0,Confirmation,-20.9
+Lithuania,LT,2015-09-25,2015-09-30,0.0,Confirmation,-21.3
+Lithuania,LT,2015-06-19,2015-06-30,0.0,First time setting,-23.1
+Luxembourg,LU,2019-12-30,2021-01-01,0.5,Increase,-73.43
+Luxembourg,LU,2020-04-15,2021-01-01,0.5,Confirmation,-54.26
+Luxembourg,LU,2020-06-30,2021-01-01,0.5,Confirmation,-54.26
+Luxembourg,LU,2020-09-30,2021-01-01,0.5,Confirmation,-61.99
+Luxembourg,LU,2020-12-29,2021-01-01,0.5,Confirmation,-49.81
+Luxembourg,LU,2019-10-01,2020-10-01,0.25,Confirmation,-68.19
+Luxembourg,LU,2019-03-29,2020-04-01,0.25,Confirmation,-57.21
+Luxembourg,LU,2019-06-28,2020-04-01,0.25,Confirmation,-61.29
+Luxembourg,LU,2018-12-31,2020-01-01,0.25,Increase,-0.2
+Luxembourg,LU,2018-09-28,2018-10-01,0.0,Confirmation,-0.3
+Luxembourg,LU,2018-06-29,2018-07-01,0.0,Confirmation,-0.7
+Luxembourg,LU,2018-03-27,2018-04-01,0.0,Confirmation,-1.1
+Luxembourg,LU,2017-12-28,2018-01-01,0.0,Confirmation,-0.4
+Luxembourg,LU,2017-09-25,2017-10-01,0.0,Confirmation,-4.4
+Luxembourg,LU,2017-06-26,2017-07-01,0.0,Confirmation,-5.9
+Luxembourg,LU,2017-03-27,2017-04-01,0.0,Confirmation,-4.4
+Luxembourg,LU,2016-12-21,2017-01-01,0.0,Confirmation,-5.3
+Luxembourg,LU,2016-09-26,2016-10-01,0.0,Confirmation,-10.1
+Luxembourg,LU,2016-06-28,2016-07-01,0.0,Confirmation,-8.1
+Luxembourg,LU,2016-03-29,2016-04-01,0.0,Confirmation,-9.1
+Luxembourg,LU,2015-11-30,2016-01-01,0.0,First time setting,-63.16
+Malta,MT,2021-01-01,2021-01-01,0.0,Confirmation,-6.4
+Malta,MT,2020-09-30,2020-10-01,0.0,Confirmation,-10.0
+Malta,MT,2020-07-01,2020-07-01,0.0,Confirmation,-12.6
+Malta,MT,2020-04-01,2020-04-01,0.0,Confirmation,-17.1
+Malta,MT,2020-01-01,2020-01-01,0.0,Confirmation,-17.4
+Malta,MT,2019-10-01,2019-10-01,0.0,Confirmation,-18.5
+Malta,MT,2019-07-01,2019-06-01,0.0,Confirmation,-19.1
+Malta,MT,2018-04-01,2019-04-01,0.0,Confirmation,-25.6
+Malta,MT,2019-04-01,2019-04-01,0.0,Confirmation,-22.1
+Malta,MT,2018-01-01,2019-01-01,0.0,Confirmation,-26.0
+Malta,MT,2019-01-01,2019-01-01,0.0,Confirmation,-23.8
+Malta,MT,2018-10-01,2018-10-01,0.0,Confirmation,-23.7
+Malta,MT,2018-07-01,2018-07-01,0.0,Confirmation,-23.6
+Malta,MT,2017-10-02,2017-10-02,0.0,Confirmation,26.0
+Malta,MT,2017-07-01,2017-07-01,0.0,Confirmation,-24.8
+Malta,MT,2016-04-01,2017-04-01,0.0,Confirmation,-22.7
+Malta,MT,2017-04-01,2017-04-01,0.0,Confirmation,-26.7
+Malta,MT,2017-01-01,2017-01-01,0.0,Confirmation,-25.2
+Malta,MT,2016-10-01,2016-10-01,0.0,Confirmation,-22.1
+Malta,MT,2016-07-01,2016-07-01,0.0,Confirmation,-23.3
+Malta,MT,2015-11-30,2016-01-01,0.0,First time setting,-18.0
+Netherlands,NL,2023-05-14,2024-05-31,2.0,Increase,-33.31
+Netherlands,NL,2022-05-25,2023-05-25,1.0,Increase,-27.62
+Netherlands,NL,2020-03-02,2022-03-26,0.0,Confirmation,-30.0
+Netherlands,NL,2020-10-13,2021-12-18,0.0,Confirmation,-22.55
+Netherlands,NL,2019-09-23,2020-12-19,0.0,Confirmation,-28.1
+Netherlands,NL,2020-09-22,2020-09-25,0.0,Confirmation,-28.68
+Netherlands,NL,2019-09-24,2020-09-24,0.0,Confirmation,-29.2
+Netherlands,NL,2019-05-20,2020-06-13,0.0,Confirmation,24.2
+Netherlands,NL,2019-02-27,2020-03-25,0.0,Confirmation,-25.7
+Netherlands,NL,2018-12-31,2020-01-01,0.0,Confirmation,-24.6
+Netherlands,NL,2018-09-17,2019-10-10,0.0,Confirmation,-17.3
+Netherlands,NL,2018-05-14,2019-06-14,0.0,Confirmation,-25.9
+Netherlands,NL,2017-09-25,2019-03-02,0.0,Confirmation,-24.1
+Netherlands,NL,2017-09-25,2018-11-23,0.0,Confirmation,-23.0
+Netherlands,NL,2017-08-24,2017-10-02,0.0,Confirmation,-22.4
+Netherlands,NL,2017-05-23,2017-07-03,0.0,Confirmation,-20.3
+Netherlands,NL,2017-02-20,2017-03-23,0.0,Confirmation,-18.4
+Netherlands,NL,2016-10-25,2017-01-01,0.0,Confirmation,-20.2
+Netherlands,NL,2016-07-20,2016-07-20,0.0,Confirmation,-20.9
+Netherlands,NL,2016-04-12,2016-04-12,0.0,Confirmation,-22.7
+Netherlands,NL,2015-12-11,2016-01-01,0.0,First time setting,-19.25
+Norway,NO,2022-03-24,2023-03-31,2.5,Increase,-6.37
+Norway,NO,2021-12-15,2022-12-31,2.0,Increase,-2.54
+Norway,NO,2021-06-17,2022-06-30,1.5,Increase,2.39
+Norway,NO,2020-06-18,2020-06-18,1.0,Confirmation,-1.98
+Norway,NO,2020-03-13,2020-03-13,1.0,Decrease,-5.11
+Norway,NO,2020-09-24,2020-03-13,1.0,Confirmation,1.05
+Norway,NO,2020-12-17,2020-03-13,1.0,Confirmation,1.85
+Norway,NO,2018-12-13,2019-12-31,2.5,Increase,-4.86
+Norway,NO,2019-03-21,2019-12-31,2.5,Confirmation,-5.06
+Norway,NO,2019-06-20,2019-12-31,2.5,Confirmation,-5.42
+Norway,NO,2019-09-19,2019-12-31,2.5,Confirmation,-3.86
+Norway,NO,2019-12-19,2019-12-31,2.5,Confirmation,-5.09
+Norway,NO,2016-12-15,2017-12-31,2.0,Increase,-3.97
+Norway,NO,2017-03-16,2017-12-31,2.0,Confirmation,-2.62
+Norway,NO,2017-06-22,2017-12-31,2.0,Confirmation,-3.93
+Norway,NO,2017-09-21,2017-12-31,2.0,Confirmation,-3.93
+Norway,NO,2017-12-14,2017-12-31,2.0,Confirmation,-2.88
+Norway,NO,2018-03-15,2017-12-31,2.0,Confirmation,3.84
+Norway,NO,2018-06-21,2017-12-31,2.0,Confirmation,-3.66
+Norway,NO,2018-09-20,2017-12-31,2.0,Confirmation,-3.22
+Norway,NO,2016-09-22,2017-09-30,1.5,Confirmation,-1.9
+Norway,NO,2016-06-23,2017-06-30,1.5,Confirmation,-0.76
+Norway,NO,2016-03-17,2017-03-31,1.5,Confirmation,-0.66
+Norway,NO,2015-06-18,2016-06-30,1.5,Increase,
+Norway,NO,2015-12-17,2016-06-30,1.5,Confirmation,5.67
+Norway,NO,2013-12-12,2015-06-30,1.0,First time setting,
+Poland,PL,2025-09-25,2026-09-30,2.0,Increase,19.6
+Poland,PL,2024-09-18,2025-09-25,1.0,Increase,-22.4
+Poland,PL,2015-08-05,2016-01-01,0.0,First time setting,
+Poland,PL,2015-10-01,2016-01-01,0.0,Confirmation,-1.46
+Poland,PL,2015-11-01,2016-01-01,0.0,Confirmation,0.05
+Poland,PL,2016-08-10,2016-01-01,0.0,Confirmation,-1.3
+Poland,PL,2016-12-05,2016-01-01,0.0,Confirmation,-1.1
+Poland,PL,2017-03-24,2016-01-01,0.0,Confirmation,-2.2
+Poland,PL,2017-06-02,2016-01-01,0.0,Confirmation,-0.7
+Poland,PL,2017-09-15,2016-01-01,0.0,Confirmation,-2.4
+Poland,PL,2017-12-01,2016-01-01,0.0,Confirmation,-4.0
+Poland,PL,2018-03-16,2016-01-01,0.0,Confirmation,-5.8
+Poland,PL,2018-06-11,2016-01-01,0.0,Confirmation,-7.8
+Poland,PL,2018-09-21,2016-01-01,0.0,Confirmation,-7.3
+Poland,PL,2018-12-17,2016-01-01,0.0,Confirmation,-7.2
+Poland,PL,2019-03-29,2016-01-01,0.0,Confirmation,-8.3
+Poland,PL,2019-06-07,2016-01-01,0.0,Confirmation,-9.4
+Poland,PL,2019-09-23,2016-01-01,0.0,Confirmation,-10.0
+Poland,PL,2019-12-13,2016-01-01,0.0,Confirmation,-11.2
+Poland,PL,2020-03-16,2016-01-01,0.0,Confirmation,-10.7
+Poland,PL,2020-09-21,2016-01-01,0.0,Confirmation,-10.4
+Poland,PL,2020-12-11,2016-01-01,0.0,Confirmation,-9.7
+Portugal,PT,2024-12-30,2026-01-01,0.75,First time setting,-38.2
+Portugal,PT,2021-01-01,2021-01-01,0.0,Confirmation,-35.0
+Portugal,PT,2020-10-01,2020-10-01,0.0,Confirmation,-43.1
+Portugal,PT,2020-07-01,2020-07-01,0.0,Confirmation,-45.6
+Portugal,PT,2020-04-01,2020-04-01,0.0,Confirmation,-44.4
+Portugal,PT,2020-01-01,2020-01-01,0.0,Confirmation,-45.1
+Portugal,PT,2019-10-01,2019-10-01,0.0,Confirmation,-46.6
+Portugal,PT,2019-07-01,2019-07-01,0.0,Confirmation,-47.2
+Portugal,PT,2019-04-01,2019-04-01,0.0,Confirmation,-48.2
+Portugal,PT,2019-01-01,2019-01-01,0.0,Confirmation,-49.2
+Portugal,PT,2018-09-24,2018-10-01,0.0,Confirmation,-47.2
+Portugal,PT,2018-06-27,2018-07-01,0.0,Confirmation,-46.8
+Portugal,PT,2018-03-27,2018-04-01,0.0,Confirmation,-45.7
+Portugal,PT,2017-12-21,2018-01-02,0.0,Confirmation,-45.5
+Portugal,PT,2017-09-26,2017-10-02,0.0,Confirmation,-44.8
+Portugal,PT,2017-06-20,2017-07-01,0.0,Confirmation,-44.1
+Portugal,PT,2017-03-21,2017-04-01,0.0,Confirmation,-41.5
+Portugal,PT,2016-12-28,2017-01-01,0.0,Confirmation,-40.1
+Portugal,PT,2016-09-27,2016-10-01,0.0,Confirmation,-40.8
+Portugal,PT,2016-06-30,2016-07-01,0.0,Confirmation,-38.7
+Portugal,PT,2016-03-30,2016-04-01,0.0,Confirmation,-36.57
+Portugal,PT,2015-12-21,2016-01-01,0.0,First time setting,-33.73
+Romania,RO,2022-10-20,2023-10-23,1.0,Increase,-9.33
+Romania,RO,2021-10-14,2022-10-17,0.5,Increase,-10.68
+Romania,RO,2020-12-18,2020-12-18,0.0,Confirmation,-12.25
+Romania,RO,2020-10-14,2020-10-14,0.0,Confirmation,-13.94
+Romania,RO,2020-07-15,2020-07-15,0.0,Confirmation,-14.76
+Romania,RO,2020-05-08,2020-05-08,0.0,Confirmation,-14.76
+Romania,RO,2019-12-16,2019-12-16,0.0,Confirmation,-15.83
+Romania,RO,2019-09-11,2019-09-11,0.0,Confirmation,-16.41
+Romania,RO,2019-06-06,2019-06-07,0.0,Confirmation,-17.34
+Romania,RO,2018-09-24,2018-09-25,0.0,Confirmation,-16.98
+Romania,RO,2015-11-26,2016-01-01,0.0,First time setting,-15.82
+Romania,RO,2016-06-16,2016-01-01,0.0,Confirmation,-15.04
+Romania,RO,2016-12-13,2016-01-01,0.0,Confirmation,-16.39
+Romania,RO,2017-03-10,2016-01-01,0.0,Confirmation,-17.73
+Romania,RO,2017-06-14,2016-01-01,0.0,Confirmation,-17.08
+Romania,RO,2017-10-09,2016-01-01,0.0,Confirmation,-17.84
+Romania,RO,2017-12-18,2016-01-01,0.0,Confirmation,-17.68
+Romania,RO,2018-05-21,2016-01-01,0.0,Confirmation,-18.01
+Slovakia,SK,2022-06-20,2023-08-01,1.5,Increase,-3.07
+Slovakia,SK,2021-01-22,2022-02-01,1.0,Confirmation,1.15
+Slovakia,SK,2020-10-27,2021-11-01,1.0,Confirmation,1.08
+Slovakia,SK,2020-01-28,2021-02-01,2.0,Confirmation,-3.29
+Slovakia,SK,2019-10-21,2020-11-01,2.0,Confirmation,-3.97
+Slovakia,SK,2019-07-23,2020-08-01,2.0,Increase,-3.45
+Slovakia,SK,2020-07-14,2020-08-01,1.0,Decrease,-2.56
+Slovakia,SK,2019-04-30,2020-05-01,1.5,Confirmation,-1.57
+Slovakia,SK,2020-04-28,2020-05-01,1.5,Decrease,-3.93
+Slovakia,SK,2019-01-29,2020-02-01,1.5,Confirmation,3.95
+Slovakia,SK,2018-10-23,2019-11-01,1.5,Confirmation,3.38
+Slovakia,SK,2018-07-03,2019-08-01,1.5,Increase,3.87
+Slovakia,SK,2018-04-24,2019-05-01,1.25,Confirmation,4.93
+Slovakia,SK,2018-01-30,2019-02-01,1.25,Confirmation,3.35
+Slovakia,SK,2017-10-24,2018-11-01,1.25,Confirmation,2.66
+Slovakia,SK,2017-07-10,2018-08-01,1.25,Increase,2.09
+Slovakia,SK,2017-04-25,2018-05-01,0.5,Confirmation,1.34
+Slovakia,SK,2017-01-31,2018-02-01,0.5,Confirmation,-0.45
+Slovakia,SK,2016-10-25,2017-11-01,0.5,Confirmation,-1.2
+Slovakia,SK,2016-07-26,2017-08-01,0.5,Increase,-3.4
+Slovakia,SK,2016-04-26,2016-05-02,0.0,Confirmation,-2.33
+Slovakia,SK,2016-01-26,2016-01-29,0.0,Confirmation,-2.72
+Slovakia,SK,2015-10-20,2015-10-23,0.0,Confirmation,-0.46
+Slovakia,SK,2015-07-14,2015-07-22,0.0,Confirmation,0.51
+Slovakia,SK,2015-04-28,2015-04-30,0.0,Confirmation,-3.2
+Slovakia,SK,2015-01-29,2015-02-02,0.0,Confirmation,-1.8
+Slovakia,SK,2014-10-07,2014-10-09,0.0,First time setting,-2.7
+Slovenia,SI,2023-12-19,2025-01-01,1.0,Increase,-16.6
+Slovenia,SI,2022-11-22,2023-12-31,0.5,Increase,-20.2
+Slovenia,SI,2020-11-10,2020-11-10,0.0,Confirmation,-27.4
+Slovenia,SI,2020-09-01,2020-09-01,0.0,Confirmation,-29.4
+Slovenia,SI,2020-05-14,2020-05-14,0.0,Confirmation,-32.8
+Slovenia,SI,2020-01-28,2020-01-28,0.0,Confirmation,-33.0
+Slovenia,SI,2019-11-05,2019-11-05,0.0,Confirmation,-32.5
+Slovenia,SI,2019-07-30,2019-07-30,0.0,Confirmation,-34.4
+Slovenia,SI,2019-04-23,2019-04-23,0.0,Confirmation,-36.1
+Slovenia,SI,2019-02-18,2019-02-18,0.0,Confirmation,-35.4
+Slovenia,SI,2018-11-13,2018-11-13,0.0,Confirmation,-35.6
+Slovenia,SI,2018-07-31,2018-07-31,0.0,Confirmation,-37.6
+Slovenia,SI,2018-05-08,2018-05-08,0.0,Confirmation,-37.4
+Slovenia,SI,2018-01-30,2018-01-30,0.0,Confirmation,-37.4
+Slovenia,SI,2017-10-10,2017-10-10,0.0,Confirmation,-37.9
+Slovenia,SI,2017-08-01,2017-08-01,0.0,Confirmation,-38.7
+Slovenia,SI,2017-03-29,2017-03-29,0.0,Confirmation,-38.5
+Slovenia,SI,2017-01-24,2017-01-24,0.0,Confirmation,-40.6
+Slovenia,SI,2016-10-25,2016-10-25,0.0,Confirmation,-40.4
+Slovenia,SI,2016-06-28,2016-07-01,0.0,Confirmation,-40.0
+Slovenia,SI,2016-04-12,2016-04-12,0.0,Confirmation,-40.3
+Slovenia,SI,2015-12-08,2016-01-01,0.0,First time setting,-21.6
+Spain,ES,2025-09-29,2026-10-01,1.0,Increase,-30.8
+Spain,ES,2024-09-23,2025-10-01,0.5,Increase,-37.3
+Spain,ES,2020-12-18,2021-01-01,0.0,Confirmation,-28.1
+Spain,ES,2020-09-21,2020-10-01,0.0,Confirmation,-42.2
+Spain,ES,2020-06-26,2020-07-01,0.0,Confirmation,-45.2
+Spain,ES,2020-03-30,2020-04-01,0.0,Confirmation,-45.0
+Spain,ES,2019-12-20,2020-01-01,0.0,Confirmation,-46.3
+Spain,ES,2019-09-20,2019-10-01,0.0,Confirmation,-45.5
+Spain,ES,2019-06-14,2019-07-01,0.0,Confirmation,-47.0
+Spain,ES,2019-03-22,2019-04-01,0.0,Confirmation,-48.3
+Spain,ES,2018-12-18,2019-01-01,0.0,Confirmation,-47.9
+Spain,ES,2018-09-28,2018-10-01,0.0,Confirmation,-50.1
+Spain,ES,2018-06-07,2018-07-01,0.0,Confirmation,-50.9
+Spain,ES,2018-03-20,2018-04-01,0.0,Confirmation,50.3
+Spain,ES,2017-12-19,2018-01-01,0.0,Confirmation,-48.5
+Spain,ES,2017-09-20,2017-10-01,0.0,Confirmation,-59.6
+Spain,ES,2017-06-23,2017-07-01,0.0,Confirmation,-61.0
+Spain,ES,2017-03-22,2017-04-01,0.0,Confirmation,-60.6
+Spain,ES,2016-12-13,2017-01-01,0.0,Confirmation,-61.0
+Spain,ES,2016-09-28,2016-10-01,0.0,Confirmation,-61.4
+Spain,ES,2016-06-24,2016-07-01,0.0,Confirmation,-61.0
+Spain,ES,2016-03-18,2016-04-01,0.0,Confirmation,-58.0
+Spain,ES,2015-11-25,2016-01-01,0.0,First time setting,-58.0
+Sweden,SE,2022-06-21,2023-06-22,2.0,Increase,0.0
+Sweden,SE,2021-09-28,2022-09-29,1.0,Increase,2.71
+Sweden,SE,2020-03-16,2020-03-16,0.0,Decrease,2.6
+Sweden,SE,2020-06-03,2020-03-16,0.0,Confirmation,3.52
+Sweden,SE,2020-09-09,2020-03-16,0.0,Confirmation,6.1
+Sweden,SE,2020-11-24,2020-03-16,0.0,Confirmation,7.5
+Sweden,SE,2018-09-18,2019-09-19,2.5,Increase,2.34
+Sweden,SE,2018-10-31,2019-09-19,2.5,Confirmation,3.31
+Sweden,SE,2019-01-30,2019-09-19,2.5,Confirmation,2.92
+Sweden,SE,2019-05-06,2019-09-19,2.5,Confirmation,2.48
+Sweden,SE,2019-10-24,2019-09-19,2.5,Confirmation,2.5
+Sweden,SE,2020-01-29,2019-09-19,2.5,Confirmation,2.6
+Sweden,SE,2016-03-14,2017-03-19,2.0,Increase,3.6
+Sweden,SE,2016-06-20,2017-03-19,2.0,Confirmation,1.96
+Sweden,SE,2016-09-12,2017-03-19,2.0,Confirmation,-0.67
+Sweden,SE,2016-12-12,2017-03-19,2.0,Confirmation,-1.34
+Sweden,SE,2017-03-29,2017-03-19,2.0,Confirmation,-1.06
+Sweden,SE,2017-04-27,2017-03-19,2.0,Confirmation,-1.72
+Sweden,SE,2017-07-14,2017-03-19,2.0,Confirmation,-0.79
+Sweden,SE,2017-10-25,2017-03-19,2.0,Confirmation,0.7
+Sweden,SE,2018-01-29,2017-03-19,2.0,Confirmation,0.9
+Sweden,SE,2018-04-26,2017-03-19,2.0,Confirmation,0.53
+Sweden,SE,2015-06-22,2016-06-27,1.5,Increase,6.8
+Sweden,SE,2015-09-07,2016-06-27,1.5,Confirmation,7.3
+Sweden,SE,2015-12-14,2016-06-27,1.5,Confirmation,4.4
+Sweden,SE,2014-09-08,2015-09-13,1.0,First time setting,6.0
+Sweden,SE,2014-12-08,2015-09-13,1.0,Confirmation,7.8
+Sweden,SE,2015-03-16,2015-09-13,1.0,Confirmation,7.3

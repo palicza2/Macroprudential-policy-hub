@@ -1,0 +1,129 @@
+country,iso2,date,before,rate
+Austria,AT,2016-01-01,0.0,0.0
+Belgium,BE,2016-01-01,0.0,0.0
+Belgium,BE,2024-04-01,0.0,0.5
+Belgium,BE,2024-10-01,0.5,1.0
+Belgium,BE,2026-07-01,1.0,1.25
+Bulgaria,BG,2016-01-01,0.0,0.0
+Bulgaria,BG,2019-10-01,0.0,0.5
+Bulgaria,BG,2022-10-01,0.5,1.0
+Bulgaria,BG,2023-01-01,1.0,1.5
+Bulgaria,BG,2023-10-01,1.5,2.0
+Bulgaria,BG,2027-04-01,2.0,2.25
+Croatia,HR,2016-01-01,0.0,0.0
+Croatia,HR,2023-03-31,0.0,0.5
+Croatia,HR,2023-12-31,0.5,1.0
+Croatia,HR,2024-06-30,1.0,1.5
+Croatia,HR,2027-01-01,1.5,2.0
+Croatia,HR,2027-10-01,2.0,2.25
+Cyprus,CY,2016-01-01,0.0,0.0
+Cyprus,CY,2023-11-30,0.0,0.5
+Cyprus,CY,2024-06-02,0.5,1.0
+Cyprus,CY,2026-01-14,1.0,1.5
+Czech Republic,CZ,2015-10-01,0.0,0.0
+Czech Republic,CZ,2017-01-01,0.0,0.5
+Czech Republic,CZ,2018-07-01,0.5,1.0
+Czech Republic,CZ,2019-01-01,1.0,1.25
+Czech Republic,CZ,2019-07-01,1.25,1.5
+Czech Republic,CZ,2020-01-01,1.5,1.75
+Czech Republic,CZ,2020-04-01,1.75,1.0
+Czech Republic,CZ,2020-07-01,1.0,0.5
+Czech Republic,CZ,2022-07-01,0.5,1.0
+Czech Republic,CZ,2022-10-01,1.0,1.5
+Czech Republic,CZ,2023-01-01,1.5,2.0
+Czech Republic,CZ,2023-04-01,2.0,2.5
+Czech Republic,CZ,2023-07-01,2.5,2.25
+Czech Republic,CZ,2023-10-01,2.25,2.0
+Czech Republic,CZ,2024-04-01,2.0,1.75
+Czech Republic,CZ,2024-07-01,1.75,1.25
+Czech Republic,CZ,2027-07-01,1.25,1.5
+Denmark,DK,2016-01-01,0.0,0.0
+Denmark,DK,2019-03-31,0.0,0.5
+Denmark,DK,2019-09-30,0.5,1.0
+Denmark,DK,2020-03-12,1.0,0.0
+Denmark,DK,2022-09-30,0.0,1.0
+Denmark,DK,2022-12-31,1.0,2.0
+Denmark,DK,2023-03-31,2.0,2.5
+Estonia,EE,2016-01-01,0.0,0.0
+Estonia,EE,2022-12-07,0.0,1.0
+Estonia,EE,2023-12-01,1.0,1.5
+Finland,FI,2015-03-16,0.0,0.0
+France,FR,2015-12-30,0.0,0.0
+France,FR,2019-07-01,0.0,0.25
+France,FR,2020-04-01,0.25,0.0
+France,FR,2023-04-07,0.0,0.5
+France,FR,2024-01-02,0.5,1.0
+Germany,DE,2016-01-01,0.0,0.0
+Germany,DE,2023-02-01,0.0,0.75
+Greece,GR,2016-01-01,0.0,0.0
+Greece,GR,2025-10-01,0.0,0.25
+Greece,GR,2026-10-01,0.25,0.5
+Hungary,HU,2016-01-01,0.0,0.0
+Hungary,HU,2024-07-01,0.0,0.5
+Hungary,HU,2025-07-01,0.5,1.0
+Iceland,IS,2017-03-01,0.0,1.0
+Iceland,IS,2017-11-01,1.0,1.25
+Iceland,IS,2019-05-15,1.25,1.75
+Iceland,IS,2020-02-01,1.75,2.0
+Iceland,IS,2020-03-18,2.0,0.0
+Iceland,IS,2022-09-29,0.0,2.0
+Iceland,IS,2024-03-15,2.0,2.5
+Ireland,IE,2016-01-01,0.0,0.0
+Ireland,IE,2019-07-05,0.0,1.0
+Ireland,IE,2020-04-01,1.0,0.0
+Ireland,IE,2023-06-15,0.0,0.5
+Ireland,IE,2023-11-24,0.5,1.0
+Ireland,IE,2024-06-07,1.0,1.5
+Italy,IT,2016-01-01,0.0,0.0
+Latvia,LV,2016-02-01,0.0,0.0
+Latvia,LV,2024-12-18,0.0,0.5
+Latvia,LV,2025-06-18,0.5,1.0
+Liechtenstein,LI,2019-07-01,0.0,0.0
+Lithuania,LT,2015-06-30,0.0,0.0
+Lithuania,LT,2018-12-31,0.0,0.5
+Lithuania,LT,2019-06-30,0.5,1.0
+Lithuania,LT,2020-04-01,1.0,0.0
+Lithuania,LT,2023-10-01,0.0,1.0
+Lithuania,LT,2027-08-01,1.0,1.25
+Luxembourg,LU,2016-01-01,0.0,0.0
+Luxembourg,LU,2020-01-01,0.0,0.25
+Luxembourg,LU,2021-01-01,0.25,0.5
+Malta,MT,2016-01-01,0.0,0.0
+Netherlands,NL,2016-01-01,0.0,0.0
+Netherlands,NL,2023-05-25,0.0,1.0
+Netherlands,NL,2024-05-31,1.0,2.0
+Norway,NO,2015-06-30,0.0,1.0
+Norway,NO,2016-06-30,1.0,1.5
+Norway,NO,2017-12-31,1.5,2.0
+Norway,NO,2019-12-31,2.0,2.5
+Norway,NO,2020-03-13,2.5,1.0
+Norway,NO,2022-06-30,1.0,1.5
+Norway,NO,2022-12-31,1.5,2.0
+Norway,NO,2023-03-31,2.0,2.5
+Poland,PL,2016-01-01,0.0,0.0
+Poland,PL,2025-09-25,0.0,1.0
+Poland,PL,2026-09-30,1.0,2.0
+Portugal,PT,2016-01-01,0.0,0.0
+Portugal,PT,2026-01-01,0.0,0.75
+Romania,RO,2016-01-01,0.0,0.0
+Romania,RO,2022-10-17,0.0,0.5
+Romania,RO,2023-10-23,0.5,1.0
+Slovakia,SK,2014-10-09,0.0,0.0
+Slovakia,SK,2017-08-01,0.0,0.5
+Slovakia,SK,2018-08-01,0.5,1.25
+Slovakia,SK,2019-08-01,1.25,1.5
+Slovakia,SK,2020-08-01,1.5,1.0
+Slovakia,SK,2023-08-01,1.0,1.5
+Slovenia,SI,2016-01-01,0.0,0.0
+Slovenia,SI,2023-12-31,0.0,0.5
+Slovenia,SI,2025-01-01,0.5,1.0
+Spain,ES,2016-01-01,0.0,0.0
+Spain,ES,2025-10-01,0.0,0.5
+Spain,ES,2026-10-01,0.5,1.0
+Sweden,SE,2015-09-13,0.0,1.0
+Sweden,SE,2016-06-27,1.0,1.5
+Sweden,SE,2017-03-19,1.5,2.0
+Sweden,SE,2019-09-19,2.0,2.5
+Sweden,SE,2020-03-16,2.5,0.0
+Sweden,SE,2022-09-29,0.0,1.0
+Sweden,SE,2023-06-22,1.0,2.0

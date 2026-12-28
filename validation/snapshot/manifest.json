@@ -1,0 +1,42 @@
+{
+ "page": "https://map-hub.paliczek.hu",
+ "commit": "1242d403c67bd896c1f0dbcf1d01106824e0b5cb",
+ "published": "2026-12-28T18:31:25Z",
+ "reference_date": "2026-12-28",
+ "text_model": "gemini-2.5-flash-lite",
+ "texts": 80,
+ "source_files_sha256": {
+  "index.html": "9b26b4a652f63beab6d56a2cea91f1a69b319e4388d7daa15541c2dd5b71d22a",
+  "data/processed_ccyb.parquet": "f0dc11164fb4762027604d318725b0d4985ee5d91649ec7a2929da150bc68b5f",
+  "data/processed_syrb.parquet": "3cff0d0eb5994ff20cf3c9e2eec05662ab7dc29e101108db2ffd96bbf0fd1845",
+  "data/processed_bbm.parquet": "8c78750245072fc598df86bcf87fb86625c9d5448b20ece032bcd164e80a16cd",
+  "data/latest_osii.parquet": "3e84efe30f9befb6fe852ff6a3c46ff0af86736e12a1d717160d5dec7cf46c6d",
+  "data/trend_ccyb.parquet": "f0ae383447aaf7303902b2de6c7c91100750d29ed70a71b7012e099074fe7f22",
+  "data/trend_syrb.parquet": "52f901368362abce19d95936ea9b8674b772e5069984c52b5b2f49de08e501e6",
+  "data/trend_bbm.parquet": "91394481ca4483c95ca02b0e2f5058efda34399f77c631b7c3088316d619e322",
+  "data/ltv_gold.csv": "051a4c44d3ae823edc362142ce763766d675b89e0fd36373031d5be97e5b5f5b",
+  "data/institutional_setup.json": "4af0e8749f93c8cdddca480fca2f5ec2d91307ae34afac5796f9a77a7883cf3b",
+  "data/gold_ccyb_decisions.parquet": "1f5122459aa1d77f180ae732f1af983fe087f0cd396ec8235c7fb6f8746f2c92",
+  "data/gold_syrb_active.parquet": "b6bf7696d24b6e2b3c671d082361cf33509ac49f8a9ba4cd6a330c56b9642a09",
+  "data/gold_syrb_decisions.parquet": "32af3808aa9c97d0f3725ac6b5a27bbafd6e11eaf1dd526715c8646091009d0e",
+  "data/analyses_cache.json": "72f73faeaeedef59596f8f12ea1f6da9a48900b0b38a2f99f663987ff07a08b2"
+ },
+ "snapshot_files_sha256": {
+  "data/bbm_entries.csv": "5a4f48c1d31bee0fd19c823f3091ea641e230402ab369ecfe529e28dc04e3ea4",
+  "data/capital_overall.csv": "f291ea911b3c9ba50888f9f5479e6a85f9059e37a05fabe1bcd02937337be6c4",
+  "data/ccyb_announced.csv": "2b33249f8451029189cae32362a80ac222b36a7705d61ac63542790d4b0e1e44",
+  "data/ccyb_changes.csv": "0cacdf5d67d77619e1748881da877aeea4a787213970fc190631114edc4d74af",
+  "data/ccyb_entries.csv": "6b74c145d87f054af88037e92d4ea22743dc1a05c0727fc25ae20cec008f9e40",
+  "data/ccyb_in_force.csv": "08b37446cc6775bec52fb82fb92e23639122eecd3cc93d8ea8eea88d2d558c8d",
+  "data/ccyb_latest_decisions.csv": "d35b6ba6201f36bec5750ad689c977b0f6b6022fec18ce3e19912ecd4ac60121",
+  "data/institutional_setup.json": "8fd9dcead8515fc515470835cc6fd7b51c6058ce4341112aa151ec379f74eb59",
+  "data/ltv_table.csv": "051a4c44d3ae823edc362142ce763766d675b89e0fd36373031d5be97e5b5f5b",
+  "data/month_end_counts.csv": "cc7569a0cbee153f40f250c646b9c72b1a442930661102b1c4c9de9763074d53",
+  "data/osii_banks.csv": "6a57cc75373b7e1a7f3b36de87a8eaf4f039b4471d7d76625b166662b3dc2305",
+  "data/page_ccyb_decisions.csv": "0f65b4697ea9a25cf33479dc7888a87fe5ed15bbe894ad9a24a9f635cbf57caa",
+  "data/page_syrb_active.csv": "52b4e03703ac4ff7ee0d404cf1c6f185820936bbbd5ec463c3b3d88bac3f1604",
+  "data/page_syrb_decisions.csv": "d861f7b0caa35ca377de47b5102653c90a902fb73f6f93fcbec72d9fbfc9b469",
+  "data/syrb_entries.csv": "9ab48619d1657ea3edcd75dfd0de106fd228bb6b0764bd24d6790d43286b8577",
+  "texts.json": "44e674cb072fd7902c5538d5d44d4cdc3540b26f5a3391059f7f5a2f1e5e6ae9"
+ }
+}
