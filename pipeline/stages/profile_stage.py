@@ -79,6 +79,8 @@ class ProfileStage:
                     country_analysis = self.analyzer.summarize_text(
                         profile_text,
                         PROFILE_INSTRUCTION.format(country=country),
+                        text_id=analysis_key,
+                        country=country,
                     )
                     status = profile_data.get('current_status') or {}
                     if denies_active_syrb(country_analysis, status):

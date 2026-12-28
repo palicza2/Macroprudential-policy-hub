@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import llm_runner
+from llm.number_guard import NumberGuard
 from capital_overall import build_capital_overall_df
 from ccyb import ccyb_announced_note, ccyb_changes_text, ccyb_gap_groups, ccyb_level_groups
 from country_profiles.data_aggregators import get_current_status, get_recent_changes
@@ -168,7 +169,7 @@ class TextInputTests(unittest.TestCase):
         self.assertIn("1.75", table)
 
     def run_with(self, task):
-        analyzer = MagicMock(config={"model_name": "m"})
+        analyzer = MagicMock(config={"model_name": "m"}, guard=NumberGuard())
         analyzer._clean_text.side_effect = lambda text, is_global=False: text
         sent = []
         model = MagicMock()

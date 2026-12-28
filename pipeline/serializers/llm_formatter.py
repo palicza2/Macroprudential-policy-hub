@@ -101,7 +101,7 @@ def format_profile_for_llm(profile_data):
             if k.startswith('ai_') or not v:
                 continue
             text += f"- {k}: {v}\n"
-    text += "\nRecent Changes (Last 12 Months):\n"
+    text += "\nRecent Changes (Last 12 Months), each with the date it applies from:\n"
     for change in changes[:5]:
         date_str = change.get('date', 'N/A')
         if isinstance(date_str, str) and len(date_str) > 10:

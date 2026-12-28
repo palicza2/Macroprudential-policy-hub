@@ -65,6 +65,7 @@ class RenderStage:
         self.use_supabase = use_supabase
         self.supabase_config = supabase_config or {}
         self.supabase_client = None
+        self.analyzer = None  # set by the orchestrator, so that all texts of a build share one number report
         
         if self.use_supabase and self.supabase_config.get("url") and self.supabase_config.get("anon_key"):
             try:
@@ -77,6 +78,13 @@ class RenderStage:
             except Exception as exc:
                 logger.warning(f"Failed to initialize Supabase client: {exc}")
                 self.use_supabase = False
+
+    def _get_analyzer(self):
+        if self.analyzer is None:
+            from config import LLM_CONFIG
+            from llm_analysis import LLMAnalyzer
+            self.analyzer = LLMAnalyzer(LLM_CONFIG)
+        return self.analyzer
 
     def _news_cache_path(self) -> Path:
         from config import DATA_DIR
@@ -114,9 +122,7 @@ class RenderStage:
             return (earlier if earlier is not None else pd.DataFrame()), False
 
         try:
-            from llm_analysis import LLMAnalyzer
-            from config import LLM_CONFIG
-            analyzer = LLMAnalyzer(LLM_CONFIG)
+            analyzer = self._get_analyzer()
             # Items without a text keep an empty summary: a title alone gives nothing to summarize
             has_text = news_df["SUMMARY"].fillna("").str.len() > 0
             news_df["SUMMARY_SHORT"] = ""
@@ -246,12 +252,10 @@ class RenderStage:
         if not facts:
             return ""
         try:
-            from config import LLM_CONFIG
-            from llm_analysis import LLMAnalyzer
             from llm_runner import run_task
             from llm_tasks import build_news_task
             text = run_task(
-                analyzer=LLMAnalyzer(LLM_CONFIG),
+                analyzer=self._get_analyzer(),
                 task=build_news_task(facts),
             )
             return "" if text == "N/A" else text

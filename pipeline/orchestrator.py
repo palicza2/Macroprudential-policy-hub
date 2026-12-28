@@ -16,7 +16,7 @@ from utils import ensure_dirs
 
 from pipeline.context import PipelineContext
 from pipeline.manifest import PipelineManifest, now_iso, save_json
-from pipeline.quality_gate import check_analyses, check_tables
+from pipeline.quality_gate import QualityGateError, check_ai_numbers, check_analyses, check_tables
 from syrb import syrb_in_force
 from pipeline.stages import (
     DataStage,
@@ -34,6 +34,8 @@ RUN_REPORT_PATH = DATA_DIR / "run_report.json"
 
 class PipelineOrchestrator:
     """Orchestrates the entire pipeline using stage-based architecture."""
+
+    number_guard = None  # set once the AI stage starts
 
     def __init__(self):
         from pipeline.writers.supabase_writer import SupabaseWriter
@@ -59,11 +61,29 @@ class PipelineOrchestrator:
             supabase_config=SUPABASE_RENDER_CONFIG,
         )
 
-    def write_run_report(self) -> None:
-        """What reached the database. The build reads this after publishing, so a failed write is not missed."""
-        save_json(RUN_REPORT_PATH, {"generated_at": now_iso(), "database": self.supabase_writer.report()})
+    def write_run_report(self, stopped: str = "") -> None:
+        """
+        What reached the database, and the wrong numbers found in AI texts.
+
+        The build reads `database` after publishing, so a failed write is not missed. `stopped` is there only
+        if a quality check ended the run; then nothing was published.
+        """
+        report = {"generated_at": now_iso(), "database": self.supabase_writer.report()}
+        if self.number_guard is not None:
+            report["ai_numbers"] = self.number_guard.report()
+        if stopped:
+            report["stopped"] = stopped
+        save_json(RUN_REPORT_PATH, report)
 
     def run(self, run_grounding: bool = False, force: bool = None) -> None:
+        try:
+            self._run(run_grounding, force)
+        except QualityGateError as exc:
+            logger.error("Build stopped, the published site stays as it is: %s", exc)
+            self.write_run_report(stopped=str(exc))
+            raise
+
+    def _run(self, run_grounding: bool, force: bool) -> None:
         logger.info("STARTING...")
         ensure_dirs(DATA_DIR, FIGURES_DIR, REPORTS_DIR)
         RUN_REPORT_PATH.unlink(missing_ok=True)  # a run that stops early must not leave an old report
@@ -103,6 +123,8 @@ class PipelineOrchestrator:
         )
 
         ai_stage = AIStage(LLM_CONFIG, SEARCH_CONFIG, run_grounding)
+        self.number_guard = ai_stage.analyzer.guard
+        self.render_stage.analyzer = ai_stage.analyzer
         bbm_stage = BBMStage(
             ai_stage.analyzer,
             search_config=SEARCH_CONFIG,
@@ -149,6 +171,8 @@ class PipelineOrchestrator:
             skip=plan.llm,
             cached=cached,
         )
+        # Before the country profiles, which need many more calls to the model
+        check_ai_numbers(self.number_guard.blocking())
         ctx.analyses = ai_results["analyses"]
         ctx.ccyb_decisions = ai_results["ccyb_decisions"]
         ctx.active_syrb = ai_results["active_syrb"]

@@ -313,6 +313,8 @@ def merge_profiles(
     elif b_inst:
         merged_inst = dict(b_inst)
         merged_inst.update({k: v for k, v in a_inst.items() if not _is_empty(v)})
+        if a_inst.get("ai_description") == "":
+            merged_inst["ai_description"] = ""  # left out by this build: do not bring back an older text
         a["institutional_setup"] = normalize_institutional_setup(merged_inst)
 
     for nest in ("current_status", "historical_evolution", "active_measures", "comparison"):
