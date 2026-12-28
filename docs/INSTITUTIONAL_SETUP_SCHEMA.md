@@ -14,10 +14,11 @@ The institutional setup section displays the framework of macroprudential policy
 All 30 countries were compared with the ESRB list of 5 November 2026 on 28 December 2026, and differences were checked in national sources. Points to know:
 
 - **Norway:** the list names the Ministry of Finance for both roles. Norges Bank sets the CCyB under a delegated power.
-- **Sweden:** the list names the Riksbank for both roles. It has set the CCyB since 1 April 2026. Who now sets the O-SII and systemic risk buffers is not confirmed.
+- **Sweden:** the list names the Riksbank for both roles. It has set the CCyB since 1 April 2026. Finansinspektionen decides the systemic risk buffer (chapter 4 of the Capital Buffers Act) and the G-SII and O-SII buffers (chapter 5).
 - **Poland:** the list has Poland in both of its tables. The data follows the one with two institutions, because the Minister of Finance issues the CCyB regulation.
 - **Romania:** the list names the National Committee for both roles. The National Bank of Romania puts the buffers in force.
-- **Decision body not confirmed:** Belgium, Cyprus, Czech Republic, Malta and Portugal.
+- **Malta:** the decision body follows from Article 7 of the Central Bank of Malta Act. No published decision that names it was found.
+- **Cross-check:** `institutional_model` agrees with Table 3.3 of [ECB Occasional Paper No 400](https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op400.en.pdf) for all 27 EU countries (survey of 1 July 2025). The decision texts of Austria, Belgium and France follow its Box 5.2.
 
 ## Rules for the data
 
@@ -67,7 +68,7 @@ The pipeline loads the data from `data/institutional_setup.json`, keyed by ISO2.
     "designated_authority": "Financial Market Authority (FMA)",
     "institutional_model": "separate",
     "legal_basis": "Financial Market Authority Act (FMABG), section 13; Banking Act (BWG), section 23a and following",
-    "decision_making_body": "The FMSB recommends; the FMA sets the buffers by regulation",
+    "decision_making_body": "The FMSB recommends; the FMA sets the buffers by regulation, which the Minister of Finance must approve",
     "relationship_to_cb": "OeNB provides analysis and FMSB secretariat; FMA implements instruments",
     "key_regulations": ["FMABG", "BWG", "CRR/CRD IV"],
     "source_url": "https://www.fmsg.at/en/"
