@@ -16,6 +16,7 @@ Thumbs.db
 
 # Local outputs / noise (keep publishable outputs committed)
 data/validation_report.json
+data/run_report.json
 
 # Optional: if you don't want to commit these caches, uncomment:
 # data/*.xlsx
