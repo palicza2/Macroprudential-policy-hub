@@ -87,45 +87,43 @@ class RenderStage:
         cache_path = self._news_cache_path()
         if skip and getattr(skip, "news", False) and cache_path.exists():
             try:
-                logger.info("   -> News cache fresh; skipping CSE fetch")
+                logger.info("   -> News cache fresh; feeds not read")
                 return pd.read_parquet(cache_path), False
             except Exception as exc:
                 logger.warning("News cache unreadable: %s", exc)
 
-        api_key = os.getenv(self.news_config.get("api_key_env", "CUSTOM_SEARCH_API_KEY"), "")
-        cse_id = os.getenv(self.news_config.get("cse_id_env", "GOOGLE_CSE_ID"), "")
-        query = self.news_config.get("query", "")
-        months_back = int(self.news_config.get("months_back", 12))
-        max_results = int(self.news_config.get("max_results", 10))
+        earlier = None
+        if cache_path.exists():
+            try:
+                earlier = pd.read_parquet(cache_path)
+            except Exception as exc:
+                logger.warning("News cache unreadable: %s", exc)
         news_df = None
         try:
             news_df = fetch_news(
-                api_key=api_key,
-                cse_id=cse_id,
-                query=query,
-                months_back=months_back,
-                max_results=max_results,
+                feeds=self.news_config["feeds"],
+                months_back=int(self.news_config["months_back"]),
+                max_core=int(self.news_config["max_core"]),
+                max_wider=int(self.news_config["max_wider"]),
+                earlier=earlier,
             )
         except Exception as exc:
-            logger.warning("News search failed: %s", exc)
+            logger.error("News update failed, the earlier news stays on the page: %s", exc)
 
         if news_df is None or news_df.empty:
-            if cache_path.exists():
-                try:
-                    return pd.read_parquet(cache_path), False
-                except Exception:
-                    pass
-            return pd.DataFrame(), False
+            return (earlier if earlier is not None else pd.DataFrame()), False
 
         try:
             from llm_analysis import LLMAnalyzer
             from config import LLM_CONFIG
             analyzer = LLMAnalyzer(LLM_CONFIG)
-            news_texts = (news_df["TITLE"].fillna("") + " - " + news_df["SUMMARY"].fillna("")).tolist()
-            news_df["TAGS"] = analyzer.classify_news_tags(news_texts)
-            news_df["SUMMARY_SHORT"] = analyzer.summarize_news_items(
-                (news_df["TITLE"].fillna("") + ". " + news_df["SUMMARY"].fillna("")).tolist()
-            )
+            # Items without a text keep an empty summary: a title alone gives nothing to summarize
+            has_text = news_df["SUMMARY"].fillna("").str.len() > 0
+            news_df["SUMMARY_SHORT"] = ""
+            if has_text.any():
+                news_df.loc[has_text, "SUMMARY_SHORT"] = analyzer.summarize_news_items(
+                    (news_df["TITLE"] + ". " + news_df["SUMMARY"])[has_text].tolist()
+                )
         except Exception as exc:
             logger.warning("News LLM enrichment failed: %s", exc)
             if "SUMMARY_SHORT" not in news_df.columns:
@@ -340,7 +338,7 @@ class RenderStage:
             "capital_overall_buffers": download_data.get("capital_overall_buffers"),
         }
         
-        news_feed_html = build_news_feed_html(news_df, today_str=today_str)
+        news_feed_html = build_news_feed_html(news_df)
         
         # OSII/GSII data processing
         osii_by_country = prepare_osii_by_country(data.get('osii_df'))

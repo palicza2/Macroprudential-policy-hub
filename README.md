@@ -45,7 +45,7 @@ flowchart LR
     INST[Institutional data] --> PROF
     PROF --> G2{Texts complete?}
     G2 --> HTML[index.html and reports]
-    NEWS[News search] --> HTML
+    NEWS[Official news feeds] --> HTML
     G1 -.->|optional| DB[(Supabase)]
     HTML --> PAGES[GitHub Pages]
 ```
@@ -112,7 +112,7 @@ Create a `.env` file in the root folder. Never commit it.
 
     GOOGLE_API_KEY=your_api_key
 
-    # Optional: news search
+    # Optional: web search for the grounding check
     CUSTOM_SEARCH_API_KEY=your_key
     GOOGLE_CSE_ID=your_search_engine_id
     SEARCH_ENABLED=1
@@ -155,7 +155,7 @@ It needs these repository secrets:
 | `GOOGLE_API_KEY` | Gemini |
 | `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_KEY` | Database, if used |
 | `ENABLE_SUPABASE`, `USE_SUPABASE_FOR_RENDER` | `true` to write to and read from the database |
-| `CUSTOM_SEARCH_API_KEY`, `GOOGLE_CSE_ID`, `SEARCH_ENABLED` | News search, if used |
+| `CUSTOM_SEARCH_API_KEY`, `GOOGLE_CSE_ID`, `SEARCH_ENABLED` | Web search of the grounding check, if used |
 
 ## Development
 
