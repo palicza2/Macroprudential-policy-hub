@@ -55,6 +55,16 @@ class ManifestFingerprintTests(unittest.TestCase):
             b = sha256_files(base, ["etl.py", "capital_overall.py"])
             self.assertNotEqual(a, b)
 
+    def test_edit_of_an_expert_table_needs_new_ai_texts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            m = PipelineManifest(root / "data", root, root, root)
+            for name in ("ltv_gold.csv", "dti_expert_table.csv", "institutional_setup.json"):
+                before = m.llm_fingerprint()
+                (root / "data" / name).write_text("edited", encoding="utf-8")
+                self.assertNotEqual(m.llm_fingerprint(), before, name)
+
     def test_news_ttl(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -48,6 +48,10 @@ LLM_RELATIVE = (
     "syrb.py",
     "country_profiles/profile_generator.py",
     "country_profiles/data_aggregators.py",
+    # Tables kept by hand: the AI texts describe them, so an edit needs new texts
+    "data/ltv_gold.csv",
+    "data/dti_expert_table.csv",
+    "data/institutional_setup.json",
 )
 
 SUPABASE_RELATIVE = (
