@@ -6,16 +6,16 @@
       "macroprudential_authority": "Financial Market Stability Board (FMSB)",
       "designated_authority": "Financial Market Authority (FMA)",
       "institutional_model": "separate",
-      "legal_basis": "Financial Market Stability Act (FMStG); Nationalbank Act",
-      "decision_making_body": "FMSB (links OeNB monitoring with FMA supervision)",
+      "legal_basis": "Financial Market Authority Act (FMABG), section 13; Banking Act (BWG), section 23a and following",
+      "decision_making_body": "The FMSB recommends; the FMA sets the buffers by regulation",
       "relationship_to_cb": "OeNB provides analysis and FMSB secretariat; FMA implements instruments",
       "key_regulations": [
-        "FMStG",
-        "Nationalbank Act",
+        "FMABG",
+        "BWG",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.fmsg.at/en/",
-      "ai_description": "<p>Austria's institutional setup for macroprudential policy is characterized by a <b>separate</b> model, with the <b>Financial Market Stability Board (FMSB)</b> serving as the primary macroprudential authority. The legal framework underpinning this system is established by the <b>Financial Market Stability Act (FMStG)</b> and the <b>Nationalbank Act</b>. The FMSB acts as the central decision-making body, effectively linking the monitoring capabilities of the Austrian National Bank (OeNB) with the supervisory functions of the <b>Financial Market Authority (FMA)</b>, which is the designated authority.</p><p>The relationship between the key institutions is clearly defined: the OeNB is responsible for providing crucial analysis and also houses the FMSB secretariat. In contrast, the FMA is tasked with the practical implementation of macroprudential instruments. Key regulations governing this framework include the aforementioned FMStG and Nationalbank Act, alongside the EU's CRR/CRD IV.</p>"
+      "ai_description": "<p>Austria operates a separate institutional model for macroprudential policy, with the Financial Market Stability Board (FMSB) acting as the macroprudential authority and the Financial Market Authority (FMA) designated as the implementing authority. The legal basis for this framework is established in the Financial Market Authority Act (FMABG), specifically section 13, and the Banking Act (BWG), sections 23a and following. The decision-making process involves a clear division of roles: the FMSB is responsible for making recommendations, while the FMA holds the authority to set macroprudential buffers through regulations.</p><p>The relationship between the macroprudential framework and the central bank, the OeNB, is characterized by the OeNB's role in providing crucial analysis and serving as the secretariat for the FMSB. The FMA, in turn, is tasked with the implementation of the various macroprudential instruments. Key regulations underpinning this setup include the FMABG, the BWG, and the EU's Capital Requirements Regulation/Capital Requirements Directive IV (CRR/CRD IV). This structure allows for specialized expertise in analysis and recommendation, coupled with direct regulatory power for implementation.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -221,7 +221,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Austria currently has a Countercyclical Capital Buffer (CCyB) of 0%. A general Systemic Risk Buffer (SyRB) is in place at a rate of 0.5-1%, varying by bank. Additionally, a sectoral SyRB on Commercial Real Estate (CRE) is in force at 2%. The buffer for Other Systemically Important Institutions (O-SII) has a highest rate of 1.75%. Borrower-based measures, including Debt-Service-to-Income (DSTI), Maturity, and Loan-to-Value (LTV) limits, are also in effect.\n\nDecisions on Austria's macroprudential policy are made by the Financial Market Stability Board (FMSB). The FMSB links the analysis provided by the Oesterreichische Nationalbank (OeNB), which also provides the secretariat, with the supervisory implementation carried out by the Financial Market Authority (FMA). The legal basis for these policies is found in the Financial Market Stability Act (FMStG) and the Nationalbank Act."
+    "ai_analysis": "Austria currently has a Countercyclical Capital Buffer (CCyB) of 0%. A general Systemic Risk Buffer (SyRB) is in place, ranging from 0.5% to 1% depending on the bank. Additionally, a sectoral SyRB on Commercial Real Estate (CRE) is in force at a rate of 2%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.75%. Borrower-based measures are also in effect, including Debt-Service-to-Income (DSTI), Maturity, and Loan-to-Value (LTV) limits.\n\nThe Financial Market Stability Board (FMSB) is responsible for recommending macroprudential measures. The Financial Market Authority (FMA) is the designated authority that sets the buffers by regulation. The FMSB's recommendations are based on analyses provided by the OeNB, which also provides the secretariat for the FMSB. The FMA then implements the chosen instruments. The legal basis for these actions is found in the Financial Market Authority Act (FMABG) and the Banking Act (BWG)."
   },
   "Belgium": {
     "country": "Belgium",
@@ -230,16 +230,16 @@
       "macroprudential_authority": "Nationale Bank van België / Banque Nationale de Belgique (NBB)",
       "designated_authority": "Nationale Bank van België / Banque Nationale de Belgique (NBB)",
       "institutional_model": "unified",
-      "legal_basis": "Banking Law; NBB Organic Law",
+      "legal_basis": "Law of 25 April 2014; NBB Organic Law",
       "decision_making_body": "Board of Directors of the NBB",
       "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
-        "Banking Law",
+        "Law of 25 April 2014",
         "NBB Organic Law",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.nbb.be/",
-      "ai_description": "<p>Belgium operates a unified institutional model for macroprudential policy, with the Nationale Bank van België / Banque Nationale de Belgique (NBB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-driven approach is underpinned by the Banking Law and the NBB Organic Law, providing the legal framework for its operations. The ultimate decision-making body for macroprudential policy rests with the Board of Directors of the NBB, reinforcing the central bank's pivotal role in this domain.</p><p>The NBB's mandate encompasses key regulations such as the Banking Law, the NBB Organic Law, and the CRR/CRD IV framework. This integrated structure allows the central bank to act as both the NMA and NDA, streamlining the implementation and oversight of macroprudential tools. Current measures in place include a Countercyclical Capital Buffer (CCyB) set at 1.25% and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1.5%. Additionally, borrower-based measures, specifically Loan-to-Value (LTV) ratios, are utilized.</p>"
+      "ai_description": "<p>In Belgium, the institutional setup for macroprudential policy is characterized by a unified model, with the Nationale Bank van België / Banque Nationale de Belgique (NBB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank is therefore responsible for the implementation and oversight of macroprudential measures. The legal framework underpinning these activities is primarily established by the Law of 25 April 2014 and the NBB Organic Law, alongside key regulations such as CRR/CRD IV.</p><p>The decision-making body for macroprudential policy rests with the Board of Directors of the NBB. This structure signifies that the central bank itself, acting as both NMA and NDA, is the core institution driving macroprudential policy in Belgium. Current measures in place include a Countercyclical Capital Buffer (CCyB) set at 1.25% and a buffer for Other Systemically Important Institutions (O-SII) with a highest rate of 1.5%. Borrower-based measures, specifically Loan-to-Value (LTV) limits, are also part of the policy toolkit.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -401,25 +401,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Belgium currently applies a Countercyclical Capital Buffer (CCyB) of 1.25%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. Borrower-based measures are also in force, specifically LTV. There is no general SyRB, and no sectoral SyRB is listed.\n\nThe Nationale Bank van België / Banque Nationale de Belgique (NBB) is the designated authority responsible for macroprudential policy in Belgium. Decisions on these measures are made by the Board of Directors of the NBB."
+    "ai_analysis": "Belgium currently maintains a Countercyclical Capital Buffer (CCyB) of 1.25%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. Borrower-based measures are also in force, specifically relating to Loan-to-Value (LTV) ratios.\n\nThe Nationale Bank van België / Banque Nationale de Belgique (NBB) is responsible for Belgium's macroprudential policy. The NBB acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) within a unified institutional model. Decisions regarding macroprudential policy are made by the Board of Directors of the NBB."
   },
   "Bulgaria": {
     "country": "Bulgaria",
     "iso2": "BG",
     "institutional_setup": {
-      "macroprudential_authority": "Bulgarian National Bank (BNB)",
-      "designated_authority": "Bulgarian National Bank (BNB)",
+      "macroprudential_authority": "Bulgarian National Bank (BNB); Financial Supervision Commission (FSC)",
+      "designated_authority": "Bulgarian National Bank (BNB); Financial Supervision Commission (FSC)",
       "institutional_model": "unified",
-      "legal_basis": "Law on the BNB; Credit Institutions Act",
-      "decision_making_body": "Governing Council of the BNB",
-      "relationship_to_cb": "Central bank acts as both NMA and NDA",
+      "legal_basis": "Law on Credit Institutions; Law on the Bulgarian National Bank",
+      "decision_making_body": "Governing Council of the BNB for banks; FSC for investment firms",
+      "relationship_to_cb": "The central bank covers banks; the FSC covers investment firms",
       "key_regulations": [
-        "Law on BNB",
-        "Credit Institutions Act",
+        "Law on Credit Institutions",
+        "Law on the BNB",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.bnb.bg/",
-      "ai_description": "<p>Bulgaria operates a unified institutional model for macroprudential policy, with the Bulgarian National Bank (BNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-led approach is underpinned by the Law on the BNB and the Credit Institutions Act, which provide the legal framework for its operations. Decisions regarding macroprudential policy are made by the Governing Council of the BNB, consolidating the central bank's central role in this domain.</p><p>The BNB's authority extends to implementing a range of key regulations, including the Law on BNB, the Credit Institutions Act, and the CRR/CRD IV framework. This integrated structure allows the central bank to effectively manage systemic risks and maintain financial stability. The current macroprudential toolkit in force includes a Countercyclical Capital Buffer (CCyB) set at 2%, a General Systemic Risk Buffer (SyRB) of 3%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Additionally, borrower-based measures such as Debt-to-Service-to-Income (DSTI), Loan-to-Value (LTV), Maturity, and stress tests are utilized.</p>"
+      "ai_description": "<p>Bulgaria operates a unified institutional model for macroprudential policy, with the Bulgarian National Bank (BNB) and the Financial Supervision Commission (FSC) serving as the designated macroprudential authorities. The legal framework underpinning these policies is established by the Law on Credit Institutions and the Law on the Bulgarian National Bank. Decision-making authority is divided: the Governing Council of the BNB is responsible for decisions concerning banks, while the FSC holds this responsibility for investment firms. This division reflects the central bank's oversight of the banking sector and the FSC's purview over investment firms.</p><p>The key regulations guiding macroprudential policy in Bulgaria include the Law on Credit Institutions, the Law on the BNB, and the CRR/CRD IV framework. The current status of macroprudential tools includes a Countercyclical Capital Buffer (CCyB) set at 2%, a General Systemic Risk Buffer (SyRB) of 3%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Additionally, borrower-based measures such as Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), Maturity, and stress tests are in place. Looking ahead, an increase in the CCyB to 2.25% is announced, scheduled to take effect from April 1, 2027.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -611,25 +611,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Bulgaria currently implements a Countercyclical Capital Buffer (CCyB) of 2%. The General Systemic Risk Buffer (SyRB) is set at 3%, with no sectoral SyRB in place. Additionally, the Other Systemically Important Institutions (O-SII) buffer has a highest rate of 1%. Borrower-based measures are also in force, including limits on Debt Service-to-Income (DSTI), Loan-to-Value (LTV), and loan maturity, alongside stress testing. A CCyB of 2.25% has been announced, effective from 2027-04-01, but it is not yet in force.\n\nThe Bulgarian National Bank (BNB) is the designated macroprudential authority and acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model. Decisions regarding macroprudential policy are made by the Governing Council of the BNB, based on the legal framework established by the Law on the BNB and the Credit Institutions Act."
+    "ai_analysis": "Bulgaria currently maintains a Countercyclical Capital Buffer (CCyB) of 2%. The General Systemic Risk Buffer (SyRB) is set at 3%, with no sectoral SyRB in place. Additionally, the Other Systemically Important Institutions (O-SII) buffer has a highest rate of 1%. Borrower-based measures are also in force, including Debt Service-to-Income (DSTI), Loan-to-Value (LTV), Maturity, and stress tests. A CCyB of 2.25% has been announced to take effect from 2027-04-01, but it is not yet in force.\n\nDecisions on macroprudential policy in Bulgaria are made by a unified institutional model. The Governing Council of the Bulgarian National Bank (BNB) is responsible for decisions concerning banks, while the Financial Supervision Commission (FSC) makes decisions for investment firms. The legal basis for these policies includes the Law on Credit Institutions and the Law on the Bulgarian National Bank."
   },
   "Croatia": {
     "country": "Croatia",
     "iso2": "HR",
     "institutional_setup": {
-      "macroprudential_authority": "Hrvatska narodna banka (HNB)",
+      "macroprudential_authority": "Vijeće za financijsku stabilnost (Financial Stability Council)",
       "designated_authority": "Hrvatska narodna banka (HNB)",
-      "institutional_model": "unified",
-      "legal_basis": "HNB Act; Credit Institutions Act",
-      "decision_making_body": "Governor and Council of the HNB",
-      "relationship_to_cb": "Central bank acts as both NMA and NDA",
+      "institutional_model": "separate",
+      "legal_basis": "Financial Stability Council Act (OG 159/2013); Credit Institutions Act",
+      "decision_making_body": "The Council issues warnings and recommendations; HNB sets the capital buffers",
+      "relationship_to_cb": "The HNB Governor chairs the Council; HNB is the designated authority",
       "key_regulations": [
-        "HNB Act",
+        "Financial Stability Council Act",
         "Credit Institutions Act",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.hnb.hr/",
-      "ai_description": "<p>Croatia operates a unified institutional model for macroprudential policy, with the Hrvatska narodna banka (HNB) serving as both the designated authority (NDA) and the macroprudential authority (NMA). This central bank-centric approach is underpinned by the HNB Act and the Credit Institutions Act, which provide the legal framework for its operations. Decisions regarding macroprudential policy are made by the Governor and Council of the HNB, consolidating the central bank's role in both setting and implementing these crucial measures.</p><p>The HNB's authority extends to key regulations such as the HNB Act, the Credit Institutions Act, and the CRR/CRD IV framework. This integrated structure allows for a cohesive approach to financial stability, with the central bank directly responsible for a range of tools. Currently, Croatia has implemented a Countercyclical Capital Buffer (CCyB) of 1.5% and a General Systemic Risk Buffer (SyRB) of 1.5%. Additionally, the O-SII buffer has a highest rate of 2.25%, and borrower-based measures including Loan-to-Value (LTV), Debt Service-to-Income (DSTI), and Maturity limits are in place. Future adjustments to the CCyB are planned, with rates of 2% and 2.25% set to come into effect in 2027.</p>"
+      "source_url": "http://www.vfs.hr/",
+      "ai_description": "<p>Croatia's institutional setup for macroprudential policy operates under a <b>separate</b> model, with the <b>Vijeće za financijsku stabilnost (Financial Stability Council)</b> serving as the macroprudential authority. The legal framework underpinning this structure is primarily established by the <b>Financial Stability Council Act (OG 159/2013)</b> and the <b>Credit Institutions Act</b>. Within this framework, the <b>Hrvatska narodna banka (HNB)</b> is designated as the key authority responsible for implementing macroprudential measures.</p><p>The decision-making process involves a clear division of roles. While the Financial Stability Council is empowered to issue warnings and recommendations to address systemic risks, the actual setting of capital buffers falls under the purview of the HNB. This close relationship is further solidified by the fact that the Governor of the HNB chairs the Financial Stability Council, ensuring a direct link between the central bank and the macroprudential oversight body. Key regulations guiding this system include the aforementioned Financial Stability Council Act and Credit Institutions Act, alongside the CRR/CRD IV directives.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -832,7 +832,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Croatia currently has a Countercyclical Capital Buffer (CCyB) of 1.5%. The General Systemic Risk Buffer (SyRB) is set at 1.5%, with no sectoral SyRB in place. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.25%. Borrower-based measures in force include limits on Loan-to-Value (LTV) ratios, Debt Service-to-Income (DSTI) ratios, and loan maturity.\n\nDecisions on Croatia's macroprudential policy are made by the Governor and Council of the Hrvatska narodna banka (HNB). The HNB acts as both the National Macroprudential Authority (NMA) and Designated Authority (NDA) under a unified institutional model, with the HNB Act and Credit Institutions Act forming the legal basis for these decisions."
+    "ai_analysis": "Croatia currently has a Countercyclical Capital Buffer (CCyB) of 1.5%, a General Systemic Risk Buffer (SyRB) of 1.5%, and the highest Other Systemically Important Institutions (O-SII) buffer rate is 2.25%. Borrower-based measures in force include Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits.\n\nThe Vijeće za financijsku stabilnost (Financial Stability Council) is the macroprudential authority, with the Hrvatska narodna banka (HNB) designated as the designated authority. While the Council issues warnings and recommendations, the HNB is responsible for setting the capital buffers. The HNB Governor chairs the Council, and the HNB is the designated authority."
   },
   "Cyprus": {
     "country": "Cyprus",
@@ -841,16 +841,16 @@
       "macroprudential_authority": "Central Bank of Cyprus (CBC)",
       "designated_authority": "Central Bank of Cyprus (CBC)",
       "institutional_model": "unified",
-      "legal_basis": "Central Bank of Cyprus Laws; Banking Law",
+      "legal_basis": "Macroprudential Oversight of Institutions Law of 2015, as amended; Central Bank of Cyprus Laws",
       "decision_making_body": "Board of the CBC",
       "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
+        "Macroprudential Oversight of Institutions Law",
         "CBC Laws",
-        "Banking Law",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.centralbank.cy/",
-      "ai_description": "<p>In Cyprus, the institutional setup for macroprudential policy is characterized by a unified model, with the Central Bank of Cyprus (CBC) serving as both the macroprudential authority and the designated authority. This central role is underpinned by the Central Bank of Cyprus Laws and the Banking Law, which form the legal basis for its operations. The decision-making body for macroprudential policy rests with the Board of the CBC, reflecting a strong integration of these functions within the central bank itself.</p><p>The CBC's authority extends to implementing key regulations such as the CBC Laws, the Banking Law, and the CRR/CRD IV framework. This unified approach ensures that the central bank acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), streamlining the policy-making and implementation process. Current macroprudential tools in place include a Countercyclical Capital Buffer (CCyB) set at 1.5%, and borrower-based measures like Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios, alongside stress testing. While there are no general or sectoral Systemic Risk Buffers (SyRB), the O-SII buffer has a highest rate of 2.25%.</p>"
+      "ai_description": "<p>Cyprus has adopted a unified institutional model for macroprudential policy, with the Central Bank of Cyprus (CBC) serving as both the designated macroprudential authority (NMA) and the designated authority (NDA). This central role of the CBC is underpinned by the Macroprudential Oversight of Institutions Law of 2015, as amended, and the Central Bank of Cyprus Laws. The decision-making body for macroprudential policy rests with the Board of the CBC, ensuring a consolidated approach to financial stability.</p><p>The legal framework enabling these functions includes the aforementioned Macroprudential Oversight of Institutions Law and CBC Laws, alongside the CRR/CRD IV regulations. This integrated structure allows the CBC to effectively implement various macroprudential tools. Currently, Cyprus has set a Countercyclical Capital Buffer (CCyB) at 1.5%. While there are no general or sectoral Systemic Risk Buffers (SyRB), the framework includes an Other Systemically Important Institutions (O-SII) buffer, with the highest rate set at 2.25%. Additionally, borrower-based measures such as Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios, along with stress testing, are employed.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -973,7 +973,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Cyprus currently maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.25%. Borrower-based measures in force include Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and stress testing. There is no general Systemic Risk Buffer (SyRB) and no sectoral SyRB.\n\nThe Central Bank of Cyprus (CBC) is the macroprudential authority and designated authority. The decision-making body for macroprudential policy is the Board of the CBC, operating under a unified institutional model based on the Central Bank of Cyprus Laws and the Banking Law."
+    "ai_analysis": "Cyprus has implemented several macroprudential buffers and borrower-based measures. The Countercyclical Capital Buffer (CCyB) is set at 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.25%. Borrower-based measures in force include Loan-to-Value (LTV) limits, Debt-Service-to-Income (DSTI) limits, and stress tests. There is no general Systemic Risk Buffer (SyRB) and no sectoral SyRB.\n\nThe Central Bank of Cyprus (CBC) is the macroprudential authority and designated authority. The decision-making body for macroprudential policy is the Board of the CBC. The CBC acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model, with the legal basis provided by the Macroprudential Oversight of Institutions Law of 2015, as amended, and the Central Bank of Cyprus Laws."
   },
   "Czech Republic": {
     "country": "Czech Republic",
@@ -991,7 +991,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.cnb.cz/",
-      "ai_description": "<p>In the Czech Republic, macroprudential policy is managed under a unified institutional model, with the Česká národní banka (CNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-led approach is underpinned by the legal framework established by the Act on the CNB and the Banking Act, along with the CRR/CRD IV regulations. The ultimate decision-making body for macroprudential policy rests with the Bank Board of the CNB.</p><p>The CNB's authority extends to implementing various macroprudential tools. Currently, the Czech Republic has a Countercyclical Capital Buffer (CCyB) set at 1.25%, and a General Systemic Risk Buffer (SyRB) of 0.5%. Additionally, a buffer for Other Systemically Important Institutions (O-SII) is in place, with the highest rate at 2.5%. The CNB also utilizes borrower-based measures, including Loan-to-Value (LTV) and Debt-to-Income (DTI) limits, stress testing, amortization requirements, and maturity restrictions. Looking ahead, the CCyB is scheduled to increase to 1.5% from July 1, 2027.</p>"
+      "ai_description": "<p>In the Czech Republic, macroprudential policy is managed under a unified institutional model, with the Česká národní banka (CNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-led approach is underpinned by the legal framework established by the Act on the CNB and the Banking Act, along with the CRR/CRD IV regulations. The ultimate decision-making body for macroprudential policy rests with the Bank Board of the CNB.</p><p>The CNB's authority extends to implementing various macroprudential tools. Currently, the Czech Republic has a Countercyclical Capital Buffer (CCyB) set at 1.25%, and a General Systemic Risk Buffer (SyRB) of 0.5%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer, with the highest rate at 2.5%. The CNB also employs borrower-based measures, including Loan-to-Value (LTV) and Debt-to-Income (DTI) limits, stress testing, amortization requirements, and maturity restrictions. Looking ahead, the CCyB is scheduled to increase to 1.5% from July 1, 2027.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -1264,24 +1264,24 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "The Czech Republic currently has a Countercyclical Capital Buffer (CCyB) of 1.25%. The Systemic Risk Buffer (SyRB) is set at 0.5% for the general SyRB, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Borrower-based measures currently in effect include Loan-to-Value (LTV) and Debt-to-Income (DTI) ratios, as well as stress tests, amortization, and maturity limits.\n\nThe Česká národní banka (CNB) is the designated macroprudential authority and designated authority in the Czech Republic, operating under a unified institutional model. Decisions regarding macroprudential policy are made by the Bank Board of the CNB, based on the legal framework provided by the Act on the CNB and the Banking Act."
+    "ai_analysis": "The Czech Republic currently has a Countercyclical Capital Buffer (CCyB) of 1.25%. The general Systemic Risk Buffer (SyRB) is set at 0.5%, with no sectoral SyRB in place. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Borrower-based measures currently in force include Loan-to-Value (LTV), Debt-to-Income (DTI), stress tests, amortization, and maturity limits.\n\nThe Česká národní banka (CNB) is the designated macroprudential authority and designated authority in the Czech Republic, operating under a unified institutional model. The Bank Board of the CNB is the decision-making body for macroprudential policy, with the legal basis provided by the Act on the CNB and the Banking Act."
   },
   "Denmark": {
     "country": "Denmark",
     "iso2": "DK",
     "institutional_setup": {
-      "macroprudential_authority": "Finansiel Stabilitet; Danmarks Nationalbank",
-      "designated_authority": "Finanstilsynet (Danish FSA)",
+      "macroprudential_authority": "Det Systemiske Risikoråd (Systemic Risk Council)",
+      "designated_authority": "Erhvervsministeren (Minister for Industry, Business and Financial Affairs)",
       "institutional_model": "separate",
-      "legal_basis": "Financial Business Act; Act on the Danmarks Nationalbank",
-      "decision_making_body": "Finansiel Stabilitet; Finanstilsynet implements",
-      "relationship_to_cb": "Nationalbank advises; FSA designated for instruments",
+      "legal_basis": "Financial Business Act",
+      "decision_making_body": "The Council recommends; the Minister sets the buffers or explains why the recommendation is not followed",
+      "relationship_to_cb": "Danmarks Nationalbank has members on the Council and provides its secretariat",
       "key_regulations": [
         "Financial Business Act",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.nationalbanken.dk/",
-      "ai_description": "<p>Denmark operates a separate institutional model for macroprudential policy, with Finansiel Stabilitet and Danmarks Nationalbank identified as the macroprudential authorities. The designated authority responsible for implementation is Finanstilsynet (the Danish Financial Supervisory Authority). The legal framework underpinning this setup is derived from the Financial Business Act and the Act on the Danmarks Nationalbank. While Finansiel Stabilitet and Danmarks Nationalbank are the authorities, Finanstilsynet is responsible for the implementation of macroprudential policy instruments.</p><p>The relationship between the central bank and the supervisory authority is characterized by advisory roles and designated responsibilities. Danmarks Nationalbank provides advice on macroprudential matters, while Finanstilsynet is designated for the implementation of the relevant instruments. Key regulations governing this policy area include the Financial Business Act and the CRR/CRD IV framework. The decision-making body involves Finansiel Stabilitet, with Finanstilsynet carrying out the implementation of these decisions.</p>"
+      "source_url": "https://systemicriskcouncil.dk/",
+      "ai_description": "<p>Denmark's institutional setup for macroprudential policy is characterized by a separate model, with Det Systemiske Risikoråd (Systemic Risk Council) serving as the macroprudential authority. The designated authority responsible for implementing macroprudential measures is Erhvervsministeren (Minister for Industry, Business and Financial Affairs). The legal basis for these policies is primarily the Financial Business Act, alongside regulations such as CRR/CRD IV.</p><p>The decision-making process involves a clear division of roles: The Systemic Risk Council makes recommendations regarding macroprudential tools. Subsequently, the Minister for Industry, Business and Financial Affairs has the authority to implement these recommended buffers or to publicly explain the rationale if a recommendation is not followed. Danmarks Nationalbank plays a supporting role by having members on the Council and providing its secretariat, indicating a close, albeit not fully integrated, relationship.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -1511,25 +1511,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Denmark has implemented several macroprudential buffers and borrower-based measures. The Countercyclical Capital Buffer (CCyB) is set at 2.5%. There is no general Systemic Risk Buffer (SyRB), but a sectoral SyRB on Commercial Real Estate (CRE) is in force at 7%, and an SyRB on exposures in the Faroe Islands is also in force at 3%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 3%. Borrower-based measures in place include Loan-to-Income (LTI) and Loan-to-Value (LTV) limits.\n\nThe decision-making process for Denmark's macroprudential policy involves multiple authorities. Finansiel Stabilitet and Danmarks Nationalbank are identified as the macroprudential authorities. Finanstilsynet (Danish FSA) is the designated authority responsible for implementing these measures. While the Nationalbank provides advice, Finanstilsynet is designated for the instruments. Finansiel Stabilitet and Finanstilsynet are the decision-making bodies, with Finanstilsynet responsible for implementation. The legal basis for these policies is found in the Financial Business Act and the Act on the Danmarks Nationalbank."
+    "ai_analysis": "Denmark has implemented a Countercyclical Capital Buffer (CCyB) of 2.5%. Additionally, there are specific Systemic Risk Buffers (SyRB) in place: a 3% SyRB on exposures in the Faroe Islands and a 7% Sectoral SyRB on Commercial Real Estate (CRE). The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 3%. Borrower-based measures, specifically Loan-to-Income (LTI) and Loan-to-Value (LTV) ratios, are also in force.\n\nThe decision-making process for these macroprudential measures involves the Det Systemiske Risikoråd (Systemic Risk Council), which makes recommendations. The Erhvervsministeren (Minister for Industry, Business and Financial Affairs) then sets the buffers or provides an explanation if the recommendation is not followed. Danmarks Nationalbank is involved through its membership on the Council and by providing its secretariat."
   },
   "Estonia": {
     "country": "Estonia",
     "iso2": "EE",
     "institutional_setup": {
       "macroprudential_authority": "Eesti Pank",
-      "designated_authority": "Finantsinspektsioon (Estonian FSA)",
-      "institutional_model": "separate",
+      "designated_authority": "Eesti Pank",
+      "institutional_model": "unified",
       "legal_basis": "Eesti Pank Act; Credit Institutions Act",
-      "decision_making_body": "Board of Eesti Pank; Finantsinspektsioon implements",
-      "relationship_to_cb": "Eesti Pank monitors; FSA designated",
+      "decision_making_body": "Governor of Eesti Pank, by decree",
+      "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
         "Eesti Pank Act",
         "Credit Institutions Act",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.eestipank.ee/",
-      "ai_description": "<p>Estonia operates a separate institutional model for macroprudential policy, with Eesti Pank serving as the macroprudential authority and Finantsinspektsioon (the Estonian Financial Supervisory Authority) designated as the implementing authority. The legal basis for this framework is established by the Eesti Pank Act and the Credit Institutions Act. Within this setup, Eesti Pank is responsible for monitoring the financial system, while Finantsinspektsioon is tasked with the implementation of macroprudential measures. The decision-making process involves the Board of Eesti Pank, with Finantsinspektsioon carrying out the practical implementation of these decisions.</p><p>The key regulations underpinning Estonia's macroprudential policy include the Eesti Pank Act, the Credit Institutions Act, and the CRR/CRD IV framework. This institutional arrangement allows for a clear division of responsibilities, where Eesti Pank focuses on the overarching monitoring and strategic decision-making, and Finantsinspektsioon handles the operational aspects of applying the policy tools. The relationship between the central bank and the designated authority is characterized by Eesti Pank's monitoring role and Finantsinspektsioon's designated implementation function.</p>"
+      "ai_description": "<p>Estonia operates a unified institutional model for macroprudential policy, with Eesti Pank serving as both the macroprudential authority and the designated authority. This central bank-centric approach is underpinned by the Eesti Pank Act and the Credit Institutions Act, which provide the legal framework for its operations. The decision-making process for macroprudential measures rests with the Governor of Eesti Pank, who issues decrees to implement policy.</p><p>The key regulations guiding Eesti Pank's macroprudential functions include the Eesti Pank Act, the Credit Institutions Act, and the CRR/CRD IV framework. This integrated structure allows the central bank to act as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), streamlining the implementation and oversight of macroprudential tools. Current measures include a Countercyclical Capital Buffer (CCyB) set at 1.5%, an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%, and borrower-based measures such as Debt-to-Service-to-Income (DSTI) limits, maturity restrictions, and Loan-to-Value (LTV) ratios.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -1681,25 +1681,24 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Estonia maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures in force include limits on Debt-to-Service-to-Income (DSTI), loan maturity, and Loan-to-Value (LTV) ratios.\n\nThe Board of Eesti Pank is the decision-making body for Estonia's macroprudential policy. Finantsinspektsioon (the Estonian Financial Supervisory Authority) is responsible for implementing these decisions. Eesti Pank monitors the financial system, and Finantsinspektsioon is the designated authority."
+    "ai_analysis": "Estonia maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures are in place, specifically concerning Debt-Service-to-Income (DSTI), loan maturity, and Loan-to-Value (LTV) ratios.\n\nDecisions regarding Estonia's macroprudential policy are made by Eesti Pank. Under the unified institutional model, Eesti Pank acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA). The Governor of Eesti Pank, by decree, is responsible for these decisions, based on the legal framework provided by the Eesti Pank Act and the Credit Institutions Act."
   },
   "Finland": {
     "country": "Finland",
     "iso2": "FI",
     "institutional_setup": {
-      "macroprudential_authority": "Suomen Pankki (Bank of Finland) / Finanssivalvonta (FIVA)",
-      "designated_authority": "Finanssivalvonta (FIVA)",
+      "macroprudential_authority": "Finanssivalvonta (FIN-FSA)",
+      "designated_authority": "Finanssivalvonta (FIN-FSA)",
       "institutional_model": "unified",
-      "legal_basis": "Act on the Bank of Finland; Act on Financial Supervisory Authority",
-      "decision_making_body": "Board of Finanssivalvonta",
-      "relationship_to_cb": "Bank of Finland in ECB; FIVA is national authority",
+      "legal_basis": "Act on Credit Institutions (610/2014), chapter 10",
+      "decision_making_body": "Board of the FIN-FSA",
+      "relationship_to_cb": "The FIN-FSA consults the Bank of Finland and the ministries before it decides",
       "key_regulations": [
-        "Act on FIVA",
-        "Credit Institutions Act",
+        "Act on Credit Institutions (610/2014)",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.finanssivalvonta.fi/",
-      "ai_description": "<p>Finland operates a unified institutional model for macroprudential policy, with both the Suomen Pankki (Bank of Finland) and Finanssivalvonta (FIVA) identified as macroprudential authorities. However, Finanssivalvonta (FIVA) is the designated authority responsible for implementing these policies. The legal framework underpinning this setup is derived from the Act on the Bank of Finland and the Act on Financial Supervisory Authority. Decisions regarding macroprudential policy are made by the Board of Finanssivalvonta.</p><p>The relationship to the central bank is structured such that the Bank of Finland participates in the European Central Bank (ECB), while FIVA functions as the national authority. Key regulations guiding macroprudential policy include the Act on FIVA, the Credit Institutions Act, and the CRR/CRD IV framework. While the provided data does not detail specific current buffer rates or borrower-based measures within this description, it establishes the institutional architecture and legal basis for Finland's macroprudential policy framework.</p>"
+      "source_url": "https://www.finanssivalvonta.fi/en/financial-market-stability/macroprudential/",
+      "ai_description": "<p>In Finland, the institutional setup for macroprudential policy is characterized by a unified model, with Finanssivalvonta (FIN-FSA) serving as both the macroprudential authority and the designated authority. The legal framework underpinning these policies is primarily established by Chapter 10 of the Act on Credit Institutions (610/2014), alongside regulations such as the CRR/CRD IV. The ultimate decision-making body for macroprudential policy rests with the Board of the FIN-FSA.</p><p>While the FIN-FSA holds the primary responsibility for macroprudential policy, it operates within a consultative framework. Before making decisions, the FIN-FSA is mandated to consult with the Bank of Finland and relevant ministries. This collaborative approach ensures that policy decisions are informed by a broad perspective on financial stability and the wider economic context.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -1846,7 +1845,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Finland maintains a Systemic Risk Buffer (SyRB) of 1%, alongside an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2.5%. Additionally, borrower-based measures are in force, including limits on Loan-to-Value (LTV) ratios, loan maturity, Debt-Service-to-Income (DSTI) ratios, and a stress test requirement. The Countercyclical Capital Buffer (CCyB) is currently set at 0%.\n\nDecisions regarding macroprudential policy in Finland are made by the Board of Finanssivalvonta (FIVA). FIVA, along with Suomen Pankki (Bank of Finland), constitutes the macroprudential authority within a unified institutional model. The legal basis for these policies is found in the Act on the Bank of Finland and the Act on Financial Supervisory Authority."
+    "ai_analysis": "Finland's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 0%. There is a General Systemic Risk Buffer (SyRB) of 1%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Borrower-based measures in force include limits on Loan-to-Value (LTV), loan maturity, Debt Service-to-Income (DSTI), and a stress test requirement.\n\nThe Finanssivalvonta (FIN-FSA) is the designated macroprudential authority in Finland. Decisions on macroprudential policy are made by the Board of the FIN-FSA. Before making a decision, the FIN-FSA consults with the Bank of Finland and the relevant ministries."
   },
   "France": {
     "country": "France",
@@ -1863,7 +1862,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.tresor.economie.gouv.fr/",
-      "ai_description": "<p>France operates a unified institutional model for macroprudential policy, with the Haut Conseil de Stabilité Financière (HCSF) serving as both the macroprudential authority and the designated authority. The legal framework underpinning this setup is established by the Monetary and Financial Code and a specific ORDINANCE on the HCSF. The HCSF itself is the primary decision-making body, notably chaired by the Minister of Finance, indicating a strong link to fiscal and governmental oversight.</p><p>The operational relationship between the HCSF and the central bank, the Banque de France, is structured such that the Banque de France provides the secretariat function for the HCSF. Furthermore, the Autorité de contrôle prudentiel et de résolution (ACPR) plays a crucial role in the implementation of macroprudential policies. Key regulations guiding these activities include the Monetary and Financial Code and the CRR/CRD IV framework.</p>"
+      "ai_description": "<p>France operates a unified institutional model for macroprudential policy, with the Haut Conseil de Stabilité Financière (HCSF) serving as both the macroprudential authority and the designated authority. The legal framework underpinning this setup is established by the Monetary and Financial Code and a specific ORDINANCE on the HCSF. The HCSF itself is the primary decision-making body, notably chaired by the Minister of Finance, indicating a strong link between financial stability policy and government oversight.</p><p>The operational relationship between the HCSF and the central bank, the Banque de France, is structured such that the Banque de France provides the secretariat for the HCSF. Furthermore, the Autorité de contrôle prudentiel et de résolution (ACPR) plays a crucial role in the implementation of macroprudential policies. Key regulations guiding these activities include the Monetary and Financial Code and the CRR/CRD IV framework.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -2046,25 +2045,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "France has implemented a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. Borrower-based measures in force include Maturity and DSTI.\n\nThe Haut Conseil de Stabilité Financière (HCSF) is the macroprudential authority and the designated authority responsible for decisions. This unified institutional model operates under the legal basis of the Monetary and Financial Code and an ORDINANCE on HCSF. The HCSF, chaired by the Minister of Finance, makes the decisions, with the Banque de France providing the secretariat and the ACPR responsible for implementation."
+    "ai_analysis": "France currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. In terms of borrower-based measures, France has implemented limits on Maturity and Debt Service-to-Income (DSTI).\n\nDecisions on France's macroprudential policy are made by the Haut Conseil de Stabilité Financière (HCSF). This body is chaired by the Minister of Finance. The Banque de France provides the secretariat for the HCSF, and the Autorité de contrôle prudentiel et de résolution (ACPR) is responsible for implementation. The legal basis for these policies is found in the Monetary and Financial Code and an Ordinance on the HCSF."
   },
   "Germany": {
     "country": "Germany",
     "iso2": "DE",
     "institutional_setup": {
       "macroprudential_authority": "Ausschuss für Finanzstabilität (Financial Stability Committee)",
-      "designated_authority": "Deutsche Bundesbank",
+      "designated_authority": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
       "institutional_model": "separate",
-      "legal_basis": "Financial Stability Act (FinStabG); Kreditwesengesetz (KWG)",
-      "decision_making_body": "Ausschuss für Finanzstabilität; BaFin and Bundesbank",
-      "relationship_to_cb": "Bundesbank (designated); BaFin in committee",
+      "legal_basis": "Financial Stability Act (FinStabG); Banking Act (KWG), section 10d",
+      "decision_making_body": "The Committee issues recommendations; BaFin sets the buffers by general administrative act",
+      "relationship_to_cb": "The Bundesbank analyses financial stability; BaFin is the designated authority",
       "key_regulations": [
         "FinStabG",
         "KWG",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.bundesbank.de/",
-      "ai_description": "<p>Germany's institutional setup for macroprudential policy is characterized by a separate model, with the Ausschuss für Finanzstabilität (Financial Stability Committee) serving as the primary macroprudential authority. The Deutsche Bundesbank is designated as the key authority within this framework. The legal basis for these operations is established by the Financial Stability Act (FinStabG) and the Kreditwesengesetz (KWG), with key regulations also including CRR/CRD IV.</p><p>Decision-making power resides within the Ausschuss für Finanzstabilität, which includes both BaFin and the Bundesbank. The Bundesbank's role as the designated authority is central, while BaFin participates within the committee structure. This arrangement ensures a collaborative approach to safeguarding financial stability, with specific tools like the Countercyclical Capital Buffer (currently at 0.75%) and a Sectoral Systemic Risk Buffer on Residential Real Estate (at 1%) being implemented, alongside a highest rate of 2% for the Other Systemically Important Institutions (O-SII) buffer.</p>"
+      "source_url": "https://www.afs-bund.de/",
+      "ai_description": "<p>Germany's institutional setup for macroprudential policy is characterized by a separate model, with the Ausschuss für Finanzstabilität (Financial Stability Committee) serving as the macroprudential authority. The Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) is the designated authority responsible for implementing policy. The legal framework underpinning these arrangements includes the Financial Stability Act (FinStabG) and section 10d of the Banking Act (KWG). While the Committee issues recommendations, it is BaFin that ultimately sets the macroprudential buffers through general administrative acts.</p><p>The relationship between the key institutions involves the Bundesbank analyzing financial stability, providing crucial input for policy decisions. BaFin, as the designated authority, then operationalizes these recommendations. Key regulations guiding this framework include the FinStabG, KWG, and the CRR/CRD IV. Currently, Germany has implemented a Countercyclical Capital Buffer (CCyB) of 0.75% and a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) at 1%, which is already in force. Additionally, the buffer for Other Systemically Important Institutions (O-SII) has a highest rate of 2%.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -2255,7 +2254,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Germany currently maintains a Countercyclical Capital Buffer (CCyB) of 0.75%. Additionally, a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) is in force at a rate of 1%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%.\n\nDecisions on Germany's macroprudential policy are made by the Ausschuss für Finanzstabilität (Financial Stability Committee). This committee includes representatives from BaFin and the Deutsche Bundesbank. The Deutsche Bundesbank is the designated authority, and BaFin participates in the committee. The legal basis for these policies is found in the Financial Stability Act (FinStabG) and the Kreditwesengesetz (KWG)."
+    "ai_analysis": "Germany currently maintains a Countercyclical Capital Buffer (CCyB) of 0.75%. Additionally, a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) is in force at a rate of 1%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%.\n\nDecisions on these macroprudential measures are made through a specific institutional setup. The Ausschuss für Finanzstabilität (Financial Stability Committee) issues recommendations, while the Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) sets the buffers by general administrative act. The Bundesbank analyzes financial stability, and BaFin acts as the designated authority. This framework is based on the Financial Stability Act (FinStabG) and section 10d of the Banking Act (KWG)."
   },
   "Greece": {
     "country": "Greece",
@@ -2264,16 +2263,16 @@
       "macroprudential_authority": "Bank of Greece (BoG)",
       "designated_authority": "Bank of Greece (BoG)",
       "institutional_model": "unified",
-      "legal_basis": "Bank of Greece Statute; Banking Law",
-      "decision_making_body": "Governor and General Council of the BoG",
+      "legal_basis": "Law 4261/2014; Bank of Greece Statute",
+      "decision_making_body": "Executive Committee of the Bank of Greece",
       "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
+        "Law 4261/2014",
         "BoG Statute",
-        "Banking Law",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.bankofgreece.gr/",
-      "ai_description": "<p>In Greece, the institutional setup for macroprudential policy is characterized by a unified model, with the Bank of Greece (BoG) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank acts as the sole entity responsible for both identifying systemic risks and implementing macroprudential measures. The legal framework underpinning these activities is derived from the Bank of Greece Statute and the Banking Law, supplemented by EU regulations such as CRR/CRD IV.</p><p>Decision-making power within this framework rests with the Governor and the General Council of the Bank of Greece. The BoG's role as both NMA and NDA signifies a consolidated approach to financial stability. Current macroprudential tools in place include a Countercyclical Capital Buffer (CCyB) set at 0.5%, with a recent increase from 0.25% to this level. Additionally, Greece utilizes an Other Systemically Important Institutions (O-SII) buffer, with the highest rate at 1.25%, and employs borrower-based measures such as Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios.</p>"
+      "ai_description": "<p>In Greece, the institutional setup for macroprudential policy is characterized by a unified model, with the Bank of Greece (BoG) serving as both the designated authority (NDA) and the macroprudential authority (NMA). This central bank acts as the primary institution responsible for implementing and overseeing macroprudential measures. The legal framework underpinning these activities is established by Law 4261/2014 and the Bank of Greece Statute. Decisions regarding macroprudential policy are made by the Executive Committee of the Bank of Greece.</p><p>The key regulations guiding Greece's macroprudential framework include Law 4261/2014, the BoG Statute, and the CRR/CRD IV. Currently, Greece has implemented a Countercyclical Capital Buffer (CCyB) set at 0.5%, with a recent increase from 0.25% to this level effective from October 1, 2026. While there are no general or sectoral Systemic Risk Buffers (SyRB) in place, the framework includes an Other Systemically Important Institutions (O-SII) buffer, with the highest rate at 1.25%. Additionally, borrower-based measures such as Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios are utilized.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -2390,7 +2389,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Greece has implemented a Countercyclical Capital Buffer (CCyB) of 0.5%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1.25%. Borrower-based measures in force include Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios.\n\nThe Bank of Greece (BoG) is the designated authority responsible for macroprudential policy in Greece. Decisions regarding these measures are made by the Governor and the General Council of the BoG."
+    "ai_analysis": "Greece currently maintains a Countercyclical Capital Buffer (CCyB) of 0.5%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Additionally, borrower-based measures, specifically Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios, are in place.\n\nThe Bank of Greece (BoG) is the designated authority responsible for macroprudential policy in Greece. Under a unified institutional model, the Executive Committee of the Bank of Greece makes decisions regarding these policies, based on Law 4261/2014 and the Bank of Greece Statute. The central bank acts as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA)."
   },
   "Hungary": {
     "country": "Hungary",
@@ -2399,15 +2398,15 @@
       "macroprudential_authority": "Magyar Nemzeti Bank (MNB)",
       "designated_authority": "Magyar Nemzeti Bank (MNB)",
       "institutional_model": "unified",
-      "legal_basis": "Act CCXXXVII of 2013 on the Magyar Nemzeti Bank",
-      "decision_making_body": "Monetary Council of the MNB",
+      "legal_basis": "Act CXXXIX of 2013 on the Magyar Nemzeti Bank, Article 13",
+      "decision_making_body": "Financial Stability Council of the MNB, within the strategic framework set by the Monetary Council",
       "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
         "MNB Act",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.mnb.hu/",
-      "ai_description": "<p>In Hungary, the institutional setup for macroprudential policy is characterized by a unified model, with the Magyar Nemzeti Bank (MNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank's authority is established by the Act CCXXXVII of 2013 on the Magyar Nemzeti Bank. The decision-making body responsible for macroprudential policy is the Monetary Council of the MNB.</p><p>The MNB's key regulations guiding its macroprudential functions include the MNB Act itself, alongside the Capital Requirements Regulation (CRR) and Capital Requirements Directive IV (CRD IV). The MNB currently implements a Countercyclical Capital Buffer (CCyB) of 1%. While there is no general Systemic Risk Buffer (SyRB), a Sectoral SyRB on Real Estate (CRE & RRE) is in force, with rates varying between 0-1% depending on the bank. Additionally, a buffer for Other Systemically Important Institutions (O-SII) is in place, with the highest rate set at 2%. The MNB also utilizes borrower-based measures such as Debt Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios.</p>"
+      "source_url": "https://www.mnb.hu/en/financial-stability/financial-stability-council",
+      "ai_description": "<p>In Hungary, the institutional setup for macroprudential policy is characterized by a unified model, with the Magyar Nemzeti Bank (MNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank's authority is established by Article 13 of the Act CXXXIX of 2013 on the Magyar Nemzeti Bank. The MNB's decision-making body for macroprudential policy is the Financial Stability Council, which operates within the strategic guidelines set by the Monetary Council.</p><p>The MNB's macroprudential toolkit includes key regulations such as the MNB Act and the CRR/CRD IV framework. The current implementation of macroprudential measures includes a Countercyclical Capital Buffer (CCyB) set at 1%. Additionally, Hungary employs a Sectoral Systemic Risk Buffer (SyRB) specifically targeting the real estate sector (CRE & RRE), with rates ranging from 0-1% depending on the individual bank. The framework also includes an Other Systemically Important Institutions (O-SII) buffer, with the highest rate set at 2%. Borrower-based measures, such as Debt Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios, are also part of the policy arsenal.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -2632,24 +2631,24 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Hungary's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, there is a Sectoral SyRB on Real Estate (CRE & RRE) ranging from 0% to 1%, depending on the bank, which is already in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures in place include DSTI and LTV.\n\nDecisions on Hungary's macroprudential policy are made by the Monetary Council of the Magyar Nemzeti Bank (MNB). The MNB acts as both the macroprudential authority and the designated authority, operating under a unified institutional model based on the Act CCXXXVII of 2013 on the Magyar Nemzeti Bank."
+    "ai_analysis": "Hungary's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB), but a sectoral SyRB on Real Estate (CRE & RRE) is in force, with rates ranging from 0% to 1%, depending on the bank. The buffer for Other Systemically Important Institutions (O-SII) has a highest rate of 2%. Borrower-based measures such as Debt-Service-to-Income (DSTI) and Loan-to-Value (LTV) are also in place.\n\nThe Magyar Nemzeti Bank (MNB) is the macroprudential authority and designated authority in Hungary, operating under a unified institutional model. Decisions are made by the Financial Stability Council of the MNB, within the strategic framework established by the Monetary Council. The MNB acts as both the National Macroprudential Authority (NMA) and the National Designated Authority (NDA), with the legal basis provided by Act CXXXIX of 2013 on the Magyar Nemzeti Bank, Article 13."
   },
   "Iceland": {
     "country": "Iceland",
     "iso2": "IS",
     "institutional_setup": {
       "macroprudential_authority": "Seðlabanki Íslands (Central Bank of Iceland)",
-      "designated_authority": "Fjármálaeftirlitið (FME)",
-      "institutional_model": "separate",
-      "legal_basis": "Act on the Central Bank of Iceland; Act on Financial Undertakings",
-      "decision_making_body": "Governor of CBI; FME implements",
-      "relationship_to_cb": "CBI monitors; FME designated for instruments",
+      "designated_authority": "Seðlabanki Íslands (Central Bank of Iceland)",
+      "institutional_model": "unified",
+      "legal_basis": "Act on the Central Bank of Iceland (No. 92/2019); Act on Financial Undertakings (No. 161/2002)",
+      "decision_making_body": "Financial Stability Committee of the Central Bank of Iceland",
+      "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
-        "CBI Act",
+        "Act on the Central Bank of Iceland",
         "Act on Financial Undertakings"
       ],
-      "source_url": "https://www.cb.is/",
-      "ai_description": "<p>Iceland's institutional setup for macroprudential policy operates under a separate model, with Seðlabanki Íslands (the Central Bank of Iceland) serving as the macroprudential authority. The designated authority responsible for implementing these policies is Fjármálaeftirlitið (FME). The legal framework underpinning this structure is derived from the Act on the Central Bank of Iceland and the Act on Financial Undertakings. Decision-making power rests with the Governor of the CBI, while the FME is tasked with the implementation of the policy instruments.</p><p>The relationship between the Central Bank and the FME is defined by the CBI's role in monitoring the financial system, while the FME is specifically designated to wield the macroprudential instruments. This division of responsibilities ensures a focused approach to financial stability. Key regulations guiding this setup include the aforementioned CBI Act and the Act on Financial Undertakings. Iceland currently employs a Countercyclical Capital Buffer (CCyB) of 2.5%, a General Systemic Risk Buffer (SyRB) of 2%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 3%. Additionally, borrower-based measures such as Debt-Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios are utilized.</p>"
+      "source_url": "https://cb.is/financial-stability/macroprudential-policy/capital-buffers/",
+      "ai_description": "<p>Iceland's institutional setup for macroprudential policy is characterized by a unified model, with Seðlabanki Íslands (the Central Bank of Iceland) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank is empowered by the Act on the Central Bank of Iceland (No. 92/2019) and the Act on Financial Undertakings (No. 161/2002) to implement and oversee macroprudential measures. The primary decision-making body responsible for these policies is the Financial Stability Committee of the Central Bank of Iceland.</p><p>The Central Bank's dual role as both NMA and NDA streamlines the policy-making and implementation process. Key regulations underpinning this framework include the aforementioned Act on the Central Bank of Iceland and the Act on Financial Undertakings. Iceland currently employs several macroprudential tools, including a Countercyclical Capital Buffer (CCyB) set at 2.5%, a General Systemic Risk Buffer (SyRB) of 2%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 3%. Additionally, borrower-based measures such as Debt-to-Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios are utilized.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -2818,7 +2817,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Iceland currently maintains a Countercyclical Capital Buffer (CCyB) of 2.5%. The general Systemic Risk Buffer (SyRB) is set at 2%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 3%. In addition to capital buffers, Iceland employs borrower-based measures, specifically Debt-to-Service-to-Income (DSTI) and Loan-to-Value (LTV) limits.\n\nThe macroprudential policy in Iceland is overseen by Seðlabanki Íslands (CBI), which monitors the financial system. However, the designated authority for implementing macroprudential instruments is Fjármálaeftirlitið (FME). Decisions on these measures are made by the Governor of the CBI, while the FME is responsible for their implementation. This institutional setup operates under a separate model, with the legal basis provided by the Act on the Central Bank of Iceland and the Act on Financial Undertakings."
+    "ai_analysis": "Iceland currently maintains a Countercyclical Capital Buffer (CCyB) of 2.5%. The general Systemic Risk Buffer (SyRB) is set at 2%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 3%. Additionally, borrower-based measures are in place, specifically Debt-to-Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios.\n\nDecisions regarding Iceland's macroprudential policy are made by the Financial Stability Committee of the Central Bank of Iceland. The Central Bank of Iceland, also known as Seðlabanki Íslands, acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) within a unified institutional model. These policies are underpinned by the Act on the Central Bank of Iceland (No. 92/2019) and the Act on Financial Undertakings (No. 161/2002)."
   },
   "Ireland": {
     "country": "Ireland",
@@ -2827,15 +2826,16 @@
       "macroprudential_authority": "Central Bank of Ireland (CBI)",
       "designated_authority": "Central Bank of Ireland (CBI)",
       "institutional_model": "unified",
-      "legal_basis": "Central Bank Act 1942; European Union (Capital Requirements) Regulations",
-      "decision_making_body": "Commission of the CBI; Governor",
+      "legal_basis": "European Union (Capital Requirements) Regulations 2014 (S.I. 158 of 2014); Central Bank Act 1942",
+      "decision_making_body": "Governor, under powers delegated by the Central Bank Commission",
       "relationship_to_cb": "Central bank acts as both NMA and NDA",
       "key_regulations": [
-        "Central Bank Act",
+        "S.I. 158 of 2014",
+        "Central Bank Act 1942",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.centralbank.ie/",
-      "ai_description": "<p>Ireland operates a unified institutional model for macroprudential policy, with the Central Bank of Ireland (CBI) serving as both the macroprudential authority and the designated authority. This means the central bank is responsible for both identifying systemic risks and implementing the necessary policy measures. The legal framework underpinning these activities is derived from the Central Bank Act 1942 and the European Union (Capital Requirements) Regulations.</p><p>Decision-making within this framework rests with the Commission of the CBI and the Governor. The CBI's dual role as both the NMA (National Macroprudential Authority) and NDA (National Designated Authority) streamlines the process, ensuring a cohesive approach to financial stability. Key regulations guiding this setup include the Central Bank Act and the CRR/CRD IV (Capital Requirements Regulation/Capital Requirements Directive IV).</p>"
+      "ai_description": "<p>Ireland operates a unified institutional model for macroprudential policy, with the Central Bank of Ireland (CBI) serving as both the macroprudential authority and the designated authority. This means the CBI is responsible for both identifying systemic risks and implementing the necessary policy measures to mitigate them. The legal framework underpinning this setup includes the European Union (Capital Requirements) Regulations 2014 (S.I. 158 of 2014) and the Central Bank Act 1942, alongside the CRR/CRD IV regulations.</p><p>Decision-making power within this structure rests with the Governor of the Central Bank, acting under powers that have been delegated by the Central Bank Commission. The CBI's role as both the NMA (National Macroprudential Authority) and NDA (National Designated Authority) consolidates its authority and streamlines the policy implementation process. Current macroprudential tools in use include a Countercyclical Capital Buffer (CCyB) set at 1.5%, and borrower-based measures such as Loan-to-Value (LTV) and Loan-to-Income (LTI) limits, as well as stress testing.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -2979,7 +2979,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Ireland's macroprudential policy currently employs a Countercyclical Capital Buffer (CCyB) of 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is also set at 1.5%. Additionally, borrower-based measures are in place, including Loan-to-Value (LTV), Loan-to-Income (LTI), and stress testing. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB currently in force.\n\nDecisions on Ireland's macroprudential policy are made by the Commission of the Central Bank of Ireland (CBI) and the Governor of the CBI. The Central Bank of Ireland acts as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA) within a unified institutional model. The legal basis for these policies includes the Central Bank Act 1942 and the European Union (Capital Requirements) Regulations."
+    "ai_analysis": "Ireland currently has a Countercyclical Capital Buffer (CCyB) of 1.5%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. Additionally, borrower-based measures are in place, including Loan-to-Value (LTV), Loan-to-Income (LTI), and stress testing.\n\nDecisions on Ireland's macroprudential policy are made by the Governor of the Central Bank of Ireland (CBI), acting under powers delegated by the Central Bank Commission. The CBI operates under a unified institutional model and serves as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA). The legal basis for these policies includes the European Union (Capital Requirements) Regulations 2014 (S.I. 158 of 2014) and the Central Bank Act 1942."
   },
   "Italy": {
     "country": "Italy",
@@ -2988,15 +2988,16 @@
       "macroprudential_authority": "Comitato per le Politiche Macroprudenziali (CMP)",
       "designated_authority": "Banca d'Italia",
       "institutional_model": "separate",
-      "legal_basis": "Banking Act; Legislative Decree 385/1993",
+      "legal_basis": "Legislative Decree 207/2023 (CMP); Consolidated Law on Banking, Legislative Decree 385/1993 (Banca d'Italia)",
       "decision_making_body": "CMP (chaired by BoI Governor); Banca d'Italia implements",
       "relationship_to_cb": "Banca d'Italia is designated; CMP coordinates",
       "key_regulations": [
-        "Banking Act",
+        "Legislative Decree 207/2023",
+        "Legislative Decree 385/1993",
         "CRR/CRD IV"
       ],
       "source_url": "https://www.bancaditalia.it/",
-      "ai_description": "<p>Italy's institutional setup for macroprudential policy is characterized by a separate model, with the Comitato per le Politiche Macroprudenziali (CMP) serving as the macroprudential authority. The Banca d'Italia is the designated authority responsible for implementing these policies. The legal framework underpinning this system is established by the Banking Act and Legislative Decree 385/1993.</p><p>The decision-making body is the CMP, which is chaired by the Governor of the Banca d'Italia. While the CMP makes the decisions, the Banca d'Italia is responsible for their implementation. The relationship between the two entities is defined by the Banca d'Italia being designated and the CMP coordinating the overall macroprudential strategy. Key regulations guiding this policy include the Banking Act and the CRR/CRD IV framework.</p>"
+      "ai_description": "<p>Italy's institutional setup for macroprudential policy follows a separate model, with the Comitato per le Politiche Macroprudenziali (CMP) serving as the macroprudential authority. The Banca d'Italia is the designated authority responsible for implementing these policies. The legal framework underpinning this structure includes Legislative Decree 207/2023 for the CMP and the Consolidated Law on Banking, Legislative Decree 385/1993, for the Banca d'Italia. The CMP, chaired by the Governor of the Banca d'Italia, acts as the decision-making body, while the Banca d'Italia is tasked with the implementation of these decisions. This arrangement highlights a coordinated approach where the CMP sets the direction and the Banca d'Italia executes the operational aspects of macroprudential policy.</p><p>The relationship between the CMP and the Banca d'Italia is characterized by the latter's designation as the implementing authority and the former's role in coordination. Key regulations governing this system include Legislative Decree 207/2023, Legislative Decree 385/1993, and the CRR/CRD IV framework. While the CMP coordinates, the Banca d'Italia is the designated entity for operational execution. This structure ensures a clear division of responsibilities within the Italian macroprudential policy framework.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -3121,7 +3122,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Italy has a sectoral SyRB on other sectoral exposures at 1%, which is currently in force. The highest rate for the O-SII buffer is 1.25%. The Countercyclical Capital Buffer (CCyB) is set at 0%.\n\nThe Comitato per le Politiche Macroprudenziali (CMP) is responsible for macroprudential policy decisions in Italy. The CMP is chaired by the Governor of the Banca d'Italia, and the Banca d'Italia implements these decisions."
+    "ai_analysis": "Italy has a Sectoral SyRB on other sectoral exposures in force at 1%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. The Countercyclical Capital Buffer (CCyB) is set at 0%.\n\nThe Comitato per le Politiche Macroprudenziali (CMP) decides on Italy's macroprudential policy. The CMP is chaired by the Governor of the Banca d'Italia, which is the designated authority and implements the decisions."
   },
   "Latvia": {
     "country": "Latvia",
@@ -3139,7 +3140,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.bank.lv/",
-      "ai_description": "<p>Latvia operates a unified institutional model for macroprudential policy, with Latvijas Banka serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Law on the Bank of Latvia and the Credit Institution Law, which provide the legal framework for its operations. The ultimate decision-making body for macroprudential policy rests with the Council of Latvijas Banka.</p><p>The key regulations guiding Latvia's macroprudential framework include the Law on Bank of Latvia, the Credit Institution Law, and the CRR/CRD IV package. This setup allows the central bank to act as a single point of responsibility for implementing and overseeing macroprudential measures. Currently, Latvia has a Countercyclical Capital Buffer (CCyB) set at 1%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. The country also utilizes borrower-based measures such as Loan-to-Value (LTV), Debt Service-to-Income (DSTI), Debt-to-Income (DTI), and Maturity limits.</p>"
+      "ai_description": "<p>Latvia operates a unified institutional model for macroprudential policy, with Latvijas Banka serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Law on the Bank of Latvia and the Credit Institution Law, which provide the legal framework for its operations. The ultimate decision-making power rests with the Council of Latvijas Banka, ensuring that the central bank plays a dual role in both identifying systemic risks and implementing the necessary policy responses.</p><p>The key regulations guiding Latvia's macroprudential framework include the Law on Bank of Latvia, the Credit Institution Law, and the EU's Capital Requirements Regulation (CRR) and Capital Requirements Directive (CRD IV). This comprehensive legal basis empowers Latvijas Banka to deploy a range of instruments. Currently, Latvia has implemented a Countercyclical Capital Buffer (CCyB) at 1%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is set at 2%. Additionally, borrower-based measures such as Loan-to-Value (LTV), Debt Service-to-Income (DSTI), Debt-to-Income (DTI), and Maturity limits are utilized to manage systemic risk.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -3275,25 +3276,24 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Latvia currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is set at 2%. Additionally, borrower-based measures including Loan-to-Value (LTV), Debt Service-to-Income (DSTI), Debt-to-Income (DTI), and Maturity limits are in place.\n\nThe macroprudential policy in Latvia is decided by the Council of Latvijas Banka. Latvijas Banka acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model. The legal basis for these decisions is found in the Law on the Bank of Latvia and the Credit Institution Law."
+    "ai_analysis": "Latvia currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures, including Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), Debt-to-Income (DTI), and Maturity limits, are in place.\n\nIn Latvia, Latvijas Banka is the designated authority for macroprudential policy. Under a unified institutional model, the Council of Latvijas Banka is the decision-making body. This framework is established by the Law on the Bank of Latvia and the Credit Institution Law, with the central bank acting as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA)."
   },
   "Liechtenstein": {
     "country": "Liechtenstein",
     "iso2": "LI",
     "institutional_setup": {
-      "macroprudential_authority": "Finanzmarktaufsicht Liechtenstein (FMA)",
-      "designated_authority": "Finanzmarktaufsicht Liechtenstein (FMA)",
-      "institutional_model": "unified",
-      "legal_basis": "Banking Act; FMA Act",
-      "decision_making_body": "Board of the FMA",
-      "relationship_to_cb": "FMA (no national central bank) acts as NMA and NDA",
+      "macroprudential_authority": "Ausschuss für Finanzmarktstabilität (Financial Stability Council)",
+      "designated_authority": "Ministry of General Government Affairs and Finance; Finanzmarktaufsicht Liechtenstein (FMA)",
+      "institutional_model": "separate",
+      "legal_basis": "FMA Act, Articles 4 and 33b",
+      "decision_making_body": "The Council recommends; the government and the FMA decide on the instruments",
+      "relationship_to_cb": "Liechtenstein has no national central bank",
       "key_regulations": [
-        "Banking Act",
         "FMA Act",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.fma-li.li/",
-      "ai_description": "<p>Liechtenstein's institutional setup for macroprudential policy is characterized by a unified model, with the Finanzmarktaufsicht Liechtenstein (FMA) serving as both the macroprudential authority and the designated authority. This central role of the FMA is underpinned by the Banking Act and the FMA Act, which form the legal basis for its operations. Notably, Liechtenstein does not have a national central bank, meaning the FMA independently fulfills the functions of both the National Macroprudential Authority (NMA) and the Designated Authority (NDA).</p><p>The decision-making body for macroprudential policy rests with the Board of the FMA. Key regulations guiding the FMA's actions include the Banking Act, the FMA Act, and the CRR/CRD IV framework. In terms of current measures, Liechtenstein has a 1% Sectoral Systemic Risk Buffer (SyRB) on Commercial Real Estate (CRE) and Residential Real Estate (RRE) already in force. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer stands at 2%. Borrower-based measures such as amortization and Loan-to-Value (LTV) ratios are also part of the macroprudential toolkit, while the Countercyclical Capital Buffer (CCyB) is currently set at 0% and there is no general SyRB.</p>"
+      "source_url": "https://www.fma-li.li/en/supervision-regulation/financial-stability-and-macroprudential-supervision/financial-stability-council/institutional-framework",
+      "ai_description": "<p>Liechtenstein's institutional setup for macroprudential policy is characterized by a separate model, with the Ausschuss für Finanzmarktstabilität (Financial Stability Council) serving as the macroprudential authority. The designated authorities are the Ministry of General Government Affairs and Finance and the Finanzmarktaufsicht Liechtenstein (FMA). The legal basis for this framework is found in the FMA Act, specifically Articles 4 and 33b.  Notably, Liechtenstein does not have a national central bank, which shapes its institutional arrangements.</p><p>The decision-making process involves a clear division of roles. The Financial Stability Council makes recommendations regarding macroprudential instruments. However, the ultimate decision on implementing these instruments rests with the government and the FMA. Key regulations underpinning this framework include the FMA Act and the CRR/CRD IV.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -3432,7 +3432,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Liechtenstein has implemented a Sectoral SyRB on Real Estate (CRE & RRE) at a rate of 1%, which is currently in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, specifically Amortisation and Loan-to-Value (LTV) ratios, are also in place. The Countercyclical Capital Buffer (CCyB) is set at 0%.\n\nThe Finanzmarktaufsicht Liechtenstein (FMA) is responsible for macroprudential policy. The Board of the FMA is the decision-making body. The FMA acts as both the macroprudential authority and the designated authority, operating under a unified institutional model. The legal basis for these policies includes the Banking Act and the FMA Act."
+    "ai_analysis": "Liechtenstein has a Sectoral SyRB on Real Estate (CRE & RRE) of 1%, which is already in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, specifically Amortisation and Loan-to-Value (LTV) limits, are also in place. The Countercyclical Capital Buffer (CCyB) is currently set at 0%.\n\nThe decision-making process for macroprudential policy involves multiple bodies. The Ausschuss für Finanzmarktstabilität (Financial Stability Council) makes recommendations. The government and the Finanzmarktaufsicht Liechtenstein (FMA) are responsible for deciding on the implementation of macroprudential instruments. The Ministry of General Government Affairs and Finance is also designated as an authority in this area."
   },
   "Lithuania": {
     "country": "Lithuania",
@@ -3449,7 +3449,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.lb.lt/",
-      "ai_description": "<p>Lithuania operates a unified institutional model for macroprudential policy, with Lietuvos bankas serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Law on the Bank of Lithuania and the Law on Financial Institutions. The ultimate decision-making body for macroprudential policy rests with the Board of Lietuvos bankas.</p><p>The legal framework for macroprudential policy in Lithuania includes key regulations such as the Law on Bank of Lithuania and the CRR/CRD IV. Currently, Lithuania has implemented a Countercyclical Capital Buffer (CCyB) of 1%, and a Sectoral Systemic Risk Buffer (SyRB) of 2% on Residential Real Estate (RRE) is already in force. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer stands at 2%. The country also utilizes borrower-based measures, including Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits.</p>"
+      "ai_description": "<p>Lithuania operates a unified institutional model for macroprudential policy, with Lietuvos bankas serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank is therefore responsible for both the formulation and implementation of macroprudential measures. The legal framework underpinning these activities is primarily established by the Law on the Bank of Lithuania and the Law on Financial Institutions. Decisions regarding macroprudential policy are made by the Board of Lietuvos bankas.</p><p>The key regulations guiding Lithuania's macroprudential framework include the Law on Bank of Lithuania and the CRR/CRD IV package. Currently, Lithuania has implemented a Countercyclical Capital Buffer (CCyB) of 1%, and a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) set at 2%. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, such as Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits, are also in place. Looking ahead, Lithuania has announced an increase in the CCyB to 1.25%, scheduled to take effect from August 1, 2027.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -3662,25 +3662,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Lithuania currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. In addition to the general SyRB being none, there is a Sectoral SyRB on Residential Real Estate (RRE) at 2%, which is already in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, including Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity, are also in force.\n\nDecisions on Lithuania's macroprudential policy are made by the Board of Lietuvos bankas. Lietuvos bankas acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), operating under a unified institutional model. The legal basis for these policies is found in the Law on the Bank of Lithuania and the Law on Financial Institutions."
+    "ai_analysis": "Lithuania currently implements a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, a Sectoral SyRB on Residential Real Estate (RRE) is in force at 2%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, including Loan-to-value (LTV) and Debt-service-to-income (DSTI), are also currently applicable.\n\nDecisions on Lithuania's macroprudential policy are made by the Board of Lietuvos bankas. Lietuvos bankas acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), with its authority derived from the Law on the Bank of Lithuania and the Law on Financial Institutions."
   },
   "Luxembourg": {
     "country": "Luxembourg",
     "iso2": "LU",
     "institutional_setup": {
-      "macroprudential_authority": "Commission de Surveillance du Secteur Financier (CSSF)",
+      "macroprudential_authority": "Comité du risque systémique (CdRS); Banque centrale du Luxembourg (BCL)",
       "designated_authority": "Commission de Surveillance du Secteur Financier (CSSF)",
-      "institutional_model": "unified",
-      "legal_basis": "Law on the CSSF; Law of 5 April 1993 on the financial sector",
-      "decision_making_body": "Board of the CSSF",
-      "relationship_to_cb": "CSSF (supervisor) acts as NMA and NDA; BCL advises",
+      "institutional_model": "separate",
+      "legal_basis": "Law of 1 April 2015 establishing the Systemic Risk Committee; Law of 5 April 1993 on the financial sector, Article 59-7",
+      "decision_making_body": "The CdRS recommends; the CSSF decides",
+      "relationship_to_cb": "The CSSF consults the BCL before it decides",
       "key_regulations": [
-        "CSSF Law",
-        "Banking Law",
+        "Law of 1 April 2015 (CdRS)",
+        "Law of 5 April 1993",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.cssf.lu/",
-      "ai_description": "<p>Luxembourg operates a unified institutional model for macroprudential policy, with the Commission de Surveillance du Secteur Financier (CSSF) serving as both the macroprudential authority (NMA) and the designated authority (NDA). The legal framework underpinning these functions is established by the Law on the CSSF and the Law of 5 April 1993 on the financial sector. The ultimate decision-making body for macroprudential policy rests with the Board of the CSSF.</p><p>While the CSSF is the primary supervisor and holds the NMA and NDA roles, the Banque Centrale du Luxembourg (BCL) plays an advisory capacity in the macroprudential policy landscape. Key regulations guiding the CSSF's actions include the CSSF Law, the Banking Law, and the CRR/CRD IV framework. Current macroprudential measures in place include a Countercyclical Capital Buffer (CCyB) set at 0.5%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Borrower-based measures, specifically Loan-to-Value (LTV) ratios, are also utilized.</p>"
+      "source_url": "https://www.cssf.lu/en/macroprudential-supervision/",
+      "ai_description": "<p>Luxembourg's institutional setup for macroprudential policy operates under a separate model, with the Comité du risque systémique (CdRS) and the Banque centrale du Luxembourg (BCL) acting as macroprudential authorities. The designated authority responsible for implementing these policies is the Commission de Surveillance du Secteur Financier (CSSF). The legal framework underpinning this structure includes the Law of 1 April 2015, which established the Systemic Risk Committee, and Article 59-7 of the Law of 5 April 1993 on the financial sector. Key regulations governing this area also encompass CRR/CRD IV.</p><p>In terms of decision-making, the CdRS plays a recommendatory role, while the CSSF holds the ultimate decision-making power. Prior to making its decisions, the CSSF is required to consult with the BCL, highlighting a collaborative relationship between the key institutions involved in safeguarding financial stability.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -3795,7 +3795,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Luxembourg currently maintains a Countercyclical Capital Buffer (CCyB) of 0.5%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Borrower-based measures are also in force, specifically relating to Loan-to-Value (LTV) ratios.\n\nThe Commission de Surveillance du Secteur Financier (CSSF) is the designated authority responsible for Luxembourg's macroprudential policy. The decision-making body for these policies is the Board of the CSSF. The CSSF, acting as the National Macroprudential Authority (NMA) and National Designated Authority (NDA), operates under a unified institutional model, with the Banque Centrale du Luxembourg (BCL) providing advice."
+    "ai_analysis": "Luxembourg currently maintains a Countercyclical Capital Buffer (CCyB) of 0.5%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Borrower-based measures are also in force, specifically a Loan-to-Value (LTV) ratio.\n\nThe decision-making process for macroprudential policy in Luxembourg involves two key bodies. The Comité du risque systémique (CdRS) makes recommendations, while the Commission de Surveillance du Secteur Financier (CSSF) holds the authority to decide. The CSSF is required to consult the Banque centrale du Luxembourg (BCL) before making its decisions."
   },
   "Malta": {
     "country": "Malta",
@@ -3813,7 +3813,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.centralbankmalta.org/",
-      "ai_description": "<p>Malta operates a unified institutional model for macroprudential policy, with the Central Bank of Malta (CBM) serving as both the designated macroprudential authority (NMA) and the designated authority (NDA). This central role for the CBM is underpinned by the Central Bank of Malta Act and the Banking Act, which form the legal basis for its macroprudential functions. The ultimate decision-making body for macroprudential policy rests with the Board of Directors of the CBM.</p><p>Key regulations guiding Malta's macroprudential framework include the CBM Act, the Banking Act, and the CRR/CRD IV. The CBM's authority extends to implementing various macroprudential tools. Currently, the Countercyclical Capital Buffer (CCyB) is set at 0%. However, a Sectoral Systemic Risk Buffer (SyRB) of 1.5% on Commercial Real Estate (CRE) and Residential Real Estate (RRE) is already in force. Additionally, Malta has an Other Systemically Important Institutions (O-SII) buffer, with the highest rate set at 2%. The framework also encompasses borrower-based measures such as Debt-to-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity limits.</p>"
+      "ai_description": "<p>Malta operates a unified institutional model for macroprudential policy, with the Central Bank of Malta (CBM) serving as both the designated macroprudential authority (NMA) and the designated authority (NDA). This central role is underpinned by the Central Bank of Malta Act and the Banking Act, which provide the legal framework for its operations. The ultimate decision-making body for macroprudential policy rests with the Board of Directors of the CBM.</p><p>The CBM's authority extends to implementing key regulations such as the CBM Act, the Banking Act, and the CRR/CRD IV framework. While the Countercyclical Capital Buffer (CCyB) is currently set at 0%, Malta has implemented a 1.5% Sectoral Systemic Risk Buffer (SyRB) on Commercial Real Estate (CRE) and Residential Real Estate (RRE). Additionally, a buffer for Other Systemically Important Institutions (O-SII) can reach a highest rate of 2%. The CBM also has the capacity to deploy borrower-based measures, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity restrictions.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -3966,25 +3966,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Malta's macroprudential policy currently features a Countercyclical Capital Buffer (CCyB) at 0%. A Sectoral SyRB on Commercial Real Estate (CRE) and Residential Real Estate (RRE) is in force at 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity, are also in place, with DSTI currently applicable.\n\nThe Central Bank of Malta (CBM) is the designated authority responsible for Malta's macroprudential policy. The decision-making body for these measures is the Board of Directors of the CBM, operating under a unified institutional model based on the Central Bank of Malta Act and the Banking Act."
+    "ai_analysis": "Malta currently has a Countercyclical Capital Buffer (CCyB) of 0%. However, a Sectoral SyRB on Commercial Real Estate (CRE) and Residential Real Estate (RRE) is in force at 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity, are also in force.\n\nThe Central Bank of Malta (CBM) is the designated authority responsible for macroprudential policy. The decision-making body for these policies is the Board of Directors of the CBM, operating under a unified institutional model based on the Central Bank of Malta Act and the Banking Act."
   },
   "Netherlands": {
     "country": "Netherlands",
     "iso2": "NL",
     "institutional_setup": {
-      "macroprudential_authority": "Comité Financiële Stabiliteit (CFS) / Financial Stability Committee",
+      "macroprudential_authority": "Financieel Stabiliteitscomité (Financial Stability Committee, FSC)",
       "designated_authority": "De Nederlandsche Bank (DNB)",
       "institutional_model": "separate",
-      "legal_basis": "Financial Supervision Act; DNB Act",
-      "decision_making_body": "CFS; DNB implements macroprudential instruments",
-      "relationship_to_cb": "DNB (central bank) is designated; CFS coordinates",
+      "legal_basis": "Bank Act 1998 (Bankwet 1998), Article 9h; Financial Supervision Act (Wft), Article 3:62a",
+      "decision_making_body": "The FSC discusses risks and advises; DNB sets the capital buffers",
+      "relationship_to_cb": "The President of DNB (central bank) chairs the FSC; DNB is the designated authority",
       "key_regulations": [
-        "Financial Supervision Act",
-        "DNB Act",
+        "Bankwet 1998",
+        "Wft",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.dnb.nl/",
-      "ai_description": "<p>In the Netherlands, the institutional setup for macroprudential policy is characterized by a separate model, with the Comité Financiële Stabiliteit (CFS) serving as the macroprudential authority. The designated authority responsible for implementing these policies is De Nederlandsche Bank (DNB), the central bank. The legal framework underpinning this structure is established by the Financial Supervision Act and the DNB Act. While the CFS acts as the decision-making body, it is the DNB that is tasked with the implementation of the various macroprudential instruments.</p><p>The relationship between the central bank and the macroprudential authority is clearly defined: DNB is the designated authority, and the CFS plays a coordinating role. Key regulations governing this system include the Financial Supervision Act, the DNB Act, and the CRR/CRD IV. This institutional arrangement ensures a coordinated approach to financial stability, with the CFS identifying risks and the DNB executing the necessary policy measures to mitigate them.</p>"
+      "source_url": "https://www.financieelstabiliteitscomite.nl/",
+      "ai_description": "<p>In the Netherlands, the institutional setup for macroprudential policy operates under a separate model, with the Financieel Stabiliteitscomité (Financial Stability Committee, FSC) serving as the macroprudential authority. The legal framework underpinning this structure is established by the Bank Act 1998 (Bankwet 1998), specifically Article 9h, and the Financial Supervision Act (Wft), Article 3:62a. While the FSC is responsible for discussing identified risks and providing advice, the actual setting of capital buffers falls under the purview of De Nederlandsche Bank (DNB), which is designated as the authority for these actions.</p><p>The relationship between the central bank and the macroprudential authority is closely integrated. The President of DNB, who heads the central bank, also chairs the FSC. This dual role ensures a direct link between monetary policy considerations and macroprudential stability objectives. Key regulations guiding this framework include the aforementioned Bankwet 1998 and Wft, alongside the CRR/CRD IV regulations. The current implementation of macroprudential tools includes a Countercyclical Capital Buffer (CCyB) set at 2%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is also 2%. Additionally, borrower-based measures such as maturity and Loan-to-Value (LTV) limits are in place.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -4121,24 +4121,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "The Netherlands currently has a Countercyclical Capital Buffer (CCyB) of 2%. There is no general or sectoral Systemic Risk Buffer (SyRB). The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures in force include Maturity and LTV.\n\nDecisions on macroprudential policy are made by the Comité Financiële Stabiliteit (CFS) / Financial Stability Committee. De Nederlandsche Bank (DNB) implements the macroprudential instruments. DNB is the designated authority, and the CFS coordinates its activities."
+    "ai_analysis": "The Netherlands currently has a Countercyclical Capital Buffer (CCyB) of 2%. There is no general or sectoral Systemic Risk Buffer (SyRB) in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures in place include restrictions on loan maturity and Loan-to-Value (LTV) ratios.\n\nThe Financieel Stabiliteitscomité (Financial Stability Committee, FSC) discusses risks and provides advice. De Nederlandsche Bank (DNB) is the designated authority responsible for setting capital buffers. The President of DNB chairs the FSC, and DNB is the central bank. The legal basis for these policies is found in the Bank Act 1998 and the Financial Supervision Act."
   },
   "Norway": {
     "country": "Norway",
     "iso2": "NO",
     "institutional_setup": {
-      "macroprudential_authority": "Finanstilsynet (Financial Supervisory Authority of Norway)",
-      "designated_authority": "Finanstilsynet",
+      "macroprudential_authority": "Finansdepartementet (Ministry of Finance)",
+      "designated_authority": "Finansdepartementet (Ministry of Finance)",
       "institutional_model": "unified",
-      "legal_basis": "Financial Institutions Act; Norges Bank Act",
-      "decision_making_body": "Board of Finanstilsynet; Norges Bank advises",
-      "relationship_to_cb": "Finanstilsynet designated; Norges Bank provides analysis",
+      "legal_basis": "Financial Institutions Act, section 14-3; Regulation of 3 September 2021 on the countercyclical capital buffer and the systemic risk buffer",
+      "decision_making_body": "Ministry of Finance for the systemic risk buffer; Monetary Policy and Financial Stability Committee of Norges Bank for the CCyB",
+      "relationship_to_cb": "Norges Bank sets the CCyB under a power delegated by the Ministry, and advises on the systemic risk buffer",
       "key_regulations": [
         "Financial Institutions Act",
+        "Regulation of 3 September 2021",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.finanstilsynet.no/",
-      "ai_description": "<p>Norway operates a unified institutional model for macroprudential policy, with Finanstilsynet (the Financial Supervisory Authority of Norway) serving as the designated macroprudential authority. The legal framework underpinning this setup is derived from the Financial Institutions Act and the Norges Bank Act. The primary decision-making body for macroprudential policy rests with the Board of Finanstilsynet. While Norges Bank plays a crucial advisory role, providing analysis to inform these decisions, Finanstilsynet is the entity responsible for implementation.</p><p>Key regulations guiding Finanstilsynet's macroprudential activities include the Financial Institutions Act and the CRR/CRD IV framework. This institutional arrangement emphasizes a centralized approach where Finanstilsynet holds the designation and primary responsibility, supported by the analytical expertise of Norges Bank. The current status of macroprudential tools in Norway includes a Countercyclical Capital Buffer (CCyB) set at 2.5%, a General Systemic Risk Buffer (SyRB) of 4.5%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%. Additionally, borrower-based measures such as stress tests, Loan-to-Value (LTV) limits, and Debt-to-Income (DTI) ratios are employed.</p>"
+      "source_url": "https://www.norges-bank.no/en/topics/about/Mission-core-responsibilities/Legislation/regulation-countercyclical-capital-buffer/",
+      "ai_description": "<p>Norway operates a unified institutional model for macroprudential policy, with the Finansdepartementet (Ministry of Finance) serving as both the macroprudential authority and the designated authority. The legal framework underpinning these policies includes the Financial Institutions Act, specifically section 14-3, and the Regulation of 3 September 2021 concerning the countercyclical capital buffer (CCyB) and the systemic risk buffer (SyRB). This setup allows for a centralized approach to financial stability management.</p><p>Decision-making responsibilities are divided between institutions. The Ministry of Finance is responsible for setting the systemic risk buffer, while the Monetary Policy and Financial Stability Committee of Norges Bank is tasked with determining the CCyB. Norges Bank plays a crucial advisory role regarding the systemic risk buffer and has been delegated the authority by the Ministry to set the CCyB. Key regulations governing this framework include the aforementioned Financial Institutions Act and the Regulation of 3 September 2021, alongside the CRR/CRD IV framework.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -4335,26 +4336,24 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Norway's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 2.5%. The General SyRB is set at 4.5%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures such as stress tests, LTV, Flex., DTI, and Amort. are in place.\n\nDecisions on these measures are made by the Board of Finanstilsynet, with Norges Bank providing advice. Finanstilsynet is the designated macroprudential authority in Norway, operating under a unified institutional model. The legal basis for these policies includes the Financial Institutions Act and the Norges Bank Act, alongside key regulations like the 'Financial Institutions Act' and 'CRR/CRD IV'."
+    "ai_analysis": "Norway's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 2.5% and a General Systemic Risk Buffer (SyRB) of 4.5%. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures in force include a stress test, Loan-to-Value (LTV) limits, flexibility requirements, Debt-to-Income (DTI) limits, and amortization rules.\n\nDecisions on Norway's macroprudential policy are made by Finansdepartementet (Ministry of Finance) for the systemic risk buffer. The Monetary Policy and Financial Stability Committee of Norges Bank is responsible for setting the CCyB, operating under a delegated power from the Ministry. Norges Bank also provides advice on the systemic risk buffer."
   },
   "Poland": {
     "country": "Poland",
     "iso2": "PL",
     "institutional_setup": {
-      "macroprudential_authority": "Komisja Nadzoru Finansowego (KNF)",
-      "designated_authority": "Narodowy Bank Polski (NBP)",
+      "macroprudential_authority": "Komitet Stabilności Finansowej (Financial Stability Committee, KSF)",
+      "designated_authority": "Minister Finansów (Minister of Finance)",
       "institutional_model": "separate",
-      "legal_basis": "Banking Law; Act on the NBP; Act on KNF",
-      "decision_making_body": "KNF for supervision; NBP for CCyB and designated instruments",
-      "relationship_to_cb": "NBP (designated for CCyB); KNF (macroprudential supervisor)",
+      "legal_basis": "Act of 5 August 2015 on macroprudential supervision of the financial system and crisis management",
+      "decision_making_body": "The KSF recommends by resolution; the Minister of Finance sets the CCyB by regulation",
+      "relationship_to_cb": "The President of Narodowy Bank Polski (NBP) chairs the KSF for macroprudential supervision",
       "key_regulations": [
-        "Banking Law",
-        "Act on NBP",
-        "Act on KNF",
+        "Act of 5 August 2015 on macroprudential supervision",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.nbpl.pl/",
-      "ai_description": "<p>Poland operates under a separate institutional model for macroprudential policy, with the Komisja Nadzoru Finansowego (KNF) serving as the macroprudential authority responsible for supervision. The Narodowy Bank Polski (NBP) is designated as the authority for implementing the Countercyclical Capital Buffer (CCyB) and other designated instruments. This division of responsibilities is underpinned by the Banking Law, the Act on the NBP, and the Act on KNF, with CRR/CRD IV also being key regulations.</p><p>Decision-making power is split between these two institutions. The KNF holds the authority for overall supervision, while the NBP is empowered to make decisions regarding the CCyB and other designated instruments. The relationship between the central bank and the supervisor is defined by the NBP's designation for CCyB implementation and the KNF's role as the macroprudential supervisor. Poland currently has a Countercyclical Capital Buffer set at 2%, and while there are no general or sectoral Systemic Risk Buffers (SyRB), the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures such as maturity, Debt Service-to-Income (DSTI), and Loan-to-Value (LTV) ratios are also in place.</p>"
+      "source_url": "https://nbp.pl/en/financial-system/macroprudential-supervision/",
+      "ai_description": "<p>Poland's institutional setup for macroprudential policy operates under a <b>separate</b> model, with the <b>Komitet Stabilności Finansowej (Financial Stability Committee, KSF)</b> serving as the primary macroprudential authority. The legal foundation for this framework is the Act of 5 August 2015 on macroprudential supervision of the financial system and crisis management. Within this structure, the <b>Minister Finansów (Minister of Finance)</b> is the designated authority responsible for implementing key policy decisions.</p><p>The decision-making process involves a clear division of roles. The KSF is responsible for making recommendations through resolutions, while the Minister of Finance formally enacts certain measures, such as setting the Countercyclical Capital Buffer (CCyB) by regulation. The relationship between the macroprudential authority and the central bank is notable, as the President of Narodowy Bank Polski (NBP) chairs the KSF, ensuring close coordination in macroprudential supervision. Key regulations underpinning this framework include the aforementioned Act of 5 August 2015 and the CRR/CRD IV.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -4533,7 +4532,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Poland's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) set at 2%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%. Borrower-based measures are also in force, specifically relating to Maturity, Debt Service to Income (DSTI), and Loan-to-Value (LTV).\n\nThe decision-making authority for Poland's macroprudential policy is divided. The Komisja Nadzoru Finansowego (KNF) is responsible for supervision. The Narodowy Bank Polski (NBP) is designated for the Countercyclical Capital Buffer (CCyB) and other designated instruments. The KNF makes decisions regarding supervision, while the NBP decides on the CCyB and designated instruments."
+    "ai_analysis": "Poland's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) set at 2%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures such as Maturity, Debt Service to Income (DSTI), and Loan-to-Value (LTV) are in place.\n\nDecisions on macroprudential policy are made by the Komitet Stabilności Finansowej (Financial Stability Committee, KSF), which recommends actions by resolution. The Minister of Finansów (Minister of Finance) then sets the Countercyclical Capital Buffer (CCyB) by regulation. The President of Narodowy Bank Polski (NBP) chairs the KSF for macroprudential supervision."
   },
   "Portugal": {
     "country": "Portugal",
@@ -4551,7 +4550,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.bportugal.pt/",
-      "ai_description": "<p>In Portugal, the institutional setup for macroprudential policy is characterized by a unified model, with the Banco de Portugal (BdP) serving as both the macroprudential authority and the designated authority. This central bank is responsible for implementing macroprudential measures, drawing its legal basis from the Legal Framework of Credit Institutions and the Organic Law of the BdP. The decision-making body for macroprudential policy rests with the Board of Directors of the BdP, underscoring the central bank's pivotal role in this domain. The key regulations guiding these activities include the Organic Law of the BdP, the Legal Framework for Credit Institutions, and the CRR/CRD IV.</p><p>The Banco de Portugal's dual role as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) streamlines the policy-making and implementation process. This integrated approach allows for a cohesive strategy in managing systemic risks within the financial sector. The BdP is empowered to implement a range of macroprudential tools, including capital-based measures such as the Countercyclical Capital Buffer (CCyB), which is currently set at 0.75%, and a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) at 4%. Additionally, the O-SII buffer can be applied at a highest rate of 1%, and borrower-based measures like stress tests, maturity limits, Debt Service-to-Income (DSTI) limits, and Loan-to-Value (LTV) limits are also utilized.</p>"
+      "ai_description": "<p>Portugal operates a unified institutional model for macroprudential policy, with the Banco de Portugal (BdP) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank's dual role is underpinned by the Legal Framework of Credit Institutions and the Organic Law of BdP. The BdP's Board of Directors is the ultimate decision-making body responsible for setting macroprudential policy.</p><p>The legal framework empowering the BdP includes the Organic Law of BdP, the Legal Framework of Credit Institutions, and the CRR/CRD IV regulations. In terms of current policy implementation, Portugal has set a Countercyclical Capital Buffer (CCyB) at 0.75%. While there is no general Systemic Risk Buffer (SyRB), a Sectoral SyRB on Residential Real Estate (RRE) is in force at 4%. Additionally, the O-SII buffer has a highest rate of 1%, and borrower-based measures such as stress tests, maturity limits, Debt Service-to-Income (DSTI) limits, and Loan-to-Value (LTV) limits are employed.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -4739,25 +4738,24 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Portugal currently maintains a Countercyclical Capital Buffer (CCyB) of 0.75%. In addition to the CCyB, a Sectoral SyRB on Residential Real Estate (RRE) is in force at a rate of 4%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%. Borrower-based measures in place include a stress test, and limits on Maturity, Debt Service-to-Income (DSTI), and Loan-to-Value (LTV).\n\nThe Banco de Portugal (BdP) is the designated and macroprudential authority in Portugal, operating under a unified institutional model. Decisions regarding macroprudential policy are made by the Board of Directors of the BdP, as stipulated by the Legal Framework of Credit Institutions and the Organic Law of BdP. The central bank acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA)."
+    "ai_analysis": "Portugal maintains a Countercyclical Capital Buffer (CCyB) of 0.75%, which will increase to 0.75% from 0.00% on 2026-01-01. A Sectoral SyRB on Residential Real Estate (RRE) is in force at 4%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%. Borrower-based measures in place include a stress test, and limits on Maturity, Debt Service-to-Income (DSTI), and Loan-to-Value (LTV) ratios.\n\nThe Banco de Portugal (BdP) is the designated and macroprudential authority in Portugal. Decisions on macroprudential policy are made by the Board of Directors of the BdP, which acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model. The legal basis for these actions includes the Legal Framework of Credit Institutions and the Organic Law of the BdP."
   },
   "Romania": {
     "country": "Romania",
     "iso2": "RO",
     "institutional_setup": {
-      "macroprudential_authority": "Banca Națională a României (BNR)",
-      "designated_authority": "Banca Națională a României (BNR)",
+      "macroprudential_authority": "Comitetul Național pentru Supravegherea Macroprudențială (National Committee for Macroprudential Oversight, CNSM)",
+      "designated_authority": "Comitetul Național pentru Supravegherea Macroprudențială (National Committee for Macroprudential Oversight, CNSM)",
       "institutional_model": "unified",
-      "legal_basis": "Statute of the BNR; Banking Law",
-      "decision_making_body": "Board of the BNR",
-      "relationship_to_cb": "Central bank acts as both NMA and NDA",
+      "legal_basis": "Law No. 12/2017 on the macroprudential oversight of the national financial system",
+      "decision_making_body": "General Board of the CNSM",
+      "relationship_to_cb": "The National Bank of Romania is a member and puts the recommended buffers in force by order",
       "key_regulations": [
-        "Statute of BNR",
-        "Banking Law",
+        "Law No. 12/2017",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.bnr.ro/",
-      "ai_description": "<p>In Romania, the institutional setup for macroprudential policy is characterized by a unified model, with the Banca Națională a României (BNR) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Statute of the BNR and the Banking Law, which provide the legal basis for its macroprudential mandate. The BNR's Board is the ultimate decision-making body responsible for formulating and implementing macroprudential measures.</p><p>The BNR's authority extends to implementing key regulations such as the Statute of BNR, the Banking Law, and the CRR/CRD IV framework. This unified structure allows for a cohesive approach to managing systemic risk. Recent developments include the renewal of the Systemic Risk Buffer (SyRB) for the period up to June 30, 2026, with rates ranging from 0.00% to 2.00%, depending on the specific bank. The BNR also employs other macroprudential tools, including a Countercyclical Capital Buffer (CCyB) set at 1%, an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2.5%, and borrower-based measures such as Loan-to-Value (LTV), Debt Service-to-Income (DSTI), and Maturity limits.</p>"
+      "source_url": "https://www.cnsmro.ro/en/",
+      "ai_description": "<p>Romania operates a unified institutional model for macroprudential policy, with the Comitetul Național pentru Supravegherea Macroprudențială (National Committee for Macroprudential Oversight, CNSM) serving as both the macroprudential authority and the designated authority. This framework is established by Law No. 12/2017 on the macroprudential oversight of the national financial system. The General Board of the CNSM is the primary decision-making body responsible for setting macroprudential policy.</p><p>The National Bank of Romania plays a crucial role in the implementation of these policies. While the CNSM makes the recommendations, the National Bank of Romania is a member of the CNSM and is responsible for putting the recommended buffers into force through its own orders. Key regulations underpinning this system include Law No. 12/2017 itself, as well as the Capital Requirements Regulation (CRR) and Capital Requirements Directive IV (CRD IV).</p>"
     },
     "current_status": {
       "ccyb": {
@@ -4978,7 +4976,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Romania's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, there is a General Systemic Risk Buffer (SyRB) ranging from 0% to 2%, depending on the bank, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Borrower-based measures in force are Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity.\n\nThe Banca Națională a României (BNR) is responsible for Romania's macroprudential policy. As per the unified institutional model, the BNR acts as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA). Decisions regarding macroprudential policy are made by the Board of the BNR, based on the Statute of the BNR and the Banking Law."
+    "ai_analysis": "Romania currently has a Countercyclical Capital Buffer (CCyB) of 1%. The General Systemic Risk Buffer (SyRB) ranges from 0% to 2%, depending on the bank, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Borrower-based measures in force include Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits.\n\nDecisions on Romania's macroprudential policy are made by the General Board of the Comitetul Național pentru Supravegherea Macroprudențială (National Committee for Macroprudential Oversight, CNSM). The CNSM is the designated macroprudential authority, operating under a unified institutional model based on Law No. 12/2017. The National Bank of Romania is a member of the CNSM and implements the recommended buffers by order."
   },
   "Slovakia": {
     "country": "Slovakia",
@@ -4995,7 +4993,7 @@
         "CRR/CRD IV"
       ],
       "source_url": "https://www.nbs.sk/",
-      "ai_description": "<p>In Slovakia, the institutional setup for macroprudential policy is characterized by a unified model, with the Národná banka Slovenska (NBS) serving as both the designated macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the legal framework established by the Act on the NBS and the Act on Financial Market Supervision. The Bank Board of the NBS is the primary decision-making body responsible for formulating and implementing macroprudential measures.</p><p>The NBS, acting as both NMA and NDA, leverages key regulations such as the Act on NBS and the CRR/CRD IV framework to manage systemic risks. The current macroprudential toolkit in place includes a Countercyclical Capital Buffer (CCyB) set at 1.5%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%. Additionally, Slovakia employs borrower-based measures including Debt-to-Income (DTI), Debt Service-to-Income (DSTI), Maturity, Loan-to-Value (LTV), and Amortization limits.</p>"
+      "ai_description": "<p>In Slovakia, the institutional setup for macroprudential policy is characterized by a unified model, with the Národná banka Slovenska (NBS) serving as both the designated macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Act on the NBS and the Act on Financial Market Supervision, which provide the legal framework for its operations. The Bank Board of the NBS is the primary decision-making body responsible for formulating and implementing macroprudential measures.</p><p>The NBS leverages its dual role to implement a range of macroprudential tools. Key regulations guiding its actions include the Act on NBS and the CRR/CRD IV framework. The current macroprudential stance includes a Countercyclical Capital Buffer (CCyB) set at 1.5%. While there are no general or sectoral Systemic Risk Buffers (SyRB), the NBS can impose an Other Systemically Important Institutions (O-SII) buffer, with the highest rate currently at 2%. Additionally, borrower-based measures such as Debt-to-Income (DTI), Debt Service-to-Income (DSTI), Maturity, Loan-to-Value (LTV), and Amortization limits are available tools for managing systemic risk.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -5194,25 +5192,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Slovakia currently maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%. Borrower-based measures in force include Debt-to-Income (DTI), Debt Service-to-Income (DSTI), Maturity, Loan-to-Value (LTV), and Amortisation.\n\nDecisions on Slovakia's macroprudential policy are made by the Bank Board of the Národná banka Slovenska (NBS). The NBS operates under a unified institutional model, with its authority derived from the Act on the NBS and the Act on Financial Market Supervision. The NBS acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA)."
+    "ai_analysis": "Slovakia currently maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. There is no general Systemic Risk Buffer (SyRB), nor any sectoral SyRB. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures are in force, including limits on Debt-to-Income (DTI), Debt Service-to-Income (DSTI), loan Maturity, Loan-to-Value (LTV), and Amortisation.\n\nThe Národná banka Slovenska (NBS) is the designated authority responsible for Slovakia's macroprudential policy. The NBS operates under a unified institutional model, with its legal basis derived from the Act on the NBS and the Act on Financial Market Supervision. Decisions regarding macroprudential policy are made by the Bank Board of the NBS."
   },
   "Slovenia": {
     "country": "Slovenia",
     "iso2": "SI",
     "institutional_setup": {
-      "macroprudential_authority": "Banka Slovenije",
+      "macroprudential_authority": "Odbor za finančno stabilnost (Financial Stability Board, OFS)",
       "designated_authority": "Banka Slovenije",
-      "institutional_model": "unified",
-      "legal_basis": "Banka Slovenije Act; Banking Act",
-      "decision_making_body": "Governing Board of Banka Slovenije",
-      "relationship_to_cb": "Central bank acts as both NMA and NDA",
+      "institutional_model": "separate",
+      "legal_basis": "Macroprudential Supervision of the Financial System Act (ZMbNFS); Banking Act",
+      "decision_making_body": "The OFS shapes the policy; Banka Slovenije sets the capital buffers",
+      "relationship_to_cb": "The Governor of Banka Slovenije chairs the OFS; Banka Slovenije is the designated authority",
       "key_regulations": [
-        "Banka Slovenije Act",
+        "ZMbNFS",
         "Banking Act",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.bsi.si/",
-      "ai_description": "<p>In Slovenia, the institutional setup for macroprudential policy is characterized by a unified model, with Banka Slovenije serving as both the designated authority (NDA) and the macroprudential authority (NMA). This central bank is responsible for the formulation and implementation of macroprudential measures. The legal framework underpinning these activities is established by the Banka Slovenije Act and the Banking Act, which grant the necessary powers for these functions. The ultimate decision-making body for macroprudential policy resides within the Governing Board of Banka Slovenije.</p><p>The key regulations that guide Slovenia's macroprudential policy include the Banka Slovenije Act, the Banking Act, and the EU's Capital Requirements Regulation (CRR) and Capital Requirements Directive (CRD IV). Banka Slovenije, acting as both NMA and NDA, oversees a range of instruments. As of the provided information, the Countercyclical Capital Buffer (CCyB) is set at 1%. Furthermore, a Sectoral Systemic Risk Buffer (SyRB) of 0.5% is in force for other sectoral exposures and another 0.5% for residential real estate exposures. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Additionally, borrower-based measures such as Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and loan maturity limits are employed.</p>"
+      "source_url": "https://www.bsi.si/en/financial-stability/financial-stability-board",
+      "ai_description": "<p>In Slovenia, the institutional setup for macroprudential policy is characterized by a separate model, with the Odbor za finančno stabilnost (Financial Stability Board, OFS) serving as the macroprudential authority. The legal framework underpinning this system is established by the Macroprudential Supervision of the Financial System Act (ZMbNFS) and the Banking Act. While the OFS is responsible for shaping macroprudential policy, the Banka Slovenije is designated as the authority responsible for implementing these policies and setting capital buffers. The relationship between the central bank and the macroprudential authority is closely integrated, as the Governor of Banka Slovenije chairs the OFS.</p><p>The decision-making process involves the OFS defining the overall policy direction, while Banka Slovenije translates these decisions into concrete actions by setting capital buffers. Key regulations guiding this framework include the ZMbNFS, the Banking Act, and the CRR/CRD IV. This structure ensures a coordinated approach to maintaining financial stability, with the OFS providing strategic direction and Banka Slovenije executing the operational aspects of macroprudential supervision.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -5413,25 +5411,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Slovenia currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, there are sectoral Systemic Risk Buffers (SyRB) in force: a 0.5% SyRB on other sectoral exposures and a 0.5% SyRB on Residential Real Estate (RRE). The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Borrower-based measures, including Debt Service to Income (DSTI), Loan-to-Value (LTV), and Maturity, are also in effect.\n\nDecisions regarding Slovenia's macroprudential policy are made by the Governing Board of Banka Slovenije. Banka Slovenije operates under a unified institutional model and acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), with its powers derived from the Banka Slovenije Act and the Banking Act."
+    "ai_analysis": "Slovenia currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. In addition to the general SyRB being none, there are sectoral SyRBs in force: a 0.5% SyRB on other sectoral exposures and a 0.5% SyRB on Residential Real Estate (RRE). The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Borrower-based measures, including Debt-to-Service Ratio (DSTI), Loan-to-Value (LTV), and Maturity, are also in effect.\n\nThe Odbor za finančno stabilnost (Financial Stability Board, OFS) shapes Slovenia's macroprudential policy. Banka Slovenije is the designated authority and sets the capital buffers. The Governor of Banka Slovenije chairs the OFS. The legal basis for these measures is the Macroprudential Supervision of the Financial System Act (ZMbNFS) and the Banking Act."
   },
   "Spain": {
     "country": "Spain",
     "iso2": "ES",
     "institutional_setup": {
-      "macroprudential_authority": "Consejo de Estabilidad Financiera (CEF)",
+      "macroprudential_authority": "Autoridad Macroprudencial Consejo de Estabilidad Financiera (AMCESFI)",
       "designated_authority": "Banco de España",
       "institutional_model": "separate",
-      "legal_basis": "Law on the CEF; Law on Banco de España",
-      "decision_making_body": "CEF; Banco de España implements",
-      "relationship_to_cb": "Banco de España (designated); CEF coordinates",
+      "legal_basis": "Royal Decree 102/2019; Law 10/2014",
+      "decision_making_body": "AMCESFI issues opinions, warnings and recommendations; Banco de España sets the capital buffers",
+      "relationship_to_cb": "Banco de España is a member of AMCESFI and the designated authority",
       "key_regulations": [
-        "CEF Law",
-        "Law on Banco de España",
+        "Royal Decree 102/2019",
+        "Law 10/2014",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.bde.es/",
-      "ai_description": "<p>In Spain, the institutional setup for macroprudential policy is characterized by a <b>separate</b> model, with the <b>Consejo de Estabilidad Financiera (CEF)</b> serving as the macroprudential authority. The <b>Banco de España</b> is the designated authority responsible for implementation. The legal framework underpinning this structure is established by the Law on the CEF and the Law on Banco de España. Decision-making power resides with the CEF, while the Banco de España is tasked with implementing these decisions. The relationship between the Banco de España and the CEF is defined by the former's designation and the latter's coordinating role.</p><p>Key regulations guiding Spain's macroprudential policy include the CEF Law, the Law on Banco de España, and the CRR/CRD IV. This institutional arrangement ensures a clear division of responsibilities, with the CEF setting the strategic direction and the Banco de España executing the necessary measures. The current macroprudential stance includes a Countercyclical Capital Buffer (CCyB) set at 1%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Notably, there are no general or sectoral Systemic Risk Buffers (SyRB) in place.</p>"
+      "source_url": "https://www.amcesfi.es/wam/en/",
+      "ai_description": "<p>Spain's institutional setup for macroprudential policy is characterized by a separate model, with the Autoridad Macroprudencial Consejo de Estabilidad Financiera (AMCESFI) acting as the macroprudential authority. The Banco de España is designated as the authority responsible for implementing these policies. The legal framework underpinning this structure is established by Royal Decree 102/2019 and Law 10/2014, alongside CRR/CRD IV regulations.</p><p>Within this framework, AMCESFI is responsible for issuing opinions, warnings, and recommendations concerning macroprudential policy. The Banco de España, as a member of AMCESFI and the designated authority, holds the power to set capital buffers. This division of responsibilities ensures that while AMCESFI provides crucial analysis and guidance, the Banco de España is empowered to enact concrete measures, such as setting the Countercyclical Capital Buffer (CCyB) at 1% and the highest rate for the Other Systemically Important Institutions (O-SII) buffer at 1.25%.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -5532,25 +5530,25 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Spain maintains a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, Other Systemically Important Institutions (O-SII) are subject to a buffer, with the highest rate set at 1.25%.\n\nThe Consejo de Estabilidad Financiera (CEF) is the macroprudential authority in Spain, coordinating policy. The Banco de España is the designated authority and implements the decisions. The legal basis for these actions is found in the Law on the CEF and the Law on Banco de España."
+    "ai_analysis": "Spain's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) set at 1%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, a buffer for Other Systemically Important Institutions (O-SII) is in place, with the highest rate being 1.25%.\n\nThe Autoridad Macroprudencial Consejo de Estabilidad Financiera (AMCESFI) is the macroprudential authority. While AMCESFI issues opinions, warnings, and recommendations, the Banco de España is the designated authority responsible for setting capital buffers. The Banco de España is also a member of AMCESFI."
   },
   "Sweden": {
     "country": "Sweden",
     "iso2": "SE",
     "institutional_setup": {
-      "macroprudential_authority": "Finansinspektionen (FI)",
-      "designated_authority": "Finansinspektionen (FI)",
+      "macroprudential_authority": "Sveriges Riksbank",
+      "designated_authority": "Sveriges Riksbank",
       "institutional_model": "unified",
-      "legal_basis": "Act on Finansinspektionen; Banking and Financing Business Act",
-      "decision_making_body": "Board of Finansinspektionen",
-      "relationship_to_cb": "FI (FSA) acts as both NMA and NDA; Riksbank advises",
+      "legal_basis": "Capital Buffers Act (2014:966), chapter 7; Sveriges Riksbank Act (2022:1568)",
+      "decision_making_body": "Executive Board of the Riksbank for the CCyB since 1 April 2026; Finansinspektionen set it before",
+      "relationship_to_cb": "Central bank acts as both NMA and NDA; it works with Finansinspektionen, the supervisor",
       "key_regulations": [
-        "Act on FI",
-        "Banking and Financing Business Act",
+        "Capital Buffers Act (2014:966)",
+        "Sveriges Riksbank Act",
         "CRR/CRD IV"
       ],
-      "source_url": "https://www.fi.se/",
-      "ai_description": "<p>Sweden operates a unified institutional model for macroprudential policy, with Finansinspektionen (FI) serving as both the macroprudential authority and the designated authority. The legal framework underpinning these activities is derived from the Act on Finansinspektionen and the Banking and Financing Business Act. Decisions regarding macroprudential policy are made by the Board of Finansinspektionen.</p><p>In this setup, FI, acting as the Financial Supervisory Authority (FSA), holds the primary responsibility for macroprudential policy. While FI is the central actor, the Riksbank provides advisory input to the process. Key regulations guiding FI's actions include the Act on FI, the Banking and Financing Business Act, and the CRR/CRD IV framework.</p>"
+      "source_url": "https://www.riksbank.se/en-gb/",
+      "ai_description": "<p>Sweden operates a unified institutional model for macroprudential policy, with Sveriges Riksbank serving as both the macroprudential authority (NMA) and the designated authority (NDA). The legal framework underpinning these activities is primarily established by the Capital Buffers Act (2014:966), specifically chapter 7, and the Sveriges Riksbank Act (2022:1568). This setup ensures a centralized approach to managing systemic risks within the financial sector.</p><p>The decision-making process for key macroprudential tools has evolved. As of April 1, 2026, the Executive Board of the Riksbank is responsible for setting the Countercyclical Capital Buffer (CCyB). Prior to this date, Finansinspektionen held this responsibility. The Riksbank, acting as the central bank, collaborates closely with Finansinspektionen, which functions as the supervisor, to implement and enforce macroprudential measures. Key regulations guiding this policy include the Capital Buffers Act (2014:966), the Sveriges Riksbank Act, and the CRR/CRD IV framework.</p>"
     },
     "current_status": {
       "ccyb": {
@@ -5697,7 +5695,7 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "Sweden currently maintains a Countercyclical Capital Buffer (CCyB) of 2%. The General Systemic Risk Buffer (SyRB) is set at 3%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%.\n\nThe Finansinspektionen (FI) is the designated authority responsible for Sweden's macroprudential policy. The decision-making body for these measures is the Board of Finansinspektionen. The Riksbank provides advice to the FI."
+    "ai_analysis": "Sweden currently has a Countercyclical Capital Buffer (CCyB) of 2%. The Systemic Risk Buffer (SyRB) is set at a general rate of 3%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%.\n\nDecisions on macroprudential policy are made by the Executive Board of Sveriges Riksbank, which will be responsible for the CCyB from 1 April 2026. Prior to this date, Finansinspektionen set the CCyB. Sveriges Riksbank acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) within a unified institutional model, collaborating with Finansinspektionen, the supervisor."
   },
   "United Kingdom": {
     "country": "United Kingdom",
@@ -5750,6 +5748,6 @@
       "regional_average": null,
       "similar_countries": []
     },
-    "ai_analysis": "The United Kingdom currently has borrower-based measures in place, specifically a stress test and LTI (Loan-to-Income) measures. There is no general SyRB (Systemic Risk Buffer) and no sectoral SyRB.\n\nDecisions on macroprudential policy in the United Kingdom are made by the Bank of England."
+    "ai_analysis": "The United Kingdom currently has borrower-based measures in place, specifically a stress test and Loan-to-Income (LTI) restrictions. There is no general Systemic Risk Buffer (SyRB) and no sectoral SyRB.\n\nDecisions regarding macroprudential policy in the United Kingdom are made by the Bank of England."
   }
 }
