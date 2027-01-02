@@ -113,6 +113,12 @@ def normalize_institutional_setup(inst: Any) -> Optional[Dict[str, Any]]:
     return out
 
 
+def rate_range(low: float, high: float) -> str:
+    """Rates in percent, never rounded to one decimal: 0.45-1.75%, 1-2%, 0.5%."""
+    low, high = f"{round(low, 2):g}", f"{round(high, 2):g}"
+    return f"{high}%" if low == high else f"{low}-{high}%"
+
+
 def osii_status_from_rates(
     osii_snap: Optional[Dict[str, Any]],
     osii_rates: Optional[List[float]] = None,
@@ -130,16 +136,7 @@ def osii_status_from_rates(
     if rates:
         min_rate = min(rates)
         max_rate = max(rates)
-        if max_rate < 0.01:
-            rate_display = "0%"
-        elif abs(max_rate - min_rate) < 0.01:
-            rate_display = f"{int(max_rate)}%" if max_rate == int(max_rate) else f"{max_rate:.2f}%"
-        elif min_rate < 0.01:
-            rate_display = f"0-{int(round(max_rate))}%" if max_rate == int(max_rate) else f"0-{max_rate:.1f}%"
-        else:
-            min_str = f"{min_rate:.1f}" if min_rate != int(min_rate) else str(int(min_rate))
-            max_str = f"{max_rate:.1f}" if max_rate != int(max_rate) else str(int(max_rate))
-            rate_display = f"{min_str}-{max_str}%"
+        rate_display = rate_range(min_rate, max_rate)
         return {
             "rate": max_rate,
             "rate_min": min_rate,
@@ -150,13 +147,7 @@ def osii_status_from_rates(
 
     if not osii_snap:
         return None
-    rate_display = (
-        f"{int(total_rate)}%"
-        if total_rate == int(total_rate)
-        else f"{total_rate:.2f}%"
-        if total_rate > 0
-        else "0%"
-    )
+    rate_display = rate_range(total_rate, total_rate)
     return {
         "rate": total_rate,
         "rate_min": total_rate,

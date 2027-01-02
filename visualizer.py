@@ -79,6 +79,7 @@ class Visualizer:
                     y=y_vals,
                     mode='lines+markers',
                     name=str(country),
+                    meta=country_data['iso2'].iloc[0],  # the page's filter takes codes too
                     line=dict(shape='hv'),
                     hovertemplate=f'<b>{country}</b><br>Date: %{{x}}<br>Rate: %{{y:.2f}}%<extra></extra>'
                 ))

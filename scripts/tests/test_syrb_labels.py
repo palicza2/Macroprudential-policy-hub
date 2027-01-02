@@ -26,10 +26,12 @@ class ClassifyTests(unittest.TestCase):
             ("All exposures", "Rate for one bank, given the current credit cycle", "General"),
             (None, "The SyRB is set by the credit coverage ratio of all institutions", "General"),
             (None, "SyRB of 7% for exposures to real estate companies, given current credit growth", CRE),
-            (None, "A sectoral buffer for exposures to indebted non-financial companies", "Other"),
+            (None, "A sectoral buffer for exposures to indebted non-financial companies", "Non-financial companies"),
+            (None, "A sectoral buffer of 0.5% for all other exposures to natural persons", "Other exposures to natural persons"),
+            (None, "De-activation of the sectoral buffer", "Other"),
             ("Retail exposures secured by residential property", "Reduced as credit demand and CRE risk fell", RRE),
             ("(b.i) residential property (b.ii) commercial immovable property (b.iii) other legal (b.iv) other natural",
-             "A sectoral SyRB on domestic credit", "Other"),
+             "A sectoral SyRB on domestic credit", "Credit exposures to residents"),
             (float("nan"), float("nan"), "General"),
         ]
         for scope, description, expected in cases:

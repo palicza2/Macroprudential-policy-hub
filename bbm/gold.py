@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -506,6 +507,54 @@ def dti_gold_to_structured(df: pd.DataFrame) -> pd.DataFrame:
     return out[list(empty.columns)]
 
 
+BORROWERS = {
+    "FTB": "first-time buyers", "SSB": "second and subsequent buyers", "BTL": "buy-to-let", "OOO": "owner-occupiers",
+}
+_RATE = re.compile(r"([\d.]+\s?[%x])\s*(?:\((.+)\))?")
+
+
+def _cell(row: Any, column: str) -> str:
+    value = row.get(column)
+    text = "" if value is None or pd.isna(value) else str(value).strip()
+    return "" if text in {"", "—", "-", "nan"} else text
+
+
+def _spell_out(text: str) -> str:
+    return re.sub(r"\b(FTB|SSB|BTL|OOO)\b", lambda m: BORROWERS[m.group()], text)
+
+
+def _limit_lines(text: str, default: str) -> List[Dict[str, str]]:
+    """"90% (SSB); 70% (BTL)" -> one line per kind of borrower. Anything else is kept as it is written."""
+    lines = []
+    for part in filter(None, (p.strip() for p in text.split(";"))):
+        found = _RATE.fullmatch(part)
+        label = _spell_out((found and found.group(2)) or default)
+        lines.append({"label": label[:1].upper() + label[1:], "value": found.group(1) if found else part})
+    return lines
+
+
+def profile_limits(ltv_gold: Optional[pd.DataFrame], dti_gold: Optional[pd.DataFrame]) -> Dict[str, Dict[str, Any]]:
+    """Limits for the country profiles: {country: {"LTV": {...}, "DTI/LTI": {...}}}, only from the expert tables."""
+    limits: Dict[str, Dict[str, Any]] = {}
+    for _, row in (ltv_gold if ltv_gold is not None else pd.DataFrame()).iterrows():
+        lines = []
+        for column in ("Limit_FTB_OOO", "Limit_SSB_BTL", "Other_Limits"):
+            lines += _limit_lines(_cell(row, column), "Other")
+        limits.setdefault(normalize_iso2(row.get("Country", "")), {})["LTV"] = {
+            "legal_form": _cell(row, "Legal_Form"), "lines": lines,
+            "exceptions": _spell_out(_cell(row, "Exception_Quota")), "note": _spell_out(_cell(row, "Notes")),
+        }
+    for _, row in (dti_gold if dti_gold is not None else pd.DataFrame()).iterrows():
+        measure = _cell(row, "Type")
+        limits.setdefault(normalize_iso2(row.get("Country", "")), {})["DTI/LTI"] = {
+            "legal_form": _cell(row, "Legal Form"),
+            "lines": _limit_lines(_cell(row, "Standard Limit"), f"Standard {measure} limit")
+            + _limit_lines(_cell(row, "Preferential Limit (FTB/Green/Age)"), "Preferential limit"),
+            "exceptions": _cell(row, "Portfolio Limit"), "note": "",
+        }
+    return limits
+
+
 def build_gold_list_html(dti_gold: pd.DataFrame, items: List[DeltaItem]) -> str:
     """Country list from gold, with a short ESRB quote when available. No LLM."""
     if dti_gold is None or dti_gold.empty:
@@ -530,7 +579,16 @@ def build_gold_list_html(dti_gold: pd.DataFrame, items: List[DeltaItem]) -> str:
         )
     if not lines:
         return "<p class='no-data'>No DTI/LTI gold rows.</p>"
-    return "<ul style='margin:0; padding-left: 18px;'>" + "".join(lines) + "</ul>"
+    html = "<ul style='margin:0; padding-left: 18px;'>" + "".join(lines) + "</ul>"
+    others = {
+        i.key: f"<li><strong>{normalize_iso2(i.country)}</strong> — <strong>{i.measure}</strong><br>"
+               f"<span style='color:#64748b;font-size:0.85em'>\"{' '.join(i.description.split())[:220]}…\"</span></li>"
+        for i in items if i.family == FAMILY_DTI and i.kind == KIND_NEW
+    }
+    if others:
+        html += ("<p style='margin:12px 0 6px;'><strong>Also in the ESRB list, not in the table above:</strong></p>"
+                 "<ul style='margin:0; padding-left: 18px;'>" + "".join(others.values()) + "</ul>")
+    return html
 
 
 def summarize_report(

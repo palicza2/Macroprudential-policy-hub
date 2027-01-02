@@ -30,9 +30,9 @@ def classify_syrb_exposure(exposure_type, description) -> str:
     sectoral = bool(re.search(r"\bsectoral\b|\bssyrb\b|real estate[- ]related", desc))
     if not sectoral and ("all exposures" in scope or "domestic" in scope):
         return "General"
-    # (b.iii) and (b.iv) are the remaining legal and natural persons: more than real estate
+    # Points (b.i) to (b.iv) of Art. 133(5) CRD together are all loans to residents; (iii) and (iv) are not real estate
     if "(b.iii)" in scope and "(b.iv)" in scope:
-        return "Other"
+        return "Credit exposures to residents" if "(b.i)" in scope and "(b.ii)" in scope else "Other"
 
     # The scope column wins when it names the collateral
     text = scope if "secured by" in scope and "(b." not in scope else f"{scope} {desc}"
@@ -44,6 +44,10 @@ def classify_syrb_exposure(exposure_type, description) -> str:
         return "Commercial Real Estate (CRE)"
     if residential:
         return "Residential Real Estate (RRE)"
+    if sectoral and "other exposures to natural persons" in desc:
+        return "Other exposures to natural persons"
+    if sectoral and re.search(r"\bnfcs?\b|non-financial (compan|corporat)", desc):
+        return "Non-financial companies"
     return "Other" if sectoral else "General"
 
 
