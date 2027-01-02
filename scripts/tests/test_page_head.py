@@ -13,7 +13,7 @@ from plotly.offline import get_plotlyjs_version
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from exports import plotly_script_tag, write_plot_html
+from exports import draw_when_visible, plotly_script_tag, write_plot_html
 from pipeline.manifest import VIZ_RELATIVE
 
 SITE = "https://map-hub.paliczek.hu/"
@@ -54,6 +54,13 @@ class LibraryTests(unittest.TestCase):
         self.assertIn("html, body { height: 100%; margin: 0; }", html)
         self.assertIn("<h1>Buffers &amp; &lt;limits&gt;</h1>", html)
         self.assertEqual(figure.layout.title.text, "Buffers & <limits>")
+
+    def test_chart_waits_until_it_is_visible(self):
+        for html in (self.export(go.Figure()), draw_when_visible(go.Figure().to_html(full_html=False, include_plotlyjs=False))):
+            outside = re.sub(r"<template>.*?</template>", "", html, flags=re.S)
+            self.assertIn("Plotly.newPlot(", html)
+            self.assertNotIn("Plotly.newPlot(", outside)
+            self.assertIn("ResizeObserver", outside)
 
     def test_a_change_in_the_export_code_redraws_the_charts(self):
         self.assertIn("exports.py", VIZ_RELATIVE)

@@ -2,6 +2,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 from pathlib import Path
+from exports import draw_when_visible
 from utils import SuppressOutput
 from syrb import syrb_in_force
 from utils.dataframe import ccyb_change_only_points, get_latest_quarter_end
@@ -92,12 +93,12 @@ class Visualizer:
                 hovermode='closest'
             )
             
-            plots_inline['ccyb_timeseries'] = fig.to_html(
+            plots_inline['ccyb_timeseries'] = draw_when_visible(fig.to_html(
                 full_html=False,
                 include_plotlyjs=False,
                 div_id='ccyb_ts_plot',
                 config={"responsive": True}
-            )
+            ))
             if p := self._save(fig, "ccyb_timeseries.png"): paths['ccyb_timeseries'] = p
         else:
             plots_inline['ccyb_timeseries'] = "<div class='empty-state'>No Data</div>"
