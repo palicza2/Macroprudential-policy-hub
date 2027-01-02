@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 import llm_runner
 from llm.number_guard import NumberGuard
-from llm_analysis import capital_facts, month_end_facts
+from llm_analysis import bbm_type_facts, df_to_string, capital_facts, month_end_facts
 from llm_tasks import LLMTask, build_chart_tasks
 from pipeline.serializers.llm_formatter import denies_active_syrb, format_profile_for_llm, has_profile_data
 from syrb import syrb_in_force
@@ -33,8 +33,14 @@ class ProfileInputTests(unittest.TestCase):
         self.assertIn("LTV, stress test", text)
 
     def test_no_buffer_is_stated(self):
-        text = format_profile_for_llm({"country": "France", "current_status": {"syrb": None}})
+        text = format_profile_for_llm({"country": "France", "current_status": {"ccyb": {"rate": 1.0}, "syrb": None}})
         self.assertIn("Sectoral SyRB: none", text)
+
+    def test_missing_capital_data_is_not_called_zero(self):
+        text = format_profile_for_llm({"country": "United Kingdom", "current_status": {"bbm": ["LTI"]}})
+        self.assertIn("NO DATA", text)
+        self.assertNotIn("SyRB: none", text)
+        self.assertIn("do not say who decides", text)
 
     def test_empty_profile_is_not_described(self):
         self.assertFalse(has_profile_data({"current_status": {"ccyb": None, "bbm": []}, "recent_changes": []}))
@@ -86,8 +92,27 @@ class ChartCommentTests(unittest.TestCase):
         dates = pd.date_range("2026-01-01", "2026-04-10")
         df = pd.DataFrame({"date": dates, "n": [28 if d < pd.Timestamp("2026-03-15") else 27 for d in dates]})
         facts = month_end_facts(df, months=3)
-        self.assertIn("28 countries at the end of 2026-02, 27 at the end of 2026-04 (fell)", facts)
+        self.assertIn("28 countries at the end of 2026-01, 27 on 2026-04-10 (fell)", facts)
         self.assertIn("changed: 2026-03 from 28 to 27.", facts)
+
+    def test_finished_month_is_called_its_end(self):
+        df = pd.DataFrame({"date": pd.date_range("2026-01-01", "2026-04-30"), "n": 5})
+        self.assertIn("5 countries at the end of 2026-02, 5 at the end of 2026-04", month_end_facts(df, months=3))
+
+    def test_sectoral_buffer_is_named_outside_the_total(self):
+        df = pd.DataFrame([{"ISO2": "DK", "CCoB": 2.5, "CCyB": 2.5, "GSII/O-SII": 3.0, "SyRB": 0.0, "sSyRB": 7.0, "TOTAL": 8.0}])
+        self.assertTrue(capital_facts(df).endswith("GSII/O-SII 3%; not in the total: sSyRB 7% on some exposures"))
+
+    def test_no_table_is_cut(self):
+        self.assertIn("country 199", df_to_string(pd.DataFrame({"country": [f"country {i}" for i in range(200)]})))
+
+    def test_borrower_measures_of_every_country_are_counted(self):
+        rows = [{"country": f"Country {i:03}", "measure_type": "Loan-to-value (LTV)"} for i in range(120)]
+        facts = bbm_type_facts(pd.DataFrame(rows * 2 + [{"country": "Country 000", "measure_type": "DTI"}]))
+        self.assertIn("Loan-to-value (LTV): 120 countries: Country 000", facts)
+        self.assertIn("Debt-to-income (DTI): 1 country: Country 000", facts)
+        self.assertIn("Country 000: 2 types: Debt-to-income (DTI), Loan-to-value (LTV)", facts)
+        self.assertIn("Country 119", facts)
 
     def test_capital_total_lists_every_part(self):
         df = pd.DataFrame([{"ISO2": "LU", "CCoB": 2.5, "CCyB": 0.5, "GSII/O-SII": 1.0, "SyRB": 0.0, "sSyRB": 0.0, "TOTAL": 4.0}])

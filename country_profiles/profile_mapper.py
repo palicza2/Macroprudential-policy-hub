@@ -288,6 +288,19 @@ def _is_empty(value: Any) -> bool:
     return False
 
 
+def merge_all_profiles(
+    pipeline_profiles: Dict[str, Dict[str, Any]],
+    database_profiles: Dict[str, Dict[str, Any]],
+) -> Dict[str, Dict[str, Any]]:
+    """Merge by country code: the two sources may use different names ("Czech Republic", "Czechia"). The pipeline's wins."""
+    names = {p["iso2"]: name for name, p in pipeline_profiles.items() if p.get("iso2")}
+    merged = {name: merge_profiles(p, None) for name, p in pipeline_profiles.items()}
+    for name, profile in database_profiles.items():
+        name = names.get(profile.get("iso2"), name)
+        merged[name] = merge_profiles(pipeline_profiles.get(name), profile)
+    return merged
+
+
 def merge_profiles(
     base: Optional[Dict[str, Any]],
     overlay: Optional[Dict[str, Any]],

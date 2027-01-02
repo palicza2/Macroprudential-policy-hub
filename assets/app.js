@@ -621,11 +621,17 @@ function syrbLabel(exposure) {
     return / only$/.test(exposure || '') ? 'SyRB, ' + exposure : (exposure || 'Sectoral') + ' sSyRB';
 }
 
+// The ESRB capital files list every country they cover with a CCyB rate, also at 0%. Without one there is no data.
+function hasCapitalData(status) {
+    return Boolean(status.ccyb || status.syrb?.rate != null || status.osii);
+}
+
 function renderCurrentStatus(status) {
     var grid = document.getElementById('key-measures-grid');
     if (!grid) return;
     
     grid.innerHTML = '';
+    var covered = hasCapitalData(status);
     
     // CCyB Card
     var ccybCard = createKeyMeasureCard({
@@ -633,6 +639,7 @@ function renderCurrentStatus(status) {
         label: 'CCyB',
         description: 'Countercyclical Capital Buffer',
         rate: status.ccyb?.rate || 0,
+        noData: !status.ccyb,
         status: status.ccyb?.status || 'Inactive',
         color: '#3b82f6',
         customContent: announcedCCyB(status.ccyb)
@@ -659,6 +666,7 @@ function renderCurrentStatus(status) {
         label: 'SyRB',
         description: 'Systemic Risk Buffer',
         rate: syrbRate || Math.max.apply(null, [0].concat(ssyrbList.map(function(s) { return s.rate; }))),
+        noData: !covered,
         status: (syrbRate > 0 || ssyrbList.length > 0) ? 'Active' : 'Inactive',
         color: '#10b981',
         customContent: syrbContent
@@ -685,6 +693,7 @@ function renderCurrentStatus(status) {
         description: 'Other Systemically Important Inst.',
         rate: null,  // Nem használjuk a rate mezőt, mert saját display-tel rendelkezünk
         rateDisplay: osiiRateDisplay,  // Egyedi rate display
+        noData: !covered,
         status: status.osii?.status || 'Inactive',
         color: '#ef4444'
     });
@@ -697,6 +706,7 @@ function renderCurrentStatus(status) {
         label: 'BBM',
         description: 'Borrower-Based Measures',
         rate: null,
+        rateDisplay: bbmActive ? '' : 'None listed',
         status: bbmActive ? 'Active' : 'Inactive',
         color: '#8b5cf6',
         bbmTypes: bbmActive ? status.bbm : []
@@ -779,11 +789,14 @@ function createKeyMeasureCard(config) {
     card.className = 'key-measure-card';
     card.style.borderLeftColor = config.color;
     
-    var statusClass = config.status === 'Active' ? 'active' : 'inactive';
+    var status = config.noData ? 'No data' : config.status;
+    var statusClass = status === 'Active' ? 'active' : 'inactive';
     
     // Rate display: ha van egyedi rateDisplay, azt használjuk, különben számoljuk
     var rateDisplay;
-    if (config.rateDisplay !== undefined) {
+    if (config.noData) {
+        rateDisplay = '–';
+    } else if (config.rateDisplay !== undefined) {
         rateDisplay = config.rateDisplay;
     } else if (config.rate !== null && config.rate !== undefined) {
         rateDisplay = config.rate.toFixed(2) + '%';
@@ -814,8 +827,9 @@ function createKeyMeasureCard(config) {
                     '</div>' +
                     '<div class="key-measure-body">' +
                     (rateDisplay ? '<div class="key-measure-rate">' + rateDisplay + '</div>' : '') +
-                    '<span class="key-measure-status-badge ' + statusClass + '">' + config.status + '</span>' +
+                    '<span class="key-measure-status-badge ' + statusClass + '">' + status + '</span>' +
                     '</div>' +
+                    (config.noData ? '<div class="syrb-item-line">Not in the ESRB capital files</div>' : '') +
                     bbmContent +
                     customContent;
     
@@ -1972,7 +1986,7 @@ function initOSII() {
                 html += '<tr>';
                 html += '<td><strong>' + (row.bank_name || '') + '</strong></td>';
                 html += '<td>' + (row.lei_code || '-') + '</td>';
-                html += '<td>' + (row.buffer_type || 'N/A') + '</td>';
+                html += '<td>' + (row.buffer_type || '-') + '</td>';
                 html += '<td>' + gsiiDisplay + '</td>';
                 html += '<td>' + osiiDisplay + '</td>';
                 html += '</tr>';

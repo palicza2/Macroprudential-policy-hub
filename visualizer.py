@@ -225,7 +225,7 @@ class Visualizer:
             
             # plotly needs wide->stacked traces; x-axis = two-letter country codes only
             x = df_plot["ISO2"].astype(str).str.upper().tolist()
-            components = ["CCoB", "CCyB", "GSII/O-SII", "SyRB", "sSyRB"]
+            components = ["CCoB", "CCyB", "GSII/O-SII", "SyRB"]
             fig = go.Figure()
             colors = {
                 "CCoB": "#2c3e50",
@@ -244,6 +244,17 @@ class Visualizer:
                             marker_color=colors.get(comp),
                         )
                     )
+            # Beside the stack, not in it: it covers only some exposures
+            sectoral = df_plot[df_plot["sSyRB"] > 0]
+            fig.add_trace(
+                go.Scatter(
+                    name="sSyRB",
+                    x=sectoral["ISO2"].astype(str).str.upper().tolist(),
+                    y=sectoral["sSyRB"].tolist(),
+                    mode="markers",
+                    marker=dict(symbol="diamond", size=11, color=colors["sSyRB"], line=dict(color="white", width=1)),
+                )
+            )
             fig.update_layout(
                 barmode="stack",
                 title="Overall Capital Buffer Requirement by Country",

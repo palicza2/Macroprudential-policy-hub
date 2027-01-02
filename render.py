@@ -54,7 +54,7 @@ def render_capital_overall_table(df: pd.DataFrame) -> str:
     if "ISO2" not in df.columns:
         return df.to_html(index=False, classes="display-table", escape=False)
 
-    numeric_cols = [c for c in ["CCoB", "CCyB", "GSII/O-SII", "SyRB", "sSyRB", "TOTAL"] if c in df.columns]
+    numeric_cols = [c for c in ["CCoB", "CCyB", "GSII/O-SII", "SyRB", "TOTAL", "sSyRB"] if c in df.columns]
     rows = []
     for _, row in df.iterrows():
         raw_iso2 = row.get("ISO2", "")
@@ -76,7 +76,9 @@ def render_capital_overall_table(df: pd.DataFrame) -> str:
 
     if not rows:
         return "<p class='no-data'>No Data</p>"
-    header_cells = ["<th>Country</th>"] + [f"<th>{c}</th>" for c in numeric_cols]
+    header_cells = ["<th>Country</th>"] + [
+        f"<th>{'sSyRB (not in the total)' if c == 'sSyRB' else c}</th>" for c in numeric_cols
+    ]
     thead = "<thead><tr>" + "".join(header_cells) + "</tr></thead>"
     tbody = "<tbody>" + "".join(rows) + "</tbody>"
     return f"<table border='1' class='dataframe display-table capital-overall-table'>\n{thead}\n{tbody}\n</table>"
@@ -148,6 +150,7 @@ def render_report(
     all_sii_table_html: str = "",
     osii_by_country: Dict = None,
     ccyb_note: str = "",
+    capital_note: str = "",
     supabase_url: str = "",
     supabase_key: str = "",
     reuse_plots: bool = False,
@@ -223,6 +226,7 @@ def render_report(
         all_sii_table_html=all_sii_table_html,
         osii_by_country_json=osii_by_country_json,
         ccyb_note=ccyb_note,
+        capital_note=capital_note,
         supabase_url=supabase_url,
         supabase_key=supabase_key,
     )

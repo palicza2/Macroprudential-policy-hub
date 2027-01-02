@@ -367,7 +367,8 @@ class ETLPipeline:
                     # Use O-SII rate if available, otherwise G-SII rate
                     # If both are None, set rate to 0.0 (bank exists but no buffer requirement)
                     rate = osii_rate if osii_rate is not None else (gsii_rate if gsii_rate is not None else 0.0)
-                    buffer_type = "O-SII" if osii_rate is not None and osii_rate > 0 else ("G-SII" if gsii_rate is not None and gsii_rate > 0 else "O-SII")
+                    # A bank with neither rate is in the sheet for its systemic risk buffer
+                    buffer_type = "O-SII" if osii_rate else "G-SII" if gsii_rate else None
                     
                     # Include all banks, even if rate is 0 (they might have other buffer requirements or be listed for completeness)
                     if bank_name and current_country:
@@ -381,8 +382,10 @@ class ETLPipeline:
                             'buffer_type': buffer_type,
                             'gsii_rate': gsii_rate,
                             'osii_rate': osii_rate,
+                            'bank_ccyb': percent_cell(row.iloc[4]),
+                            'combined_rate': percent_cell(row.iloc[9]) if len(row) > 9 else None,
                             'date': pd.Timestamp.now(),
-                            'status': 'Active'
+                            'status': 'Active' if buffer_type else 'No SII buffer'
                         })
             
             if not results:
