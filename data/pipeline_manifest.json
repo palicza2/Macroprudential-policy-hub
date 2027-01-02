@@ -1,18 +1,32 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T08:58:04.657115+00:00",
+  "updated_at": "2027-01-02T10:01:49.331796+00:00",
+  "sources": {
+    "ccyb": {
+      "saved_on": "2026-11-10",
+      "fetched_on": "2027-01-02"
+    },
+    "measures": {
+      "saved_on": "2026-06-05",
+      "fetched_on": "2027-01-02"
+    },
+    "capital": {
+      "saved_on": "2026-10-20",
+      "fetched_on": "2027-01-02"
+    }
+  },
   "bronze": {
     "ccyb": "df22921eb56e745f",
     "measures": "79d7d74140746cc3",
     "capital": "9e7ebc0db3970636"
   },
-  "parser": "35682a0591b570d9",
-  "silver": "dbf2f69294a28125",
-  "viz_code": "02e125ad3f587e63",
-  "llm_code": "d096d69ea8a54782",
+  "parser": "352c1b2ca9c0f92f",
+  "silver": "f6bfcdeba3362488",
+  "viz_code": "329253d3456c84c7",
+  "llm_code": "f53dbba3d3084ee8",
   "figures": "8ba0ab8772b1c21c",
-  "supabase_silver": "dbf2f69294a28125",
-  "supabase_code": "a2486a8525cd6783",
+  "supabase_silver": "f6bfcdeba3362488",
+  "supabase_code": "3ac72edb491f0fd5",
   "news_fetched_at": "2027-01-02T00:32:42.805742+00:00",
   "skipped": {
     "etl": false,

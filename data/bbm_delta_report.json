@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T08:56:32.664908+00:00",
+  "generated_at": "2027-01-02T10:00:16.916979+00:00",
   "dti": {
-    "unchanged": 5,
-    "changed": 0,
-    "new": 3,
+    "unchanged": 4,
+    "changed": 1,
+    "new": 2,
     "withdrawn": 0
   },
   "ltv": {
@@ -36,15 +36,38 @@
       "description_excerpt": "Guidelines for banks and mortgage credit institutions to ensure caution in new lending for residential real estate in geographical areas with high price levels and high price increases compared to the rest of the country. The guideline includes 7 best practices including an LTI-rule (loan to gross income) that states: a) If LTI is between 4 and 5 households should have sufficient wealth (including properties but excluding pension schemes) so that net wealth is still positive in case of a decline"
     },
     {
-      "key": "dti:LI:LTI",
+      "key": "dti:IE:LTI",
       "family": "dti",
-      "country": "LI",
+      "country": "IE",
       "measure": "LTI",
-      "kind": "new",
-      "reason": "Present in ESRB, not in gold",
-      "current_hash": "09fdd75df8200c4d",
-      "approved_hash": null,
-      "description_excerpt": "The Financial Market Authority has decided to implement an amortisation requirement based on affordability with affordability being defined as a loan-service-to-income ratio below 33% for new residential real estate loans (RRE) and 37% for existing RRE loans. Loans not meeting these criteria should apply a minimum annual amortisation of 1% until the loan classifies as affordable."
+      "kind": "changed",
+      "reason": "ESRB description changed since gold was last accepted",
+      "current_hash": "dee0456341295c46",
+      "approved_hash": "e5687ce874811ab9",
+      "verdict": {
+        "key": "dti:IE:LTI",
+        "country": "IE",
+        "measure": "LTI",
+        "verdict": "match",
+        "conflicting_fields": [],
+        "evidence_excerpt": "LTI limit for FTBs increased from 3.5 to 4 times income (LTI limit for second and subsequent buyers unchanged at 3.5 times income).",
+        "proposed_patch": {},
+        "reason": "The ESRB description confirms the LTI limit for first-time buyers (FTBs) is 4.0x income, matching the gold row."
+      },
+      "gold_row": {
+        "Country": "IE",
+        "Type": "LTI",
+        "Debt Counted (Numerator)": "Only the requested mortgage amount",
+        "Legal Form": "Binding",
+        "Standard Limit": "3.5x",
+        "Preferential Limit (FTB/Green/Age)": "4.0x (FTB)",
+        "Income Basis": "Gross",
+        "Portfolio Limit": "15% (on total new lending volume)",
+        "Nature of Breach (Hard Cap)": "Fully exceedable; no upper cap",
+        "Exemptions": "Bridging loans; Equity release",
+        "Regulation Link": "Central Bank of Ireland - Mortgage Measures"
+      },
+      "description_excerpt": "Change to existing LTI measures: LTI limit for FTBs increased from 3.5 to 4 times income (LTI limit for second and subsequent buyers unchanged at 3.5 times income).  Proportionate allowances: o The proportion of lending allowed above the limits will now apply at the level of the borrower type (e.g. FTB) rather than the individual limit (e.g. FTB LTI). • 15 per cent of FTB lending can take place above the limits. • 15 per cent of SSB lending can to take place above the limits. • 10 per cent of B"
     },
     {
       "key": "ltv:BG",
@@ -170,6 +193,6 @@
   ],
   "proposals": [],
   "notes": [
-    "Skipped re-extract for unchanged new-country proposals: dti:CZ:DTI, dti:DK:LTI, dti:LI:LTI, ltv:BG, ltv:HR, ltv:CY, ltv:EE, ltv:LV, ltv:LU, ltv:MT, ltv:PL, ltv:PT, ltv:SK, ltv:SI"
+    "Skipped re-extract for unchanged new-country proposals: dti:CZ:DTI, dti:DK:LTI, ltv:BG, ltv:HR, ltv:CY, ltv:EE, ltv:LV, ltv:LU, ltv:MT, ltv:PL, ltv:PT, ltv:SK, ltv:SI"
   ]
 }
