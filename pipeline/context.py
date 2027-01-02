@@ -19,6 +19,7 @@ class PipelineContext:
 
     # --- Data (from DataStage) ---
     data: Dict[str, Any] = field(default_factory=dict)
+    sources: Dict[str, Any] = field(default_factory=dict)  # dates of the ESRB files
 
     # --- Visualization (from VisualizationStage) ---
     plots_inline: Dict[str, str] = field(default_factory=dict)

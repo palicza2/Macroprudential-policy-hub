@@ -22,7 +22,7 @@ class LLMCache:
     Stores responses in JSON files in cache/llm/ directory.
     """
     
-    def __init__(self, cache_dir: Path = None):
+    def __init__(self, cache_dir: Optional[Path] = None):
         """
         Initialize LLM cache.
         

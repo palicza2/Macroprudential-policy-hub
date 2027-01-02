@@ -124,23 +124,6 @@ async function fetchCCyBDecisions(countryIso2 = null, limit = 10) {
 }
 
 /**
- * Fetch latest CCyB snapshot
- * @param {string} countryIso2 - Optional ISO2 country code
- * @returns {Promise<Array>} Array of snapshot records
- */
-async function fetchLatestCCyBSnapshot(countryIso2 = null) {
-    const options = {
-        select: '*',
-    };
-    
-    if (countryIso2) {
-        options.filter = { country_iso2: countryIso2 };
-    }
-    
-    return await fetchFromSupabase('mv_latest_ccyb_snapshot', options);
-}
-
-/**
  * Fetch DTI/LTI rules
  * @param {string} countryIso2 - Optional ISO2 country code
  * @returns {Promise<Array>} Array of DTI/LTI rules
@@ -172,21 +155,6 @@ async function fetchLTVRules(countryIso2 = null) {
     }
     
     return await fetchFromSupabase('ltv_rules', options);
-}
-
-/**
- * Fetch CCyB trend data
- * @param {number} limit - Maximum number of records
- * @returns {Promise<Array>} Array of trend records
- */
-async function fetchCCyBTrend(limit = 30) {
-    const options = {
-        select: '*',
-        order: 'date.desc',
-        limit: limit,
-    };
-    
-    return await fetchFromSupabase('mv_ccyb_diffusion_trend', options);
 }
 
 /**
@@ -393,10 +361,8 @@ window.SupabaseClient = {
     init: initSupabaseClient,
     fetch: fetchFromSupabase,
     fetchCCyBDecisions: fetchCCyBDecisions,
-    fetchLatestCCyBSnapshot: fetchLatestCCyBSnapshot,
     fetchDTILTIRules: fetchDTILTIRules,
     fetchLTVRules: fetchLTVRules,
-    fetchCCyBTrend: fetchCCyBTrend,
     fetchCountryProfile: fetchCountryProfile,
     isEnabled: isSupabaseEnabled,
 };

@@ -3,7 +3,7 @@ LTV validation: fill missing FTB/OOO, SSB/BTL, and other-limit fields.
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from utils.evidence import quote_in_source
 
@@ -17,8 +17,6 @@ def validate_rules_with_ai(
     rules: List[LTVRule],
     items: List[Dict[str, Any]],
     analyzer: Any,
-    use_external_search: bool = False,
-    search_config: Optional[Dict[str, Any]] = None,
 ) -> List[LTVRule]:
     if not rules or not items:
         return rules
@@ -39,7 +37,7 @@ def validate_rules_with_ai(
     descriptions = [str(item.get("description", "")).strip() for item in items[:len(rules)]]
 
     try:
-        validated = analyzer.validate_ltv_rules(rules_dict, descriptions, use_external_search, search_config)
+        validated = analyzer.validate_ltv_rules(rules_dict, descriptions)
         for i, rule in enumerate(rules):
             if i >= len(validated) or not validated[i]:
                 continue
@@ -76,27 +74,3 @@ def validate_rules_with_ai(
     logger.info("   -> Updated %s LTV rules with AI validation", len(rules))
     return rules
 
-
-def validate_complete_table_with_ai(
-    df: Any,
-    analyzer: Any,
-    use_external_search: bool = False,
-    search_config: Optional[Dict[str, Any]] = None,
-) -> Any:
-    if df is None or df.empty:
-        return df
-
-    table_rows = df.to_dict("records")
-    try:
-        validated = analyzer.validate_ltv_table(table_rows, use_external_search, search_config)
-        for i, row in enumerate(table_rows):
-            if i >= len(validated) or not validated[i]:
-                continue
-            val = validated[i]
-            for key, value in val.items():
-                if key in df.columns and value is not None:
-                    df.at[i, key] = value
-    except Exception as exc:
-        logger.error("Error in validate_complete_table_with_ai: %s", exc)
-
-    return df

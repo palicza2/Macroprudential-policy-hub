@@ -4,7 +4,6 @@ Supabase Render Stage Tesztelés
 Ez a script teszteli a Supabase-alapú render stage működését.
 """
 
-import os
 import sys
 from pathlib import Path
 
@@ -51,7 +50,7 @@ def test_render_stage_init():
             NEWS_CONFIG,
             use_supabase=False
         )
-        print(f"OK: RenderStage inicializálva (use_supabase=False)")
+        print("OK: RenderStage inicializálva (use_supabase=False)")
         print(f"   Supabase client: {render_stage_no_supabase.supabase_client}")
         
         # Teszt 2: Supabase-pel (ha engedélyezve van)
@@ -64,7 +63,7 @@ def test_render_stage_init():
                 use_supabase=True,
                 supabase_config=SUPABASE_RENDER_CONFIG
             )
-            print(f"OK: RenderStage inicializálva (use_supabase=True)")
+            print("OK: RenderStage inicializálva (use_supabase=True)")
             print(f"   Supabase client: {'initialized' if render_stage_with_supabase.supabase_client else 'None'}")
         else:
             print("\nTeszt 2: Kihagyva (USE_SUPABASE_FOR_RENDER=false)")

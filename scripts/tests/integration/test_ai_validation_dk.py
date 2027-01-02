@@ -18,9 +18,8 @@ df = build_dti_lti_comparison_df_structured(
     analyzer, 
     validate_with_ai=True, 
     final_validation_with_search=False,
-    search_config=None
 )
 
 dk_row = df[df['Country'] == 'DK']
-print(f"\nDK row:")
+print("\nDK row:")
 print(dk_row[['Country', 'Measure_Code', 'Limit_Standard', 'Legal_Form', 'Income_Basis']].to_string() if not dk_row.empty else "DK not found")

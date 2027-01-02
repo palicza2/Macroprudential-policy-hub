@@ -26,7 +26,7 @@ from bbm import (
 from bbm.dti_lti_builder import build_dti_lti_comparison_df_structured
 
 # Wrapper for backward compatibility
-def build_dti_lti_comparison_df(bbm_full, analyzer, search_config=None):
+def build_dti_lti_comparison_df(bbm_full, analyzer):
     """
     Build DTI/LTI comparison DataFrame (legacy wrapper).
     
@@ -38,13 +38,10 @@ def build_dti_lti_comparison_df(bbm_full, analyzer, search_config=None):
         DeprecationWarning,
         stacklevel=2
     )
-    from config import SEARCH_CONFIG
     return build_dti_lti_comparison_df_structured(
         bbm_full,
         analyzer,
         validate_with_ai=True,
-        final_validation_with_search=False,
-        search_config=search_config or SEARCH_CONFIG
     )
 
 # Export all for backward compatibility

@@ -12,7 +12,6 @@ All functions have been moved to the utils/ package:
 Please update your imports to use the utils package directly.
 """
 
-import warnings
 
 # Import from utils package
 from utils import (

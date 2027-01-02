@@ -4,7 +4,6 @@ Handles final HTML report rendering.
 """
 
 import logging
-import os
 import pandas as pd
 from datetime import datetime
 from pathlib import Path
@@ -32,8 +31,10 @@ def _render_dti_table(bbm_data: Dict[str, Any]) -> str:
         except ImportError:
             pass
     return df_to_html_table(bbm_data.get("dti_lti_compare"), table_type="dti_lti")
+from config import LLM_CONFIG
+from glossary import link_headers
 from reciprocation import render_reciprocation_table1, render_reciprocation_table2
-from ccyb import ccyb_announced_note
+from ccyb import ccyb_announced_note, ccyb_gap_note
 from news import fetch_news, build_news_feed_html, news_facts
 from osii import prepare_osii_by_country, build_osii_table_html, get_osii_countries, build_all_sii_institutions_table_html
 
@@ -380,6 +381,7 @@ class RenderStage:
             template_dir=self.base_dir,
             template_name="report_template.html",
             generation_date=today_str,
+            model_name=LLM_CONFIG["model_name"],
             analyses=analyses,
             plots_inline=plots_inline,
             plot_figs=plot_files_input,
@@ -392,9 +394,11 @@ class RenderStage:
             knowledge_graph_json=knowledge_graph_json,
             osii_countries=osii_countries,
             osii_table_html=osii_table_html,
-            all_sii_table_html=all_sii_table_html,
+            all_sii_table_html=link_headers(all_sii_table_html),
             osii_by_country=osii_by_country,
             ccyb_note=ccyb_announced_note(data.get("ccyb_df")),
+            gap_note=ccyb_gap_note(data.get("ccyb_df")),
+            sources=ctx.sources,
             capital_note=capital_note(capital_overall_df, data.get("osii_df")),
             supabase_url=supabase_url,
             supabase_key=supabase_key,

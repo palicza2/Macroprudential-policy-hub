@@ -7,6 +7,7 @@ import logging
 from typing import Dict, Any
 
 from llm_analysis import LLMAnalyzer
+from config import GROUNDING_REPORT
 from grounding_validator import GroundingValidator
 from ccyb import prepare_ccyb_decisions
 from syrb import prepare_syrb_tables
@@ -18,22 +19,20 @@ logger = logging.getLogger(__name__)
 class AIStage:
     """Processes AI analysis and validation."""
     
-    def __init__(self, llm_config: Dict[str, Any], search_config: Dict[str, Any], run_grounding: bool = False):
+    def __init__(self, llm_config: Dict[str, Any], run_grounding: bool = False):
         """
         Initialize AI stage.
         
         Args:
             llm_config: LLM configuration
-            search_config: Search configuration for grounding
             run_grounding: Whether to run grounded validation
         """
         self.llm_config = llm_config
-        self.search_config = search_config
         self.run_grounding = run_grounding
         self.analyzer = LLMAnalyzer(llm_config)
     
     def _keep_checked(self, before: Dict[str, Any], after: Dict[str, Any]) -> Dict[str, Any]:
-        """The validator rewrites texts and may add numbers from a web search: then the checked text stays."""
+        """The validator rewrites texts and may add numbers: then the checked text stays."""
         kept = dict(after)
         for text_id, source in self.analyzer.guard.sources.items():
             if text_id not in before or after.get(text_id) == before[text_id]:
@@ -75,10 +74,10 @@ class AIStage:
         
         analyses = self.analyzer.run_analysis(analysis_inputs, paths, {})
         
-        # Grounded validation against data, charts, and external sources
+        # Grounded validation against the data and charts
         if self.run_grounding:
             logger.info("3b. Grounded Validation...")
-            validator = GroundingValidator(self.llm_config, self.search_config, self.analyzer._clean_text)
+            validator = GroundingValidator(self.llm_config, GROUNDING_REPORT, self.analyzer._clean_text)
             analyses = self._keep_checked(analyses, validator.run(analyses, analysis_inputs, data))
         
         # Knowledge Graph AI Analysis - TEMPORARILY DISABLED

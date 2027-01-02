@@ -80,7 +80,7 @@ class ChartCommentTests(unittest.TestCase):
     def test_image_without_data_is_not_cached(self):
         analyzer = MagicMock(config={"model_name": "m"}, guard=NumberGuard())
         analyzer._clean_text.side_effect = lambda text, is_global: text
-        with patch.object(llm_runner, "_cache") as cache, patch.object(llm_runner, "StrOutputParser") as parser:
+        with patch.object(llm_runner, "_cache") as cache, patch.object(llm_runner, "StrOutputParser"):
             cache.get.return_value = "old"
             chain = analyzer._get_llm.return_value.__or__.return_value
             chain.invoke.return_value = "new"

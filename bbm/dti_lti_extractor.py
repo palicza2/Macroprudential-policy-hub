@@ -5,9 +5,8 @@ Extracts structured DTI/LTI rules from ESRB descriptions using AI.
 
 import logging
 import re
-from typing import Dict, List, Optional, Any
+from typing import Dict, Optional, Any
 
-import pandas as pd
 
 from .dti_lti_model import (
     DTILTIRule,
@@ -325,7 +324,6 @@ def extract_dti_lti_rule_from_item(
             return None
         
         iso2 = str(item.get("iso2", "")).strip()
-        country_name = str(item.get("country", "")).strip()
         measure_short = str(item.get("measure_short", "")).strip().upper()
         status = str(item.get("status", "")).strip()
         

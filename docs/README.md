@@ -9,11 +9,13 @@ Ez a mappa tartalmazza a projekt összes dokumentációs fájlját.
 
 ## 🗺️ Roadmap és Tervezés
 
-- **[AI_ENHANCEMENT_ROADMAP.md](AI_ENHANCEMENT_ROADMAP.md)** - AI fejlesztési roadmap
+- **[AI_ENHANCEMENT_ROADMAP.md](archive/AI_ENHANCEMENT_ROADMAP.md)** - AI fejlesztési roadmap
 - **[COMPREHENSIVE_ROADMAP.md](COMPREHENSIVE_ROADMAP.md)** - Átfogó fejlesztési roadmap
 - **[DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md)** - Fejlesztési roadmap
 - **[DEVELOPMENT_ROADMAP_V2.md](DEVELOPMENT_ROADMAP_V2.md)** - Fejlesztési roadmap v2
 - **[COUNTRY_PROFILES_PLAN.md](COUNTRY_PROFILES_PLAN.md)** - Country profiles tervezés
+
+- **[MODEL_CHANGE.md](MODEL_CHANGE.md)** - Changing the AI model
 
 ## 🔍 Elemzések és Javaslatok
 

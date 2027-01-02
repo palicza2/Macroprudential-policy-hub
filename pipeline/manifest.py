@@ -42,6 +42,7 @@ LLM_RELATIVE = (
     "llm_tasks.py",
     "llm_runner.py",
     "llm/number_guard.py",
+    "llm/untrusted.py",
     "utils/number_check.py",
     "utils/countries.py",
     "pipeline/serializers/llm_formatter.py",
@@ -184,7 +185,10 @@ class PipelineManifest:
         return sha256_files(self.base_dir, VIZ_RELATIVE)
 
     def llm_fingerprint(self) -> str:
-        return sha256_files(self.base_dir, LLM_RELATIVE)
+        # Another model means new texts, also when no file changed
+        from config import LLM_CONFIG
+        code = sha256_files(self.base_dir, LLM_RELATIVE)
+        return hashlib.sha256(f"{code} {LLM_CONFIG['model_name']}".encode()).hexdigest()[:16]
 
     def supabase_fingerprint(self) -> str:
         return sha256_files(self.base_dir, SUPABASE_RELATIVE)
@@ -340,9 +344,12 @@ class PipelineManifest:
         plan: SkipPlan,
         news_fetched: bool,
         supabase_wrote: bool,
+        sources: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         prev = self.load()
         silver = self.silver_fingerprint()
+        supabase_silver: Optional[str]
+        supabase_code: Optional[str]
         if supabase_wrote:
             supabase_silver, supabase_code = silver, self.supabase_fingerprint()
         else:
@@ -350,6 +357,7 @@ class PipelineManifest:
         out = {
             "version": MANIFEST_VERSION,
             "updated_at": now_iso(),
+            "sources": sources or prev.get("sources") or {},
             "bronze": self.bronze_hashes(),
             "parser": self.parser_fingerprint(),
             "silver": silver,

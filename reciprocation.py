@@ -6,11 +6,11 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from utils import clean_columns, find_header_row
+from utils import clean_columns
 
 logger = logging.getLogger(__name__)
 
@@ -155,6 +155,12 @@ def process_reciprocation_matrix(measures_overview_path: Path) -> Dict[str, Any]
         return result
 
 
+TABLE1_HEADERS = {
+    "reference": "Reference", "activating_country": "Activating country", "type_of_measure": "Type of measure",
+    "basis_union_law": "Basis in EU law", "esrb_recommendation": "ESRB recommendation", "status": "Status",
+}
+
+
 def render_reciprocation_table1(measures_df: pd.DataFrame) -> str:
     """Render Table 1 HTML: measures currently recommended for reciprocation."""
     if measures_df is None or measures_df.empty:
@@ -164,7 +170,7 @@ def render_reciprocation_table1(measures_df: pd.DataFrame) -> str:
     if not cols:
         return "<p class='no-data'>No data.</p>"
     sub = measures_df[cols].copy()
-    sub = sub.fillna("")
+    sub = sub.fillna("").rename(columns=TABLE1_HEADERS)
     return sub.to_html(index=False, classes="display-table reciprocation-table reciprocation-table1", escape=False)
 
 

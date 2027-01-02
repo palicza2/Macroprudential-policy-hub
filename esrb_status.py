@@ -39,6 +39,16 @@ def workbook_date(xl: pd.ExcelFile) -> Optional[pd.Timestamp]:
     return None
 
 
+def as_of_date(cells) -> Optional[pd.Timestamp]:
+    """The date in a title such as "Combined buffer requirements as of 30 June 2026"."""
+    for cell in cells:
+        found = re.search(r"as of\s+(\d{1,2}\s+\w+\s+\d{4})", str(cell), re.I)
+        if found:
+            date = pd.to_datetime(found.group(1), errors="coerce")
+            return None if pd.isna(date) else date
+    return None
+
+
 def settle_status(df: pd.DataFrame, as_of: Optional[pd.Timestamp], today=None) -> pd.DataFrame:
     """Rewrite "Not active" on entries that had not started when the file was written."""
     today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()

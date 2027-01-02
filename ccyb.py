@@ -39,7 +39,30 @@ def ccyb_gap_groups(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
         for name, group in groups
     ) + (f"\nGap not reported: {', '.join(missing)}" if missing else "") + "\nThree lowest gaps: " + "; ".join(
         f"{r.country} {r.credit_gap:.1f}" for r in df.sort_values("credit_gap").head(3).itertuples()
+    ) + (f"\n{note}" if (note := ccyb_gap_note(ccyb_df, today)) else "")
+
+
+def ccyb_gap_note(ccyb_df: Optional[pd.DataFrame], today=None) -> str:
+    """How old the credit gaps are: countries report them with a CCyB decision, so the dates differ."""
+    df = ccyb_in_force(ccyb_df, today)
+    if df.empty or "credit_gap_date" not in df.columns:
+        return ""
+    df = df.dropna(subset=["credit_gap", "credit_gap_date"])
+    if df.empty:
+        return ""
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
+    old = df[df["credit_gap_date"] < today - pd.DateOffset(years=2)].sort_values(["credit_gap_date", "country"])
+    text = (
+        "Countries report the credit gap together with a CCyB decision, so the gaps are of different dates: "
+        f"from {df['credit_gap_date'].min():%B %Y} to {df['credit_gap_date'].max():%B %Y}."
     )
+    if not old.empty:
+        first = old.iloc[0]
+        text += (
+            f" {len(old)} of {len(df)} are more than two years old (grey in the chart); "
+            f"the oldest is that of {first['country']}."
+        )
+    return text
 
 
 def ccyb_changes_text(ccyb_df: Optional[pd.DataFrame], today=None) -> str:

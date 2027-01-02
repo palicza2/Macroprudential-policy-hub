@@ -94,7 +94,6 @@
         <div class="nav-section" data-section="borrower">
             <a href="#bbm-overview-section" class="nav-link sub-nav" data-tab="borrower">Overview</a>
             <a href="#bbm-ltv-section" class="nav-link sub-nav" data-tab="borrower">LTV</a>
-            <a href="#bbm-dsti-section" class="nav-link sub-nav" data-tab="borrower">DSTI</a>
             <a href="#bbm-dti-section" class="nav-link sub-nav" data-tab="borrower">DTI / LTI</a>
         </div>
         <a href="#tab-reciprocation" class="nav-link" data-tab="reciprocation">
@@ -119,6 +118,7 @@
             <div class="card">
                 <div class="ai-box" style="font-size: 1.05rem; background: #f0f7ff; border-color: #3b82f6;">{{ analyses['executive_summary'] | safe }}</div>
             </div>
+            <p class="data-note">Page built on {{ generation_date }}.{% if source_dates %} {{ source_dates }}{% endif %}</p>
         </section>
 
         <section id="tab-news" class="tab-content">
@@ -234,6 +234,7 @@
 
         <div class="card">
              <div class="card-title">Risk Analysis</div>
+             {% if gap_note %}<p class="data-note">{{ gap_note }}</p>{% endif %}
              <div class="grid-2">
                  <div>
                     {% if plot_files.get('risk_plot') %}
@@ -434,12 +435,6 @@
                 <div class="ai-box" style="margin-top:20px">{{ analyses['ltv_analysis'] }}</div>
             </div>
 
-            <h2 id="bbm-dsti-section">DSTI</h2>
-            
-            <div class="card">
-                <div class="card-title">DSTI Measures (Debt Service-to-Income)</div>
-                <div class="empty-state">Content coming soon</div>
-            </div>
 
             <h2 id="bbm-dti-section">DTI / LTI</h2>
             
@@ -534,7 +529,6 @@
                     <div class="measures-tabs">
                         <button class="measure-tab active" data-tab="borrower">Borrower-Based (BBM)</button>
                         <button class="measure-tab" data-tab="capital">Capital-Based</button>
-                        <button class="measure-tab" data-tab="liquidity">Liquidity</button>
                     </div>
                     <div class="measures-tab-content">
                         <div id="active-measures-borrower" class="tab-pane active">
@@ -542,9 +536,6 @@
                         </div>
                         <div id="active-measures-capital" class="tab-pane">
                             <!-- Will be populated by JavaScript -->
-                        </div>
-                        <div id="active-measures-liquidity" class="tab-pane">
-                            <p style="color: #64748b; padding: 20px; text-align: center;">Liquidity measures coming soon.</p>
                         </div>
                     </div>
                 </div>
@@ -558,7 +549,7 @@
                 </div>
                 
                 <!-- Comparison -->
-                <div class="card">
+                <div class="card" id="country-comparison-card">
                     <div class="card-title">📊 Comparison with Peers</div>
                     <div id="country-comparison">
                         <!-- Will be populated by JavaScript -->
@@ -605,7 +596,7 @@
                             </div>
                             <div class="tech-item">
                                 <span class="tech-label">AI/ML</span>
-                                <span class="tech-value">LangChain, Gemini 2.5 Flash Lite</span>
+                                <span class="tech-value">LangChain, {{ model_name }}</span>
                             </div>
                             <div class="tech-item">
                                 <span class="tech-label">Visualization</span>
@@ -649,11 +640,21 @@ flowchart LR
     INST["Institutional data"] --> PROF
     PROF --> G2{Texts complete?}
     G2 --> HTML["index.html and reports"]
-    NEWS["News search"] --> HTML
-    G1 -.->|optional| DB[(Supabase)]
+    NEWS["Official news feeds"] --> HTML
+    G1 -.->|optional| DB[(Database)]
     HTML --> PAGES["GitHub Pages"]
                     </div>
                 </div>
+            </div>
+
+            <div class="card" id="glossary">
+                <div class="card-title">Glossary</div>
+                <dl class="glossary">
+                    {% for term, name, text in glossary %}
+                    <dt>{{ term }}{% if name != term %} <span>{{ name }}</span>{% endif %}</dt>
+                    <dd>{{ text }}</dd>
+                    {% endfor %}
+                </dl>
             </div>
 
             <div class="card">

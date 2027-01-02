@@ -123,7 +123,7 @@ def test_template_variables():
     supabase_url = SUPABASE_RENDER_CONFIG.get("url", "") if SUPABASE_RENDER_CONFIG['enabled'] else ""
     supabase_key = SUPABASE_RENDER_CONFIG.get("anon_key", "") if SUPABASE_RENDER_CONFIG['enabled'] else ""
     
-    print(f"\nTemplate változók:")
+    print("\nTemplate változók:")
     print(f"  supabase_url: {supabase_url[:30] + '...' if supabase_url else 'empty'}")
     print(f"  supabase_key: {'set' if supabase_key else 'empty'}")
     

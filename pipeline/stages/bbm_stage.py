@@ -49,15 +49,12 @@ logger = logging.getLogger(__name__)
 _MAX_NEW_EXTRACT = 8
 
 
-def build_dti_lti_comparison_df(bbm_full: pd.DataFrame, analyzer, search_config=None) -> pd.DataFrame:
+def build_dti_lti_comparison_df(bbm_full: pd.DataFrame, analyzer) -> pd.DataFrame:
     """Wrapper kept for scripts that still import this name."""
-    from config import SEARCH_CONFIG
     return build_dti_lti_comparison_df_structured(
         bbm_full,
         analyzer,
         validate_with_ai=True,
-        final_validation_with_search=False,
-        search_config=search_config or SEARCH_CONFIG,
     )
 
 
@@ -74,7 +71,7 @@ def _unique(seq: List[str]) -> List[str]:
     return list(dict.fromkeys(seq))
 
 
-def _extract_new_dti(bbm_full, analyzer, search_config, countries: List[str]) -> pd.DataFrame:
+def _extract_new_dti(bbm_full, analyzer, countries: List[str]) -> pd.DataFrame:
     subset = _filter_countries(bbm_full, countries)
     if subset.empty:
         return pd.DataFrame()
@@ -83,12 +80,10 @@ def _extract_new_dti(bbm_full, analyzer, search_config, countries: List[str]) ->
         subset,
         analyzer,
         validate_with_ai=bool(analyzer),
-        final_validation_with_search=False,
-        search_config=search_config,
     )
 
 
-def _extract_ltv(bbm_full, analyzer, search_config, countries: Optional[List[str]] = None) -> pd.DataFrame:
+def _extract_ltv(bbm_full, analyzer, countries: Optional[List[str]] = None) -> pd.DataFrame:
     subset = bbm_full if not countries else _filter_countries(bbm_full, countries)
     if subset.empty:
         return pd.DataFrame()
@@ -96,26 +91,21 @@ def _extract_ltv(bbm_full, analyzer, search_config, countries: Optional[List[str
         subset,
         analyzer,
         validate_with_ai=bool(analyzer),
-        final_validation_with_search=False,
-        search_config=search_config,
     )
 
 
 class BBMStage:
     """Processes BBM data: matrix, decisions, gold tables, delta review."""
 
-    def __init__(self, analyzer, search_config=None, supabase_writer: SupabaseWriter = None, paths: GoldPaths = None):
+    def __init__(self, analyzer, supabase_writer: SupabaseWriter = None, paths: GoldPaths = None):
         self.analyzer = analyzer
-        self.search_config = search_config
         self.supabase_writer = supabase_writer or SupabaseWriter()
         self.paths = paths or GoldPaths.from_config()
         self.skip_llm = False
 
     def process(self, bbm_full: pd.DataFrame, skip_llm: bool = False, skip_supabase: bool = False) -> Dict[str, Any]:
-        from config import BBM_GOLD_DELTA_AI, SEARCH_CONFIG
+        from config import BBM_GOLD_DELTA_AI
 
-        if self.search_config is None:
-            self.search_config = SEARCH_CONFIG
 
         empty = {
             "active_bbm": pd.DataFrame(),
@@ -156,7 +146,7 @@ class BBMStage:
         if (ltv_gold is None or ltv_gold.empty) and ltv_esrb:
             logger.info("   -> No LTV gold CSV; extracting once to bootstrap data/ltv_gold.csv")
             try:
-                boot = _extract_ltv(bbm_full, self.analyzer, self.search_config)
+                boot = _extract_ltv(bbm_full, self.analyzer)
                 if boot is not None and not boot.empty:
                     save_ltv_gold(boot, self.paths)
                     ltv_table = boot
@@ -217,7 +207,7 @@ class BBMStage:
         if new_dti_countries:
             try:
                 extracted = _extract_new_dti(
-                    bbm_full, self.analyzer, self.search_config, new_dti_countries
+                    bbm_full, self.analyzer, new_dti_countries
                 )
                 if extracted is not None and not extracted.empty:
                     proposals.append({
@@ -237,7 +227,7 @@ class BBMStage:
         if new_ltv_countries and ltv_gold is not None and not ltv_gold.empty:
             try:
                 extracted = _extract_ltv(
-                    bbm_full, self.analyzer, self.search_config, new_ltv_countries
+                    bbm_full, self.analyzer, new_ltv_countries
                 )
                 if extracted is not None and not extracted.empty:
                     proposals.append({

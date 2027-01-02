@@ -15,7 +15,6 @@ from esrb_status import (
     CRD_V, NOT_STARTED, apply_overview, has_started, overview_syrb, parse_rate, rate_label, retire_replaced, settle_status,
 )
 from etl import classify_syrb_exposure
-from supabase_migration.transformers import transform_syrb_data
 from syrb import start_dates, syrb_changes_text, syrb_current_status, syrb_in_force
 
 WRITTEN, TODAY = pd.Timestamp("2026-06-05"), pd.Timestamp("2026-12-28")

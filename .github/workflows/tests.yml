@@ -26,3 +26,13 @@ jobs:
           -v "${{ github.workspace }}:/app" \
           macroprudential-hub:latest \
           python -m unittest discover -s scripts/tests
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+    # Rules: ruff.toml and mypy.ini. Versions as in .pre-commit-config.yaml.
+    - name: Install ruff and mypy
+      run: pipx install ruff==0.17.8 && pipx install mypy==2.5.0
+    - run: ruff check --output-format github .
+    - run: mypy

@@ -5,11 +5,15 @@ Safe file downloading with hash-before-replace so identical bytes are not overwr
 from __future__ import annotations
 
 import hashlib
+import logging
 import shutil
 from pathlib import Path
 from typing import Optional
 
 import requests
+from openpyxl import load_workbook
+
+logger = logging.getLogger(__name__)
 
 
 def _sha256_file(path: Path) -> Optional[str]:
@@ -41,7 +45,7 @@ def download_file_safely(url, target_path) -> bool:
     Download a file safely. Identical content is not written (hash-before-replace).
 
     Returns:
-        True if a usable file exists at target_path after the call.
+        True if the file was fetched. False if the download failed: an older copy may still be at target_path.
     """
     target_path = Path(target_path)
     print(f"  Downloading: {target_path.name}...")
@@ -53,13 +57,25 @@ def download_file_safely(url, target_path) -> bool:
         with open(temp_path, "wb") as f:
             f.write(r.content)
         if temp_path.stat().st_size < 1000:
-            raise ValueError("Túl kicsi fájl")
+            raise ValueError("file is too small")
         changed = replace_if_changed(temp_path, target_path)
         if not changed:
             print(f"  Unchanged (hash match): {target_path.name}")
         return True
     except Exception as e:
-        print(f"  Download error ({e}). Using existing file.")
+        logger.warning("Download of %s failed: %s", target_path.name, e)
         if temp_path.exists():
             temp_path.unlink()
-        return target_path.exists()
+        return False
+
+
+def workbook_saved_on(path) -> Optional[str]:
+    """The day the source last saved an Excel file (YYYY-MM-DD), from the file itself. None if it cannot be read."""
+    try:
+        workbook = load_workbook(path, read_only=True)
+        saved = workbook.properties.modified
+        workbook.close()
+        return saved.date().isoformat() if saved else None
+    except Exception as e:
+        logger.warning("No date in %s: %s", Path(path).name, e)
+        return None

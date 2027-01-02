@@ -16,7 +16,7 @@ from ccyb import ccyb_announced_note, ccyb_changes_text, ccyb_gap_groups, ccyb_l
 from country_profiles.data_aggregators import get_current_status, get_recent_changes
 from country_profiles.profile_mapper import profile_from_supabase_rows
 from llm_analysis import osii_by_country_table
-from llm_tasks import NO_DATA, LLMTask, build_chart_tasks, build_osii_analysis_task
+from llm_tasks import NO_DATA, LLMTask, build_osii_analysis_task
 from news import news_facts
 from pipeline.serializers.llm_formatter import format_profile_for_llm
 from syrb import syrb_changes_text

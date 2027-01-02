@@ -112,6 +112,16 @@ class IndependentTableTests(SourceData):
         self.assertEqual(results, {"ltv": 1})
         self.assertEqual(writer.report()["failed"], {"dti_lti_rules": "too wide"})
 
+    def test_database_offline_ends_quickly_and_is_reported(self):
+        tables = ("countries", "ccyb_decisions", "syrb_measures", "bbm_measures", "osii_banks")
+        client = FakeClient(dict.fromkeys(tables, httpx.ConnectTimeout("no answer")))
+        calls, store = [], client._store
+        client._store = lambda name, *a: calls.append(name) or store(name, *a)
+        writer = writer_with(client)
+        self.assertEqual(writer.write_etl_data(**self.tables), {})
+        self.assertEqual(set(writer.failed), set(tables))
+        self.assertEqual(len(calls), 1)
+
     def test_source_without_usable_rows_is_a_failure(self):
         writer = writer_with(FakeClient())
         with patch.object(supabase_writer, "transform_osii_data", return_value=[]):
@@ -151,7 +161,7 @@ class RunReportTests(SourceData):
         writer = writer_with(FakeClient({"syrb_measures": api_error("value too long")}))
         writer.write_etl_data(**self.tables)
         report = self.report_of(writer)
-        self.assertEqual(set(report), {"generated_at", "database"})
+        self.assertEqual(set(report), {"generated_at", "sources", "database"})
         pd.Timestamp(report["generated_at"])
         self.assertEqual(set(report["database"]), {"enabled", "written", "failed"})
         self.assertIs(report["database"]["enabled"], True)

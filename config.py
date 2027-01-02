@@ -39,53 +39,17 @@ FILES = {
 
 # --- LLM ---
 LLM_CONFIG = {
-    "model_name": "gemini-2.5-flash-lite",
+    # GEMINI_MODEL tries another model without a code change; docs/MODEL_CHANGE.md lists what to check first
+    "model_name": os.getenv("GEMINI_MODEL", "").strip() or "gemini-2.5-flash-lite",
     "max_output_tokens": 2000,
     "api_key_env": "GOOGLE_API_KEY",
 }
 
-# --- Google Search (Grounded Validation) ---
-SEARCH_CONFIG = {
-    "enabled": True,
-    "search_enabled_env": "SEARCH_ENABLED",
-    "api_key_env": "CUSTOM_SEARCH_API_KEY",
-    "cse_id_env": "GOOGLE_CSE_ID",
-    "allowed_domains_env": "SEARCH_ALLOWED_DOMAINS",
-    "max_results": 5,
-    "report_path": str(DATA_DIR / "validation_report.json"),
-    "allowed_domains": [
-        "ecb.europa.eu",
-        "esrb.europa.eu",
-        "bankofgreece.gr",
-        "banque-france.fr",
-        "bde.es",
-        "bundesbank.de",
-        "bankofitaly.it",
-        "oesterreichische-nationalbank.at",
-        "nbp.pl",
-        "nbs.sk",
-        "mnb.hu",
-        "centralbank.ie",
-        "bank.lv",
-        "bankofestonia.ee",
-        "bankoflithuania.lt",
-        "bsi.si",
-        "bportugal.pt",
-        "bnr.ro",
-        "cnb.cz",
-        "dnb.nl",
-        "fi.se",
-        "fma.gv.at",
-        "finanssivalvonta.fi",
-        "fma.li",
-        "norges-bank.no",
-        "riksbank.se",
-        "snb.ch",
-    ],
-}
+# --- Claim check (RUN_GROUNDING) ---
+GROUNDING_REPORT = str(DATA_DIR / "validation_report.json")
 
 # --- News / External Updates ---
-# Official RSS feeds. Google ends its Custom Search service on 1 January 2027.
+# Official RSS feeds
 NEWS_CONFIG = {
     "months_back": 6,
     "max_core": 14,   # Items on macroprudential policy
@@ -129,6 +93,9 @@ BBM_GOLD_DELTA_AI = os.getenv("BBM_GOLD_DELTA_AI", "true").strip().lower() in (
 # Skip bronze/silver/LLM when hashes match. FORCE_REBUILD=true disables all skips.
 FORCE_REBUILD = os.getenv("FORCE_REBUILD", "").strip().lower() in ("1", "true", "yes", "on")
 NEWS_TTL_DAYS = int(os.getenv("NEWS_TTL_DAYS", "1"))
+
+# A build stops if an ESRB file could not be downloaded for this long (builds run weekly)
+SOURCE_MAX_DAYS = int(os.getenv("SOURCE_MAX_DAYS", "21"))
 
 # --- Supabase Configuration (for Render Stage) ---
 SUPABASE_RENDER_CONFIG = {

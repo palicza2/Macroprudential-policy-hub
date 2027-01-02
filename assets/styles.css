@@ -2248,3 +2248,10 @@ h2::before {
     color: #64748b;
     font-size: 0.9rem;
 }
+
+a.term { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+
+.glossary { margin: 0; }
+.glossary dt { font-weight: 700; margin-top: 12px; }
+.glossary dt span { font-weight: 400; color: var(--text-muted); }
+.glossary dd { margin: 2px 0 0; }

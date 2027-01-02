@@ -15,7 +15,7 @@ from pathlib import Path
 
 import httpx
 from postgrest.exceptions import APIError
-from supabase import create_client, Client
+from supabase import create_client
 
 from country_profiles.profile_mapper import RETIRED_AI_FIELDS
 
@@ -24,7 +24,6 @@ logger = logging.getLogger(__name__)
 # Import from archived supabase_migration (still in use)
 # TODO: Refactor to remove dependency on archived module
 import sys
-from pathlib import Path
 _base_dir = Path(__file__).parent.parent.parent
 _archive_dir = _base_dir / "archive"
 if _archive_dir.exists():
@@ -83,6 +82,7 @@ def _sanitize_for_json(obj: Any) -> Any:
 
 _SECRET_ENV = ("SUPABASE_SERVICE_KEY", "SUPABASE_KEY", "SUPABASE_DB_PASSWORD")
 _SECRET_TEXT = re.compile(r"\b\w+://\S+|\beyJ[\w.-]+|\bsb_(?:secret|publishable)_[\w-]+")
+_PAGE = 1000  # the most rows the database returns at once
 _NO_MATCHING_KEY = "42P10"  # Postgres: no unique constraint matches the ON CONFLICT columns
 
 
@@ -113,6 +113,7 @@ class SupabaseWriter:
         self.requested = bool(enabled)
         self.written: Dict[str, int] = {}
         self.failed: Dict[str, str] = {}
+        self.offline = False
         
         if self.enabled:
             try:
@@ -150,10 +151,14 @@ class SupabaseWriter:
         """Run one table's write. An error is recorded and does not stop the other tables or the pipeline."""
         logger.info("Writing %s to Supabase...", table)
         try:
+            if self.offline:
+                raise RuntimeError("database cannot be reached")
             count = write()
             if not count:
                 raise RuntimeError("no usable rows in the source data")
         except Exception as e:
+            # A paused project: do not wait for a timeout per table
+            self.offline = self.offline or isinstance(e, httpx.TransportError)
             self.failed[table] = short_error(e)
             logger.error("Error writing %s to Supabase: %s", table, self.failed[table])
             return None
@@ -166,6 +171,30 @@ class SupabaseWriter:
             return 0
         response = self.client.table(table).upsert(_sanitize_for_json(records), **options).execute()
         return len(response.data) if response.data else len(records)
+
+    def _sync(self, table: str, records: List[Dict[str, Any]], key: List[str]) -> int:
+        """Upsert `records`, then delete the rows whose key is no longer among them (removed or moved at the source)."""
+        count = self._upsert(table, records, on_conflict=",".join(key))
+        if not count:
+            return 0
+
+        def key_of(row):
+            return tuple(None if row.get(k) is None or pd.isna(row[k]) else str(row[k]) for k in key)
+
+        current = {key_of(r) for r in records}
+        stale, start = [], 0
+        while True:
+            page = self.client.table(table).select(",".join(["id", *key])).order("id").range(
+                start, start + _PAGE - 1).execute().data
+            stale += [row["id"] for row in page if key_of(row) not in current]
+            if len(page) < _PAGE:
+                break
+            start += _PAGE
+        for i in range(0, len(stale), 100):
+            self.client.table(table).delete().in_("id", stale[i:i + 100]).execute()
+        if stale:
+            logger.info("  -> %s rows removed from %s: not in the source any more", len(stale), table)
+        return count
 
     def _upsert_ccyb(self, records: List[Dict[str, Any]]) -> int:
         """
@@ -185,7 +214,7 @@ class SupabaseWriter:
         if conflicts:
             logger.warning("%s CCyB rows share country, start and decision date but differ; the last one is kept", conflicts)
         try:
-            return self._upsert("ccyb_decisions", unique.to_dict("records"), on_conflict=",".join(key))
+            return self._sync("ccyb_decisions", unique.to_dict("records"), key)
         except APIError as e:
             if e.code != _NO_MATCHING_KEY:
                 raise
@@ -193,7 +222,7 @@ class SupabaseWriter:
         decided = unique["decision_date"].where(unique["decision_date"].notna(), unique["effective_date"])
         latest = unique.assign(_decided=decided).sort_values("_decided", kind="stable")
         latest = latest.drop_duplicates(subset=key[:2], keep="last").drop(columns="_decided")
-        return self._upsert("ccyb_decisions", latest.to_dict("records"), on_conflict=",".join(key[:2]))
+        return self._sync("ccyb_decisions", latest.to_dict("records"), key[:2])
 
     def _replace_rows(self, table: str, records: List[Dict[str, Any]]) -> int:
         """
@@ -269,16 +298,16 @@ class SupabaseWriter:
         if not self.is_enabled():
             return {}
         
-        def upsert_unique(table, records, key):
+        def sync_unique(table, records, key):
             unique = pd.DataFrame(records).drop_duplicates(subset=key) if records else pd.DataFrame()
-            return self._upsert(table, unique.to_dict("records"), on_conflict=",".join(key))
+            return self._sync(table, unique.to_dict("records"), key)
 
         writes = {}
         if dti_lti_df is not None and not dti_lti_df.empty:
-            writes["dti_lti"] = ("dti_lti_rules", lambda: upsert_unique(
+            writes["dti_lti"] = ("dti_lti_rules", lambda: sync_unique(
                 "dti_lti_rules", transform_dti_lti_data(dti_lti_df), ["country_iso2", "measure_code"]))
         if ltv_df is not None and not ltv_df.empty:
-            writes["ltv"] = ("ltv_rules", lambda: upsert_unique(
+            writes["ltv"] = ("ltv_rules", lambda: sync_unique(
                 "ltv_rules", transform_ltv_data(ltv_df), ["country_iso2"]))
         return self._write_all(writes)
 

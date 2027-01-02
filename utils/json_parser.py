@@ -60,7 +60,7 @@ def safe_json_loads(text: str, fallback: Optional[Any] = None) -> Optional[Any]:
     return fallback
 
 
-def safe_json_loads_list(text: str, default: list = None) -> list:
+def safe_json_loads_list(text: str, default: Optional[list] = None) -> list:
     """
     Safely parse JSON array from text, with default empty list.
     
@@ -80,7 +80,7 @@ def safe_json_loads_list(text: str, default: list = None) -> list:
     return default
 
 
-def safe_json_loads_dict(text: str, default: dict = None) -> dict:
+def safe_json_loads_dict(text: str, default: Optional[dict] = None) -> dict:
     """
     Safely parse JSON object from text, with default empty dict.
     
