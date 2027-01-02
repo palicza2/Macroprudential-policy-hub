@@ -1,0 +1,18 @@
+# Runs the same checks as the lint job before each commit. Set up once with: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: ruff check
+        language: python
+        additional_dependencies: [ruff==0.17.8]
+        types: [python]
+        exclude: ^(archive|notebooks)/
+      - id: mypy
+        name: mypy
+        entry: mypy
+        language: python
+        additional_dependencies: [mypy==2.5.0]
+        pass_filenames: false
+        files: \.py$

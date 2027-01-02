@@ -51,9 +51,7 @@ Off unless `RUN_GROUNDING` is `1`/`true`/`yes`/`on`.
 
 Fixed graph (not an agent): extract claims → verify vs tables/charts → optional Google CSE on **allowed domains** → revise text. Writes `data/validation_report.json` (gitignored).
 
-Search: `SEARCH_CONFIG` / `CUSTOM_SEARCH_API_KEY` + `GOOGLE_CSE_ID`. Citations look like `(Source: URL)`.
-
-Prefer **cheap numeric checks** against parquet over enabling search-based grounding by default.
+Prefer **cheap numeric checks** against parquet over enabling the claim check by default.
 
 ## Extraction vs narrative
 

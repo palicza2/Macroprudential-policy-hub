@@ -42,9 +42,11 @@
 - `SUPABASE_API_TEST_RESULTS.md` - API teszt eredmények
 - `PROJECT_REVIEW_AND_RECOMMENDATIONS.md` - Projekt áttekintés
 - `AI_IMPLEMENTATION_IMPROVEMENTS.md` - AI implementáció javítások
-- `AI_ENHANCEMENT_ROADMAP.md` - AI fejlesztési roadmap
 
 ### `archive/` - Elavult Dokumentáció
+- `AI_ENHANCEMENT_ROADMAP.md` - AI fejlesztési roadmap (elavult)
+- `REFACTORING_PLAN.md` - Refaktorálási terv (elavult)
+- `REFACTORING_SUMMARY.md` - Refaktorálási összefoglaló (elavult)
 - `CONSOLIDATED_ROADMAP_2024.md` - 2024 roadmap (elavult)
 - `CONSOLIDATED_ROADMAP_2026.md` - 2026 roadmap (elavult)
 - `DEVELOPMENT_ROADMAP.md` - Fejlesztési roadmap (elavult)
@@ -57,6 +59,4 @@
 
 ### Gyökér Fájlok
 - `README.md` - Fő dokumentáció
-- `REFACTORING_PLAN.md` - Refaktorálási terv (aktív)
-- `REFACTORING_SUMMARY.md` - Refaktorálási összefoglaló (aktív)
 - `ORGANIZATION.md` - Ez a fájl

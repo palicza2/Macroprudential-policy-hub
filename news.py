@@ -13,6 +13,8 @@ from xml.etree import ElementTree
 import pandas as pd
 import requests
 
+from llm.untrusted import speaks_to_a_model
+
 logger = logging.getLogger(__name__)
 
 NEWS_COLUMNS = ("TITLE", "LINK", "DATE", "SUMMARY", "PUBLISHER", "SOURCE", "DATE_SOURCE", "RETRIEVED")
@@ -159,7 +161,8 @@ def fetch_news(
     if earlier is not None and not earlier.empty and "PUBLISHER" in earlier.columns:
         rows = earlier[[*NEWS_COLUMNS]].to_dict("records") + rows
 
-    kept, seen = [], set()
+    kept: List[Dict[str, str]] = []
+    seen: set = set()
     for row in rows:
         row["RELEVANCE"] = news_relevance(row["TITLE"], row["SUMMARY"])
         # The same text is often listed in two feeds of one authority
@@ -244,6 +247,8 @@ def news_facts(news_df: pd.DataFrame, max_items: int = 6) -> str:
         return ""
     if "RELEVANCE" in news_df.columns and (news_df["RELEVANCE"] == "core").any():
         news_df = news_df[news_df["RELEVANCE"] == "core"]
+    # A text with instructions for an AI model never reaches the prompt
+    news_df = news_df[~(news_df["TITLE"].astype(str) + " " + news_df.get("SUMMARY", pd.Series("", index=news_df.index)).fillna("").astype(str)).map(speaks_to_a_model)]
     lines = []
     for _, row in news_df.head(max_items).iterrows():
         text = str(row.get("SUMMARY") or "")

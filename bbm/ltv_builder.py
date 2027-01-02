@@ -4,14 +4,13 @@ Builds structured comparison table using new data model.
 """
 
 import logging
-from pathlib import Path
-from typing import List, Optional, Dict, Any
+from typing import List
 
 import pandas as pd
 
 from .ltv_model import LTVRule, rules_to_dataframe, create_ltv_schema
 from .ltv_extractor import extract_ltv_rule_from_item
-from .ltv_validator import validate_rules_with_ai, validate_complete_table_with_ai
+from .ltv_validator import validate_rules_with_ai
 
 logger = logging.getLogger(__name__)
 
@@ -59,9 +58,7 @@ def build_ltv_items(bbm_full: pd.DataFrame) -> list[dict]:
 def build_ltv_comparison_df_structured(
     bbm_full: pd.DataFrame,
     analyzer,
-    validate_with_ai: bool = True,
-    final_validation_with_search: bool = True,
-    search_config: Optional[Dict[str, Any]] = None
+    validate_with_ai: bool = True
 ) -> pd.DataFrame:
     """
     Build structured LTV comparison DataFrame using new data model.
@@ -70,8 +67,6 @@ def build_ltv_comparison_df_structured(
         bbm_full: Full BBM dataframe
         analyzer: LLMAnalyzer instance
         validate_with_ai: Whether to validate extracted rules with AI
-        final_validation_with_search: Whether to perform final validation with external search
-        search_config: Optional search configuration
         
     Returns:
         DataFrame with structured LTV rules
@@ -103,7 +98,7 @@ def build_ltv_comparison_df_structured(
     
     # Validate with AI (fill missing data)
     if validate_with_ai and analyzer:
-        rules = validate_rules_with_ai(rules, rule_items, analyzer, False, search_config)
+        rules = validate_rules_with_ai(rules, rule_items, analyzer)
     
     # Convert to DataFrame
     df = rules_to_dataframe(rules)
@@ -119,10 +114,6 @@ def build_ltv_comparison_df_structured(
         if removed > 0:
             logger.info(f"   -> After deduplication: {len(df)} rows (removed {removed} duplicates)")
     
-    # Final validation with external search (optional)
-    if final_validation_with_search and analyzer and search_config:
-        logger.info("   -> Final validation with external search...")
-        df = validate_complete_table_with_ai(df, analyzer, True, search_config)
     
     logger.info(f"   -> LTV DataFrame shape: {df.shape}")
     logger.info(f"   -> LTV Countries: {sorted(df['Country'].unique().tolist()) if not df.empty and 'Country' in df.columns else []}")

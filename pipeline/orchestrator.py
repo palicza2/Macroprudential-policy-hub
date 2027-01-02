@@ -9,14 +9,14 @@ import os
 
 from config import (
     BASE_DIR, DATA_DIR, URLS, FIGURES_DIR, REPORTS_DIR,
-    LLM_CONFIG, SEARCH_CONFIG, NEWS_CONFIG, SUPABASE_RENDER_CONFIG,
-    FORCE_REBUILD, NEWS_TTL_DAYS,
+    LLM_CONFIG, NEWS_CONFIG, SUPABASE_RENDER_CONFIG,
+    FORCE_REBUILD, NEWS_TTL_DAYS, SOURCE_MAX_DAYS,
 )
 from utils import ensure_dirs
 
 from pipeline.context import PipelineContext
 from pipeline.manifest import PipelineManifest, now_iso, save_json
-from pipeline.quality_gate import QualityGateError, check_ai_numbers, check_analyses, check_tables
+from pipeline.quality_gate import QualityGateError, check_ai_numbers, check_analyses, check_sources, check_tables
 from syrb import syrb_in_force
 from pipeline.stages import (
     DataStage,
@@ -35,6 +35,7 @@ RUN_REPORT_PATH = DATA_DIR / "run_report.json"
 class PipelineOrchestrator:
     """Orchestrates the entire pipeline using stage-based architecture."""
 
+    sources = {}
     number_guard = None  # set once the AI stage starts
 
     def __init__(self):
@@ -68,7 +69,7 @@ class PipelineOrchestrator:
         The build reads `database` after publishing, so a failed write is not missed. `stopped` is there only
         if a quality check ended the run; then nothing was published.
         """
-        report = {"generated_at": now_iso(), "database": self.supabase_writer.report()}
+        report = {"generated_at": now_iso(), "sources": self.sources, "database": self.supabase_writer.report()}
         if self.number_guard is not None:
             report["ai_numbers"] = self.number_guard.report()
         if stopped:
@@ -94,6 +95,9 @@ class PipelineOrchestrator:
         ctx = PipelineContext()
 
         etl = self.data_stage.download_bronze()
+        self.sources = etl.sources
+        ctx.sources = self.sources = check_sources(
+            etl.sources, self.manifest.load().get("sources") or {}, SOURCE_MAX_DAYS)
         plan = self.manifest.plan(force=force, news_ttl_days=NEWS_TTL_DAYS)
 
         ctx.data = self.data_stage.process(skip=plan, etl=etl)
@@ -122,12 +126,11 @@ class PipelineOrchestrator:
             self.visualization_stage.process(ctx.data, skip=plan.viz)
         )
 
-        ai_stage = AIStage(LLM_CONFIG, SEARCH_CONFIG, run_grounding)
+        ai_stage = AIStage(LLM_CONFIG, run_grounding)
         self.number_guard = ai_stage.analyzer.guard
         self.render_stage.analyzer = ai_stage.analyzer
         bbm_stage = BBMStage(
             ai_stage.analyzer,
-            search_config=SEARCH_CONFIG,
             supabase_writer=self.supabase_writer,
         )
         ctx.bbm_data = bbm_stage.process(
@@ -214,6 +217,7 @@ class PipelineOrchestrator:
             plan=plan,
             news_fetched=ctx.news_fetched,
             supabase_wrote=supabase_wrote,
+            sources=self.sources,
         )
         self.write_run_report()
         logger.info("DONE: index.html")

@@ -14,7 +14,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from utils.countries import NAMES, find_countries
 
@@ -101,7 +101,7 @@ _CLAUSES = re.compile(r";\s+|(?<=[.!?])\s+(?=[A-Z0-9(\"'])|\n+")
 @dataclass(frozen=True)
 class Number:
     kind: str  # date, percent, points, count, countries, law, code, ordinal, derived, plain, or year/month/week/day
-    value: object
+    value: Any
     raw: str
     start: int
     end: int
@@ -264,7 +264,7 @@ def _codes(text) -> set:
 
 
 def _read_source(source: str) -> List[_Unit]:
-    units, header, table_row = [], None, False
+    units, header = [], None
     # A line break inside a table cell continues the row
     lines: List[str] = []
     for line in _normalize(source).split("\n"):
@@ -326,7 +326,7 @@ def _matches(claim: Number, given: Number, negative: bool) -> bool:
 
 def _country_groups(clause: str) -> list:
     """Countries written as one list ("Greece and Spain") as (codes, start, end)."""
-    groups = []
+    groups: list = []
     for code, start, end in find_countries(clause):
         if groups and re.fullmatch(r"(?:\s|,|&|\band\b|\bor\b|\bboth\b|\bthe\b)*", clause[groups[-1][2]:start]):
             groups[-1] = (groups[-1][0] | {code}, groups[-1][1], end)

@@ -22,6 +22,8 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    # Keys kept in this environment can be read by this job only, and only from the branches it allows
+    environment: build
     outputs:
       failed_tables: ${{ steps.database.outputs.failed_tables }}
 
@@ -35,9 +37,7 @@ jobs:
     - name: Run pipeline
       env:
         GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-        CUSTOM_SEARCH_API_KEY: ${{ secrets.CUSTOM_SEARCH_API_KEY }}
-        GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
-        SEARCH_ENABLED: ${{ secrets.SEARCH_ENABLED }}
+        GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}  # empty: the model in config.py
         SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
         SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -47,9 +47,7 @@ jobs:
       run: |
         docker run --rm \
           -e GOOGLE_API_KEY \
-          -e CUSTOM_SEARCH_API_KEY \
-          -e GOOGLE_CSE_ID \
-          -e SEARCH_ENABLED \
+          -e GEMINI_MODEL \
           -e SUPABASE_URL \
           -e SUPABASE_KEY \
           -e SUPABASE_SERVICE_KEY \

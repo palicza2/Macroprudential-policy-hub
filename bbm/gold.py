@@ -603,7 +603,7 @@ def summarize_report(
     for item in all_items:
         if item.kind in {KIND_UNCHANGED}:
             continue
-        payload = {
+        payload: Dict[str, Any] = {
             "key": item.key,
             "family": item.family,
             "country": item.country,

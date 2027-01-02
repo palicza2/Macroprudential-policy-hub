@@ -273,6 +273,7 @@ def get_active_measures(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str
                     'date': latest.get('date'),
                     'justification': latest.get('justification', ''),
                     'credit_gap': float(latest.get('credit_gap', 0)) if pd.notna(latest.get('credit_gap')) else None,
+                    'credit_gap_date': f"{latest['credit_gap_date']:%Y-%m-%d}" if pd.notna(latest.get('credit_gap_date')) else None,
                 }
     
     # SyRB részletek - General és Sectoral (sSyRB) együtt
@@ -363,20 +364,16 @@ def get_comparison(country: str, data: Dict[str, pd.DataFrame]) -> Dict[str, Any
     # Similar countries (hasonló tőkepuffer szinttel)
     capital_df = data.get('capital_overall_df')
     if capital_df is not None and not capital_df.empty:
-        country_col = 'COUNTRY' if 'COUNTRY' in capital_df.columns else 'country'
-        if country_col in capital_df.columns:
-            country_total = capital_df[capital_df[country_col] == country]
-            if not country_total.empty:
-                country_total_val = float(country_total.iloc[0].get('Total', 0)) if pd.notna(country_total.iloc[0].get('Total')) else 0.0
-                
-                # Hasonló országok (±0.5% tűrés)
-                similar = capital_df[
-                    (capital_df['Total'].apply(lambda x: abs(float(x) - country_total_val) if pd.notna(x) else 999) <= 0.5) &
-                    (capital_df[country_col] != country)
-                ].head(5)
-                
-                if not similar.empty:
-                    comparison['similar_countries'] = similar[[country_col, 'Total']].to_dict('records')
+        names = pd.concat([data[k][['iso2', 'country']] for k in ('ccyb_df', 'syrb_df', 'bbm_df') if data.get(k) is not None and not data[k].empty])
+        names = names.dropna().drop_duplicates('iso2').set_index('iso2')['country']
+        totals = capital_df.assign(country=capital_df['ISO2'].map(names)).dropna(subset=['country', 'TOTAL'])
+        own = totals.loc[totals['country'] == country, 'TOTAL']
+        if not own.empty:
+            distance = (totals['TOTAL'] - own.iloc[0]).abs()
+            similar = totals[(distance <= 0.5) & (totals['country'] != country)].assign(distance=distance)
+            similar = similar.sort_values(['distance', 'country']).head(5)
+            comparison['total'] = float(own.iloc[0])
+            comparison['similar_countries'] = similar[['country', 'TOTAL']].rename(columns={'TOTAL': 'total'}).to_dict('records')
     
     return comparison
 

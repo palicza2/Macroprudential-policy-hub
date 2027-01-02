@@ -1,0 +1,9 @@
+# Real mistakes only: unused or undefined names, broken syntax. Style is left alone.
+target-version = "py311"
+extend-exclude = ["archive", "notebooks"]
+
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+"bbm.py" = ["F401"]  # passes names on for older imports

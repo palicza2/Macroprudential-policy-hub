@@ -4,7 +4,6 @@ Uses stage-based architecture via PipelineOrchestrator.
 """
 
 import logging
-import os
 
 from pipeline.orchestrator import main as orchestrator_main
 

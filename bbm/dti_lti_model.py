@@ -3,7 +3,7 @@ DTI/LTI Data Model.
 Structured data model for Debt-to-Income and Loan-to-Income measures.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 from typing import Optional, Union, List
 import pandas as pd
@@ -190,7 +190,7 @@ def dataframe_to_rules(df: pd.DataFrame) -> list[DTILTIRule]:
         try:
             rule = DTILTIRule.from_dict(row.to_dict())
             rules.append(rule)
-        except Exception as e:
+        except Exception:
             # Skip invalid rows
             continue
     return rules

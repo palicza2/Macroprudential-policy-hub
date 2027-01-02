@@ -306,7 +306,7 @@ def build_knowledge_graph_data(
                             'from': measure1['id'],
                             'to': measure2['id'],
                             'label': 'COEXISTS',
-                            'title': f'Coexists in same country',
+                            'title': 'Coexists in same country',
                             'color': {'color': '#f59e0b'},
                             'dashes': [2, 2],
                             'width': 1.5,
@@ -383,7 +383,6 @@ def build_knowledge_graph_data(
                         for existing_node in nodes:
                             if existing_node.get('group') == 'bank' and existing_node.get('id') != bank_id:
                                 existing_rate = existing_node.get('rate', 0)
-                                existing_country = existing_node.get('bank_name', '')  # We need to track country for banks
                                 # Check if banks are in same country by checking their connections
                                 existing_bank_country_edges = [e for e in edges if e.get('to') == existing_node['id'] and e.get('label') == 'HAS_BANK']
                                 current_bank_country_edges = [e for e in edges if e.get('to') == bank_id and e.get('label') == 'HAS_BANK']

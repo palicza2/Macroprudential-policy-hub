@@ -3,11 +3,11 @@ import country_converter as coco
 import logging
 import re
 from pathlib import Path
-from utils import clean_columns, find_header_row, extract_rate, ensure_dirs, download_file_safely
+from utils import clean_columns, find_header_row, download_file_safely, workbook_saved_on
 from utils.dataframe import ccyb_in_force, ccyb_schedule
 from config import FILES
 from esrb_status import (
-    apply_overview, has_started, overview_syrb, parse_rate, rate_label, retire_replaced, settle_status, workbook_date,
+    apply_overview, as_of_date, has_started, overview_syrb, parse_rate, rate_label, retire_replaced, settle_status, workbook_date,
 )
 
 logger = logging.getLogger(__name__)
@@ -73,6 +73,7 @@ class ETLPipeline:
         self.ccyb_url = ccyb_url
         self.syrb_url = syrb_url
         self.capital_measures_url = capital_measures_url
+        self.sources = {}
         self.ccyb_file = FILES["ccyb_source"]
         self.syrb_file = FILES["syrb_source"]
         self.capital_measures_file = FILES.get("capital_measures_source", None)
@@ -267,6 +268,8 @@ class ETLPipeline:
             df['rate'] = df['rate'].apply(extract_rate)
             gap_col = next((c for c in df.columns if 'gap' in c.lower() and 'additional' not in c.lower()), None)
             df['credit_gap'] = pd.to_numeric(df[gap_col], errors='coerce') if gap_col else float('nan')  # not reported stays empty, it is not 0
+            reference = next((c for c in df.columns if 'reference date' in c.lower()), None)
+            df['credit_gap_date'] = pd.to_datetime(df[reference], errors='coerce') if reference else pd.NaT
             return df.sort_values(['country', 'date'], ascending=[True, False]).reset_index(drop=True)
         except Exception as e:
             logger.error(f"CCyB Error: {e}")
@@ -318,6 +321,10 @@ class ETLPipeline:
             # Col 2: LEI code
             # Col 5: G-SII buffer
             # Col 6: O-SII buffer
+            # The sheet has no date per bank, only the date of the whole overview
+            as_of = as_of_date(df_raw.iloc[:header_row].to_numpy().ravel())
+            if as_of is None:
+                logger.warning("No 'as of' date in the ESRB overview of capital requirements: O-SII rows get no date")
             results = []
             current_country = None
             current_iso2 = None
@@ -388,7 +395,7 @@ class ETLPipeline:
                             'osii_rate': osii_rate,
                             'bank_ccyb': percent_cell(row.iloc[4]),
                             'combined_rate': percent_cell(row.iloc[9]) if len(row) > 9 else None,
-                            'date': pd.Timestamp.now(),
+                            'date': as_of,
                             'status': 'Active' if buffer_type else 'No SII buffer'
                         })
             
@@ -578,11 +585,13 @@ class ETLPipeline:
         return osii_df.copy()
 
     def download_bronze(self) -> None:
-        """Fetch ESRB Excel files; identical bytes are not overwritten."""
-        download_file_safely(self.syrb_url, self.syrb_file)
-        download_file_safely(self.ccyb_url, self.ccyb_file)
+        """Fetch ESRB Excel files; identical bytes are not overwritten. `sources` tells how each one went."""
+        files = {"ccyb": (self.ccyb_url, self.ccyb_file), "measures": (self.syrb_url, self.syrb_file)}
         if self.capital_measures_url and self.capital_measures_file:
-            download_file_safely(self.capital_measures_url, self.capital_measures_file)
+            files["capital"] = (self.capital_measures_url, self.capital_measures_file)
+        for name, (url, path) in files.items():
+            downloaded = download_file_safely(url, path)
+            self.sources[name] = {"saved_on": workbook_saved_on(path), "downloaded": downloaded}
 
     def _reciprocation_paths(self):
         return {

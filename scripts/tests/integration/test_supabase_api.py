@@ -4,9 +4,7 @@ Supabase REST API Tesztelés
 Ez a script teszteli a Supabase REST API-t különböző táblák lekérdezésével.
 """
 
-import os
 import sys
-from typing import Dict, Any, List
 from datetime import datetime
 from pathlib import Path
 
@@ -33,7 +31,7 @@ def test_connection(supabase: Client) -> bool:
         response = supabase.table("countries").select("iso2, country_name").limit(1).execute()
         
         if response.data:
-            print(f"OK: Kapcsolat sikeres!")
+            print("OK: Kapcsolat sikeres!")
             print(f"   Első ország: {response.data[0]}")
             return True
         else:
@@ -158,7 +156,7 @@ def test_snapshots(supabase: Client) -> None:
         
         if ccyb_response.data:
             record = ccyb_response.data[0]
-            print(f"OK: Magyarország CCyB snapshot:")
+            print("OK: Magyarország CCyB snapshot:")
             print(f"   - Rate: {record.get('rate')}%")
             print(f"   - Effective Date: {record.get('effective_date')}")
             print(f"   - Credit Gap: {record.get('credit_gap')}")
@@ -171,7 +169,7 @@ def test_snapshots(supabase: Client) -> None:
         
         if syrb_response.data:
             record = syrb_response.data[0]
-            print(f"\nOK: Magyarország SyRB snapshot:")
+            print("\nOK: Magyarország SyRB snapshot:")
             print(f"   - General Rate: {record.get('general_rate')}%")
             print(f"   - Sectoral Rate: {record.get('sectoral_rate')}%")
             print(f"   - Total Rate: {record.get('total_rate')}%")
@@ -194,7 +192,7 @@ def test_trends(supabase: Client) -> None:
             .limit(5) \
             .execute()
         
-        print(f"OK: CCyB trend - legfrissebb 5 nap:")
+        print("OK: CCyB trend - legfrissebb 5 nap:")
         for record in response.data:
             print(f"   - {record.get('date')}: {record.get('countries_with_buffer')} ország, "
                   f"átlag: {record.get('avg_rate')}%")
@@ -206,7 +204,7 @@ def test_trends(supabase: Client) -> None:
             .limit(5) \
             .execute()
         
-        print(f"\nOK: BBM trend - legfrissebb 5 nap:")
+        print("\nOK: BBM trend - legfrissebb 5 nap:")
         for record in bbm_response.data:
             print(f"   - {record.get('date')}: {record.get('countries_with_bbm')} ország "
                   f"(LTV: {record.get('ltv_count')}, DTI/LTI: {record.get('dti_lti_count')})")
@@ -229,7 +227,7 @@ def test_complex_queries(supabase: Client) -> None:
             .limit(3) \
             .execute()
         
-        print(f"OK: JOIN teszt (CCyB + Countries):")
+        print("OK: JOIN teszt (CCyB + Countries):")
         for record in response.data:
             country_info = record.get('countries', {})
             print(f"   - {country_info.get('country_name', 'N/A')} "
@@ -262,7 +260,7 @@ def test_filtering_and_sorting(supabase: Client) -> None:
             .limit(5) \
             .execute()
         
-        print(f"OK: Aktív CCyB döntések, rate >= 2.0% (csökkenő sorrendben):")
+        print("OK: Aktív CCyB döntések, rate >= 2.0% (csökkenő sorrendben):")
         for record in response.data:
             print(f"   - {record.get('country_iso2')}: {record.get('rate')}% "
                   f"({record.get('effective_date')})")
@@ -284,7 +282,7 @@ def main():
         # Használjuk az anon key-t a REST API olvasáshoz
         supabase = create_client(config.url, config.anon_key)
         print(f"\nSupabase URL: {config.url}")
-        print(f"API Key típus: Anon (read-only)")
+        print("API Key típus: Anon (read-only)")
     except Exception as e:
         print(f"ERROR: Supabase inicializálási hiba: {e}")
         print("\nEllenőrizd a környezeti változókat:")

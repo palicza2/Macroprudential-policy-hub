@@ -3,7 +3,7 @@ Country Profile Generator
 Generates country-specific macroprudential policy profiles.
 """
 import pandas as pd
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Any
 import logging
 
 from .region_mapper import get_iso2

@@ -8,6 +8,8 @@ from typing import Any, Dict, Optional
 
 import pandas as pd
 
+from glossary import link_headers
+
 
 def ensure_report_dirs(reports_dir: Path) -> Dict[str, Path]:
     partials_dir = reports_dir / "partials"
@@ -44,7 +46,7 @@ def wrap_partial(body_html: str) -> str:
 
 def write_partial(base_dir: Path, partials_dir: Path, name: str, html: str) -> str:
     path = partials_dir / f"{name}.html"
-    path.write_text(wrap_partial(html or ""), encoding="utf-8")
+    path.write_text(wrap_partial(link_headers(html, "../../#glossary")), encoding="utf-8")
     return rel_path(base_dir, path)
 
 

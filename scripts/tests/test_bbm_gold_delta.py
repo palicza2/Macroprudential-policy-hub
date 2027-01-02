@@ -182,7 +182,6 @@ class GoldDeltaTests(unittest.TestCase):
         self.assertEqual(after_conflict["entries"][key]["status"], "conflict")
 
     def test_skip_reextract_when_proposal_hash_matches(self):
-        gold_row = _dti_gold_row(country="PT", measure="DTI")
         items = [{"iso2": "PT", "measure_short": "DTI", "description": "DTI 8x"}]
         classified = classify_family(FAMILY_DTI, items, {}, {"entries": {}})
         self.assertEqual(classified[0].kind, KIND_NEW)

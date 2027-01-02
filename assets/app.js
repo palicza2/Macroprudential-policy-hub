@@ -196,7 +196,7 @@ function initTabs() {
                 if (target) {
                     // wait a tick so the tab content is visible
                     setTimeout(function() {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        target.scrollIntoView({ block: 'start' });
                     }, 0);
                 }
             }
@@ -615,6 +615,13 @@ function announcedCCyB(ccyb) {
 function buffersRate(item) {
     var high = (item.rate || 0).toFixed(2) + '%';
     return item.rate_min != null && item.rate_min < item.rate ? item.rate_min.toFixed(2) + '–' + high : high;
+}
+
+// "-16.86 percentage points (December 2025)": countries report the gap only with a CCyB decision
+function creditGapText(gap, date) {
+    var day = date ? new Date(date) : null;
+    return gap.toFixed(2) + ' percentage points' + (day && !isNaN(day)
+        ? ' (' + day.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) + ')' : '');
 }
 
 // A buffer for one region ("Faroe Islands only") is not a sectoral one
@@ -1198,7 +1205,8 @@ function renderCapitalMeasures(measures, container) {
             name: 'Countercyclical Capital Buffer (CCyB)',
             rate: measures.ccyb.rate,
             date: measures.ccyb.date,
-            creditGap: measures.ccyb.credit_gap
+            creditGap: measures.ccyb.credit_gap,
+            creditGapDate: measures.ccyb.credit_gap_date
         });
         container.appendChild(ccybCard);
     }
@@ -1289,7 +1297,7 @@ function createCapitalMeasureCard(config) {
                     '</div>' +
                     '</div>' +
                     (config.date ? '<div class="capital-measure-detail">Effective Date: ' + String(config.date).slice(0, 10) + '</div>' : '') +
-                    (config.creditGap !== null && config.creditGap !== undefined ? '<div class="capital-measure-detail">Credit Gap: ' + config.creditGap.toFixed(2) + '%</div>' : '') +
+                    (config.creditGap !== null && config.creditGap !== undefined ? '<div class="capital-measure-detail">Credit Gap: ' + creditGapText(config.creditGap, config.creditGapDate) + '</div>' : '') +
                     (config.count ? '<div class="capital-measure-detail">Active Measures: ' + config.count + '</div>' : '') +
                     customContent;
     return card;
@@ -1363,7 +1371,7 @@ function renderActiveMeasures(measures) {
                           '<div class="measure-body">' +
                           '<div class="measure-row"><span class="measure-label">Effective Date:</span><span class="measure-value">' + (measures.ccyb.date || 'N/A') + '</span></div>' +
                           (measures.ccyb.credit_gap !== null && measures.ccyb.credit_gap !== undefined ? 
-                           '<div class="measure-row"><span class="measure-label">Credit Gap:</span><span class="measure-value">' + measures.ccyb.credit_gap.toFixed(2) + '%</span></div>' : '') +
+                           '<div class="measure-row"><span class="measure-label">Credit Gap:</span><span class="measure-value">' + creditGapText(measures.ccyb.credit_gap, measures.ccyb.credit_gap_date) + '</span></div>' : '') +
                           (measures.ccyb.justification ? '<div class="measure-row"><span class="measure-label">Justification:</span><span class="measure-value">' + measures.ccyb.justification + '</span></div>' : '') +
                           '</div>';
         container.appendChild(ccybCard);
@@ -1589,10 +1597,12 @@ function renderComparison(comparison) {
     if (!container) return;
     
     container.innerHTML = '';
+    var card = document.getElementById('country-comparison-card');
+    if (card) card.hidden = !(comparison.similar_countries && comparison.similar_countries.length);
     
     if (comparison.similar_countries && comparison.similar_countries.length > 0) {
         var div = document.createElement('div');
-        div.innerHTML = '<h4 style="margin-top: 0;">Similar Countries (by Total Capital Buffer)</h4>';
+        div.innerHTML = '<h4 style="margin-top: 0;">Countries with a similar total capital buffer' + (comparison.total ? ' (here ' + comparison.total.toFixed(2) + '%)' : '') + '</h4>';
         
         comparison.similar_countries.forEach(function(item) {
             var countryDiv = document.createElement('div');

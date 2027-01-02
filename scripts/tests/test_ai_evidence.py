@@ -124,7 +124,7 @@ class ExtractionTests(unittest.TestCase):
                 patch.object(ltv_builder, "extract_ltv_rule_from_item", side_effect=[None, rule]), \
                 patch.object(ltv_builder, "rules_to_dataframe", return_value=pd.DataFrame()), \
                 patch.object(ltv_builder, "validate_rules_with_ai", side_effect=lambda rules, *a: rules) as validate:
-            ltv_builder.build_ltv_comparison_df_structured(pd.DataFrame(), MagicMock(), final_validation_with_search=False)
+            ltv_builder.build_ltv_comparison_df_structured(pd.DataFrame(), MagicMock())
         self.assertEqual(validate.call_args.args[:2], ([rule], [items[1]]))
 
 

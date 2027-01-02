@@ -4,8 +4,8 @@ Ez a mappa elavult vagy jelenleg nem használt fájlokat tartalmaz.
 
 ## Tartalom
 
-### `run_all.R`
-- R script a régi pipeline futtatásához
+### `r_pipeline/`
+- A régi R pipeline: adatbetöltés, ábrák, riport (`run_all.R` futtatta)
 - **Státusz:** Elavult (most Python pipeline van)
 
 ### `supabase_migration/`

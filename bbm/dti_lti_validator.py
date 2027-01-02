@@ -1,44 +1,22 @@
 """
 DTI/LTI Rule Validator.
-Validates extracted rules using AI and optional external search.
+Validates extracted rules using AI.
 """
 
 import logging
-from typing import List, Dict, Optional, Any
-import pandas as pd
+from typing import List, Dict, Any
 
 from utils.evidence import quote_in_source
 
-from .dti_lti_model import DTILTIRule, rules_to_dataframe
+from .dti_lti_model import DTILTIRule
 
 logger = logging.getLogger(__name__)
-
-
-def _google_search_for_validation(query: str, search_config: Dict[str, Any]) -> List[Dict[str, str]]:
-    """
-    Perform Google Search for validation (reuses grounding_validator logic).
-    
-    Args:
-        query: Search query
-        search_config: Search configuration
-        
-    Returns:
-        List of search results
-    """
-    try:
-        from grounding_validator import _google_search
-        return _google_search(query, search_config)
-    except ImportError:
-        logger.warning("Could not import Google Search from grounding_validator")
-        return []
 
 
 def validate_rules_with_ai(
     rules: List[DTILTIRule],
     analyzer: Any,
-    descriptions: Dict[str, str],
-    use_external_search: bool = False,
-    search_config: Optional[Dict[str, Any]] = None
+    descriptions: Dict[str, str]
 ) -> List[DTILTIRule]:
     """
     Validate extracted DTI/LTI rules using AI.
@@ -47,7 +25,6 @@ def validate_rules_with_ai(
         rules: List of extracted DTILTIRule objects
         analyzer: LLMAnalyzer instance
         descriptions: Dictionary mapping country+measure to ESRB description
-        use_external_search: Whether to use external search for validation
         
     Returns:
         List of validated rules (only high-confidence ones)
@@ -76,9 +53,7 @@ def validate_rules_with_ai(
     
     # AI validation
     validated_rules = analyzer.validate_dti_lti_rules(
-        validation_inputs,
-        use_external_search=use_external_search,
-        search_config=search_config
+        validation_inputs
     )
     
     # Update rules with validated/corrected values (don't filter out, just improve data)
@@ -150,52 +125,3 @@ def validate_rules_with_ai(
     logger.info(f"   -> Updated {len(updated_rules)} rules with AI validation (kept all rules, filled missing data)")
     return updated_rules
 
-
-def validate_complete_table_with_ai(
-    df: pd.DataFrame,
-    analyzer: Any,
-    use_external_search: bool = True,
-    search_config: Optional[Dict[str, Any]] = None
-) -> pd.DataFrame:
-    """
-    Final validation pass: validate complete DTI/LTI table with AI and optional external search.
-    
-    Args:
-        df: Complete DataFrame with DTI/LTI rules
-        analyzer: LLMAnalyzer instance
-        use_external_search: Whether to use external search for validation
-        
-    Returns:
-        Validated DataFrame (only high-confidence rows)
-    """
-    if df.empty:
-        return df
-    
-    # Convert DataFrame to validation format
-    validation_inputs = df.to_dict('records')
-    
-    # AI validation with external search
-    validated_results = analyzer.validate_dti_lti_table(
-        validation_inputs,
-        use_external_search=use_external_search,
-        search_config=search_config
-    )
-    
-    # Filter to high-confidence rows
-    validated_rows = []
-    for row, validation in zip(validation_inputs, validated_results):
-        if not isinstance(validation, dict):
-            continue
-        
-        confidence = str(validation.get("confidence", "")).strip().lower()
-        if confidence != "high":
-            continue
-        
-        # Keep original row (or update with corrections if provided)
-        validated_rows.append(row)
-    
-    if not validated_rows:
-        return pd.DataFrame(columns=df.columns)
-    
-    validated_df = pd.DataFrame(validated_rows)
-    return validated_df

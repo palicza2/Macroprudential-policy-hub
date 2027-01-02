@@ -121,8 +121,19 @@ class Visualizer:
             plot_figs['cross_section_bar'] = fig_bar
             if p := self._save(fig_bar, "cross_section_bar.png"): paths['cross_section_bar'] = p
 
-            fig2 = px.scatter(df_latest, x='credit_gap', y='rate', text='iso2', title='Risk Analysis', template='plotly_white', render_mode='svg')
+            risk = df_latest.dropna(subset=['credit_gap'])
+            dates = pd.to_datetime(risk['credit_gap_date']) if 'credit_gap_date' in risk.columns else pd.Series(pd.NaT, index=risk.index)
+            recent = dates >= pd.Timestamp.now().normalize() - pd.DateOffset(years=2)
+            risk = risk.assign(**{
+                'Gap reported for': dates.dt.strftime('%B %Y').fillna('no date'),
+                'Age of the gap': recent.map({True: 'Up to 2 years old', False: 'Older'}),
+            })
+            fig2 = px.scatter(risk, x='credit_gap', y='rate', text='iso2', title='CCyB rate and credit-to-GDP gap', template='plotly_white',
+                render_mode='svg', color='Age of the gap', color_discrete_map={'Up to 2 years old': '#3b82f6', 'Older': '#94a3b8'},
+                category_orders={'Age of the gap': ['Up to 2 years old', 'Older']}, hover_name='country', hover_data={'iso2': False, 'Gap reported for': True},
+                labels={'credit_gap': 'Credit-to-GDP gap (percentage points)', 'rate': 'CCyB in force (%)'})
             fig2.update_traces(textposition='top center')
+            fig2.update_layout(legend=dict(orientation="h", yref="container", y=0, yanchor="bottom"))
             plot_figs['risk_plot'] = fig2
             if p := self._save(fig2, "risk_plot.png"): paths['risk_plot'] = p
         else:

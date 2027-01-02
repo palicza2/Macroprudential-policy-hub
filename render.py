@@ -6,6 +6,7 @@ from typing import Any, Dict
 import pandas as pd
 from jinja2 import Environment, FileSystemLoader
 
+from glossary import GLOSSARY
 from exports import ensure_report_dirs, plotly_script_tag, rel_path, write_download, write_partial, write_plot_html
 
 
@@ -128,6 +129,22 @@ def df_to_html_table(df: pd.DataFrame, table_type: str = None) -> str:
     return df_copy.to_html(index=False, classes="display-table", escape=False)
 
 
+SOURCE_NAMES = {"ccyb": "CCyB data", "measures": "list of measures", "capital": "overview of capital requirements"}
+
+
+def source_dates_note(sources: Dict[str, Any]) -> str:
+    """When the ESRB last changed each file, and which of them this build could not fetch."""
+    def day(text):
+        return f"{pd.Timestamp(text).day} {pd.Timestamp(text):%B %Y}"
+    dated = [f"{SOURCE_NAMES.get(k, k)} {day(v['saved_on'])}" for k, v in sources.items() if v.get("saved_on")]
+    if not dated:
+        return ""
+    newest = max((v.get("fetched_on") or "" for v in sources.values()), default="")
+    late = [f"{SOURCE_NAMES.get(k, k)} (last fetched {day(v['fetched_on'])})" for k, v in sources.items()
+            if v.get("fetched_on") and v["fetched_on"] < newest]
+    return f"ESRB files last changed: {', '.join(dated)}." + (f" Not updated in this build: {', '.join(late)}." if late else "")
+
+
 def render_report(
     *,
     base_dir: Path,
@@ -150,6 +167,9 @@ def render_report(
     all_sii_table_html: str = "",
     osii_by_country: Dict = None,
     ccyb_note: str = "",
+    gap_note: str = "",
+    sources: Dict[str, Any] = None,
+    model_name: str = "",
     capital_note: str = "",
     supabase_url: str = "",
     supabase_key: str = "",
@@ -208,8 +228,16 @@ def render_report(
             logger.warning(f"Failed to serialize osii_by_country: {e}")
             osii_by_country_json = "{}"
     
+    # "</script>" inside a text would end the data block of the page
+    countries_data_json, osii_by_country_json, knowledge_graph_json = (
+        block.replace("</", "<\\/") for block in (countries_data_json, osii_by_country_json, knowledge_graph_json))
+
     html = env.get_template(template_name).render(
         generation_date=generation_date,
+        gap_note=gap_note,
+        source_dates=source_dates_note(sources or {}),
+        model_name=model_name.replace("-", " ").title(),
+        glossary=GLOSSARY,
         plotly_script=plotly_script_tag(),
         analyses=analyses,
         plots_inline=plots_inline,

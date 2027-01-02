@@ -5,12 +5,12 @@ Extracts bank counts and rate ranges per country from OSII data.
 import pandas as pd
 import logging
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
 
-def parse_osii_description(description: str) -> Dict[str, any]:
+def parse_osii_description(description: str) -> Dict[str, Any]:
     """
     Parse OSII description to extract bank count and rate range.
     Example: "10 banks: 0.45%-1.75%" -> {"bank_count": 10, "min_rate": 0.45, "max_rate": 1.75}

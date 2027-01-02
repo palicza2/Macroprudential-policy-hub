@@ -73,7 +73,7 @@ The model is **Gemini 2.5 Flash Lite**, called through LangChain during the buil
 - When the model quotes an ESRB description, for example to propose a new borrower limit, the code checks that the quote is really there. Without a valid quote the result is not used. This shows that the passage exists, not that the model understood it correctly.
 - Descriptions of institutions show the stored legal basis and a link to the authority. The model is not asked to rate itself.
 - Every number in an AI text (rates, counts, dates, law numbers) is compared in code with the input of that text, and with the country it belongs to where the input shows it. A main text with a wrong number is written again, and if the error stays, nothing is published. Texts on single countries and news are left out instead (`utils/number_check.py`).
-- An optional LangGraph step checks claims against the data and, if set up, a web search. It is **off by default** (`RUN_GROUNDING`).
+- An optional LangGraph step checks claims against the data. It is **off by default** (`RUN_GROUNDING`).
 
 **Limits**
 
@@ -112,11 +112,7 @@ You need Python 3.11 and a [Gemini API key](https://ai.google.dev/). A run calls
 Create a `.env` file in the root folder. Never commit it.
 
     GOOGLE_API_KEY=your_api_key
-
-    # Optional: web search for the grounding check
-    CUSTOM_SEARCH_API_KEY=your_key
-    GOOGLE_CSE_ID=your_search_engine_id
-    SEARCH_ENABLED=1
+    # GEMINI_MODEL=another-model   see docs/MODEL_CHANGE.md
 
     # Optional: Supabase
     SUPABASE_URL=https://your-project.supabase.co
@@ -156,7 +152,6 @@ It needs these repository secrets:
 | `GOOGLE_API_KEY` | Gemini |
 | `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_KEY` | Database, if used |
 | `ENABLE_SUPABASE`, `USE_SUPABASE_FOR_RENDER` | `true` to write to and read from the database |
-| `CUSTOM_SEARCH_API_KEY`, `GOOGLE_CSE_ID`, `SEARCH_ENABLED` | Web search of the grounding check, if used |
 
 ## Development
 

@@ -9,15 +9,13 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 from dotenv import load_dotenv
-from config import LLM_CONFIG
-from prompts import SYSTEM_CONTEXT_LAST_12M
 from ccyb import ccyb_changes_text, ccyb_gap_groups, ccyb_level_groups
-from syrb import bbm_changes_text, syrb_changes_text, start_dates
+from syrb import bbm_changes_text, syrb_changes_text
 from llm_tasks import NO_DATA, build_chart_tasks, build_section_tasks, build_global_task, build_osii_analysis_task
 from llm_runner import run_tasks, run_task
-from knowledge_graph import KnowledgeGraphRAG
 from llm.cache import LLMCache
 from llm.number_guard import NumberGuard
+from llm.untrusted import REMINDER, as_source, has_link, plain_tags, speaks_to_a_model, with_source_rule
 from utils.dataframe import ccyb_in_force
 from utils.countries import country_name
 from utils.evidence import quote_in_source
@@ -162,6 +160,23 @@ def bbm_type_facts(df):
     lines += [f"{name}: {len(found)} {'type' if len(found) == 1 else 'types'}: {', '.join(found)}" for name, found in by_country]
     return "\n".join(lines)
 
+def syrb_sector_facts(df):
+    """Which countries have a SyRB on which exposures, grouped here: the model mixed up the sectors."""
+    if df is None or df.empty: return NO_DATA
+    rows = df.assign(rate=pd.to_numeric(df["rate_numeric"], errors="coerce"))
+    rows = rows[rows["rate"] > 0]
+    low = pd.to_numeric(rows["rate_min"], errors="coerce").fillna(rows["rate"]) if "rate_min" in rows else rows["rate"]
+    rows = rows.assign(level=[f"{a:g}-{b:g}%" if a < b else f"{b:g}%" for a, b in zip(low, rows["rate"])])
+    names = {"General": "All exposures (general buffer)", "Real Estate (CRE & RRE)": "Both commercial and residential real estate",
+             "Commercial Real Estate (CRE)": "Commercial real estate only",
+             "Residential Real Estate (RRE)": "Residential real estate only"}
+    lines = []
+    for exposure, found in sorted(rows.groupby("exposure_type"), key=lambda g: (g[0] != "General", -len(g[1]), g[0])):
+        found = found.sort_values(["rate", "country"], ascending=[False, True])
+        count = f"{len(found)} {'country' if len(found) == 1 else 'countries'}"
+        lines.append(f"{names.get(exposure, exposure)}: {count}: " + ", ".join(f"{c} {v}" for c, v in zip(found["country"], found["level"])))
+    return "\n".join(lines)
+
 def osii_by_country_table(df):
     """Highest O-SII/G-SII rate and number of banks per country, in percent."""
     if df is None or df.empty: return ""
@@ -180,15 +195,16 @@ class LLMAnalyzer:
     def _get_llm(self, temperature):
         api_key_env = self.config.get("api_key_env", "GOOGLE_API_KEY")
         api_key = os.getenv(api_key_env)
-        return ChatGoogleGenerativeAI(
+        return with_source_rule(ChatGoogleGenerativeAI(
             model=self.config["model_name"], 
             temperature=temperature,
             max_tokens=self.config.get("max_output_tokens", 1000),
             google_api_key=api_key,
-        )
+        ))
 
     def _clean_text(self, text, is_global=False):
         if not text: return ""
+        text = plain_tags(text)
         # Eltávolítjuk a Markdown fejléc jeleket és dollárjeleket
         text = re.sub(r'^#+\s*', '', text, flags=re.MULTILINE)
         text = text.replace('$', '')
@@ -510,15 +526,12 @@ INPUT:
     def validate_dti_lti_rules(
         self,
         rules: list[dict],
-        use_external_search: bool = False,
-        search_config: Optional[Dict[str, Any]] = None
     ) -> list[dict]:
         """
         Validate extracted DTI/LTI rules using AI.
         
         Args:
             rules: List of rule dictionaries with extracted fields
-            use_external_search: Whether to use external search for validation
             
         Returns:
             List of validation results with confidence scores
@@ -542,24 +555,6 @@ INPUT:
             for i, r in enumerate(rules)
         ])
         
-        search_note = ""
-        search_results_text = ""
-        if use_external_search and search_config:
-            # Perform external searches for each rule
-            try:
-                from grounding_validator import _google_search
-                for i, rule in enumerate(rules):
-                    country = rule.get('country', '')
-                    measure = rule.get('measure_code', '')
-                    query = f"{country} {measure} DTI LTI macroprudential limit regulation"
-                    results = _google_search(query, search_config)
-                    if results:
-                        search_results_text += f"\n\nRULE {i+1} ({country} {measure}) External Sources:\n"
-                        for j, result in enumerate(results[:3], 1):
-                            search_results_text += f"{j}. {result.get('title', '')} - {result.get('link', '')}\n{result.get('snippet', '')}\n"
-                search_note = "\n\nIMPORTANT: Use external sources provided below to verify facts. Always cite sources."
-            except Exception as e:
-                logger.warning(f"External search failed: {e}")
 
         prompt = f"""TASK: Validate and FILL MISSING DATA for each extracted DTI/LTI rule against the ESRB description.
 RETURN FORMAT: JSON array with one object per rule, same order.
@@ -575,7 +570,6 @@ VALIDATION AND FILLING RULES:
 - IMPORTANT: Try to fill missing limit_standard values by extracting numeric multipliers from the description (e.g., "4.5x", "6 times", "8-times income").
 - If multiple standard limits exist (e.g., ranges like "3-8x" or different limits for different borrower types), extract as list and ensure notes explains what each value means.
 - If limit_standard is a list, notes MUST explain what each value represents (e.g., "3x minimum, 8x maximum, decreasing by age").
-- If use_external_search is enabled, you may verify against external sources but must cite them.
 
 FIELDS (all required):
 - country
@@ -591,8 +585,6 @@ FIELDS (all required):
 - corrections (array of strings describing any corrections or fillings made)
 - evidence (exact quote from the ESRB description that supports the result; put "..." where you leave text out; without a quote the result is not used)
 
-{search_note}
-{search_results_text}
 
 INPUT:
 {input_text}"""
@@ -607,90 +599,6 @@ INPUT:
         except Exception as e:
             logger.error(f"Error in validate_dti_lti_rules: {e}")
             return [{} for _ in rules]
-    
-    def validate_dti_lti_table(
-        self,
-        table_rows: list[dict],
-        use_external_search: bool = True,
-        search_config: Optional[Dict[str, Any]] = None
-    ) -> list[dict]:
-        """
-        Final validation pass: validate complete DTI/LTI table with AI and optional external search.
-        
-        Args:
-            table_rows: List of dictionaries representing table rows
-            use_external_search: Whether to use external search for validation
-            
-        Returns:
-            List of validation results with confidence scores
-        """
-        if not table_rows:
-            return []
-        
-        # Convert table to validation format
-        table_text = "\n\n".join([
-            f"ROW {i+1}\n" + "\n".join([f"{k}: {v}" for k, v in row.items()])
-            for i, row in enumerate(table_rows)
-        ])
-        
-        search_note = ""
-        search_results_text = ""
-        if use_external_search and search_config:
-            # Perform external searches for key countries/measures
-            try:
-                from grounding_validator import _google_search
-                seen_queries = set()
-                for row in table_rows:
-                    country = row.get('Country', '')
-                    measure = row.get('Measure_Code', '')
-                    query = f"{country} {measure} DTI LTI macroprudential limit regulation"
-                    if query not in seen_queries:
-                        seen_queries.add(query)
-                        results = _google_search(query, search_config)
-                        if results:
-                            search_results_text += f"\n\n{country} {measure} External Sources:\n"
-                            for j, result in enumerate(results[:2], 1):
-                                search_results_text += f"{j}. {result.get('title', '')} - {result.get('link', '')}\n{result.get('snippet', '')}\n"
-                search_note = "\n\nIMPORTANT: Use external sources provided below to verify facts. Cite sources for any corrections."
-            except Exception as e:
-                logger.warning(f"External search failed: {e}")
-
-        prompt = f"""TASK: Perform final validation of the complete DTI/LTI table.
-RETURN FORMAT: JSON array with one object per row, same order.
-
-VALIDATION RULES:
-- Verify each row against ESRB data and external sources (if enabled).
-- Check for consistency across countries and measures.
-- confidence must be one of: "high", "medium", "low"
-  - high: All fields verified and consistent
-  - medium: Most fields verified but some uncertainty
-  - low: Significant issues or missing verification
-- Provide corrections if needed.
-
-FIELDS (all required):
-- row_index (0-based)
-- confidence ("high"/"medium"/"low")
-- is_valid (true/false)
-- corrections (array of strings describing corrections needed, empty if valid)
-- external_sources (array of source URLs if external search used)
-- notes (any additional notes)
-
-{search_note}
-{search_results_text}
-
-TABLE:
-{table_text}"""
-        
-        try:
-            llm = self._get_llm(temperature=0.0)
-            res = (llm | StrOutputParser()).invoke([HumanMessage(content=prompt)])
-            parsed = safe_json_loads_list(res, default=[{} for _ in table_rows])
-            if len(parsed) < len(table_rows):
-                parsed.extend([{}] * (len(table_rows) - len(parsed)))
-            return parsed[:len(table_rows)]
-        except Exception as e:
-            logger.error(f"Error in validate_dti_lti_table: {e}")
-            return [{} for _ in table_rows]
     
     def confirm_dti_lti_presence(self, items: list[dict]) -> list[dict]:
         """
@@ -753,53 +661,6 @@ INPUT:
         except Exception as e:
             logger.error(f"Error in confirm_dti_lti_presence: {e}")
             return [{} for _ in items]
-
-    def classify_news_tags(self, text_list):
-        if not text_list:
-            return []
-        allowed = [
-            "ccyb", "syrb", "bbm", "ltv", "dsti", "lti", "dti",
-            "real-estate", "capital", "reciprocation"
-        ]
-        allowed_str = ", ".join(allowed)
-        input_text = "\n".join([f"{i+1}. {str(text)[:600]}" for i, text in enumerate(text_list)])
-        prompt = f"""TASK: Assign zero or more tags to each item from the allowed list.
-ALLOWED TAGS: {allowed_str}
-RETURN: JSON array, each entry is an array of tag strings for the matching item.
-RULES: Only use allowed tags. Use [] if no tags are applicable.
-INPUT:
-{input_text}"""
-        
-        # Check cache
-        model_name = self.config.get("model_name", "")
-        cached_response = _cache.get(prompt=prompt, model=model_name, temperature=0.0)
-        if cached_response:
-            res = cached_response
-        else:
-            try:
-                llm = self._get_llm(temperature=0.0)
-                res = (llm | StrOutputParser()).invoke([HumanMessage(content=prompt)])
-                # Cache the response
-                _cache.set(prompt=prompt, response=res, model=model_name, temperature=0.0)
-            except Exception as e:
-                logger.error(f"Error in classify_news_tags: {e}")
-                return [[] for _ in text_list]
-        
-        try:
-            parsed = safe_json_loads_list(res, default=[[] for _ in text_list])
-            if len(parsed) < len(text_list):
-                parsed.extend([[]] * (len(text_list) - len(parsed)))
-            normalized = []
-            for tags in parsed[:len(text_list)]:
-                if not isinstance(tags, list):
-                    normalized.append([])
-                    continue
-                cleaned = [t for t in tags if isinstance(t, str) and t in allowed]
-                normalized.append(cleaned)
-            return normalized
-        except Exception as e:
-            logger.error(f"Error in classify_news_tags: {e}")
-            return [[] for _ in text_list]
 
     def _write_checked(self, text_id, prompt, source, temperature, read, country=""):
         """Ask for one text whose numbers must be in `source`; "" if the model keeps a wrong one. `read` turns the answer into the text."""
@@ -884,12 +745,17 @@ OUTPUT: Return valid JSON only, with this exact key:
     def summarize_news_items(self, text_list):
         if not text_list:
             return []
-        input_text = "\n".join([f"{i+1}. {str(text)[:800]}" for i, text in enumerate(text_list)])
+        # The page shows such an item without an AI text
+        blocked = {i for i, text in enumerate(text_list) if speaks_to_a_model(text)}
+        if blocked:
+            logger.warning("%s news items hold instructions for an AI model and were not summarized", len(blocked))
+        input_text = as_source("\n".join(
+            f"{i+1}. {'(no text)' if i in blocked else str(text)[:800]}" for i, text in enumerate(text_list)))
         prompt = """TASK: Summarize each item in 2-3 concise sentences.
 RULES: Keep it factual and short (max ~60 words). Do not add new facts.
-RETURN: JSON array of strings, in the same order as input.
+RETURN: JSON array of strings, in the same order as input. Use "" for an item without text.
 INPUT:
-""" + input_text
+""" + input_text + REMINDER
         
         # Check cache
         model_name = self.config.get("model_name", "")
@@ -913,7 +779,7 @@ INPUT:
             cleaned = [str(s).strip() if isinstance(s, str) else "" for s in parsed[:len(text_list)]]
             # The page shows the publisher's own summary where this one is empty
             return [
-                summary if self.guard.usable(f"news_item_{i}", summary, str(text)[:800]) else ""
+                summary if i - 1 not in blocked and not has_link(summary) and self.guard.usable(f"news_item_{i}", summary, str(text)[:800]) else ""
                 for i, (summary, text) in enumerate(zip(cleaned, text_list), 1)
             ]
         except Exception as e:
@@ -935,16 +801,6 @@ INPUT:
         ltv_table_str = df_to_string(data_inputs.get('ltv_table_df'))
         capital_overall_str = capital_facts(data_inputs.get('capital_overall_df')) or NO_DATA
         osii_data_str = osii_by_country_table(data_inputs.get('latest_osii_df'))
-        in_force = data_inputs.get('syrb_in_force_df')
-        if in_force is not None and not in_force.empty:
-            in_force = in_force.assign(date=start_dates(in_force), rate_numeric=[
-                f"{low:g}-{high:g}" if low < high else f"{high:g}"
-                for low, high in zip(in_force.get('rate_min', in_force['rate_numeric']), in_force['rate_numeric'])
-            ])
-            in_force = in_force[['country', 'exposure_type', 'rate_numeric', 'date']].rename(
-                columns={'exposure_type': 'applies to', 'rate_numeric': 'rate (%)', 'date': 'in force since'}
-            )
-        
         # 1) Chart/table tasks
         chart_tasks = build_chart_tasks(
             ccyb_levels_str=ccyb_level_groups(ccyb_df) or NO_DATA,
@@ -958,7 +814,7 @@ INPUT:
             bbm_decisions_str=bbm_decisions_str,
             ltv_table_str=ltv_table_str,
             capital_overall_str=capital_overall_str,
-            syrb_in_force_str=df_to_string(in_force),
+            syrb_in_force_str=syrb_sector_facts(data_inputs.get('syrb_in_force_df')),
             syrb_trend_str=month_end_facts(data_inputs.get('syrb_trend_df')),
             bbm_trend_str=month_end_facts(data_inputs.get('bbm_trend_df')),
         )
@@ -1133,8 +989,6 @@ Description: {description[:2000]}"""
         self,
         rules: list[dict],
         descriptions: list[str],
-        use_external_search: bool = False,
-        search_config: Optional[Dict[str, Any]] = None
     ) -> list[dict]:
         """
         Validate extracted LTV rules using AI.
@@ -1142,7 +996,6 @@ Description: {description[:2000]}"""
         Args:
             rules: List of rule dictionaries with extracted fields
             descriptions: List of ESRB descriptions (for context)
-            use_external_search: Whether to use external search for validation
             
         Returns:
             List of validation results with confidence scores
@@ -1163,22 +1016,6 @@ Description: {description[:2000]}"""
             for i, r in enumerate(rules)
         ])
         
-        search_note = ""
-        search_results_text = ""
-        if use_external_search and search_config:
-            try:
-                from grounding_validator import _google_search
-                for i, rule in enumerate(rules):
-                    country = rule.get('country', '')
-                    query = f"{country} LTV loan-to-value macroprudential limit regulation"
-                    results = _google_search(query, search_config)
-                    if results:
-                        search_results_text += f"\n\nRULE {i+1} ({country}) External Sources:\n"
-                        for j, result in enumerate(results[:3], 1):
-                            search_results_text += f"{j}. {result.get('title', '')} - {result.get('link', '')}\n{result.get('snippet', '')}\n"
-                search_note = "\n\nIMPORTANT: Use external sources provided below to verify facts. Always cite sources."
-            except Exception as e:
-                logger.warning(f"External search failed: {e}")
         
         prompt = f"""TASK: Validate and FILL MISSING DATA for each extracted LTV rule against the ESRB description.
 RETURN FORMAT: JSON array with one object per rule, same order.
@@ -1190,7 +1027,6 @@ VALIDATION AND FILLING RULES:
 - Do not treat portfolio shares (e.g. 15% of new lending) as LTV caps.
 - Unlabeled residential LTV caps belong in limit_ftb_ooo as OOO.
 - confidence must be one of: "high", "medium", "low"
-- If use_external_search is enabled, you may verify against external sources but must cite them.
 
 FIELDS (all required):
 - country
@@ -1204,8 +1040,6 @@ FIELDS (all required):
 - corrections (array of strings describing any corrections or fillings made)
 - evidence (exact quote from the ESRB description that supports the result; put "..." where you leave text out; without a quote the result is not used)
 
-{search_note}
-{search_results_text}
 
 INPUT:
 {input_text}"""
@@ -1220,93 +1054,6 @@ INPUT:
         except Exception as e:
             logger.error(f"Error in validate_ltv_rules: {e}")
             return [{} for _ in rules]
-    
-    def validate_ltv_table(
-        self,
-        table_rows: list[dict],
-        use_external_search: bool = True,
-        search_config: Optional[Dict[str, Any]] = None
-    ) -> list[dict]:
-        """
-        Final validation pass: validate complete LTV table with AI and optional external search.
-        
-        Args:
-            table_rows: List of dictionaries representing table rows
-            use_external_search: Whether to use external search for validation
-            
-        Returns:
-            List of validation results with confidence scores
-        """
-        if not table_rows:
-            return []
-        
-        # Convert table to validation format
-        table_text = "\n\n".join([
-            f"ROW {i+1}\n" + "\n".join([f"{k}: {v}" for k, v in row.items()])
-            for i, row in enumerate(table_rows)
-        ])
-        
-        search_note = ""
-        search_results_text = ""
-        if use_external_search and search_config:
-            try:
-                from grounding_validator import _google_search
-                seen_queries = set()
-                for row in table_rows:
-                    country = row.get('Country', '')
-                    query = f"{country} LTV loan-to-value macroprudential limit regulation"
-                    if query not in seen_queries:
-                        seen_queries.add(query)
-                        results = _google_search(query, search_config)
-                        if results:
-                            search_results_text += f"\n\n{country} External Sources:\n"
-                            for j, result in enumerate(results[:2], 1):
-                                search_results_text += f"{j}. {result.get('title', '')} - {result.get('link', '')}\n{result.get('snippet', '')}\n"
-                search_note = "\n\nIMPORTANT: Use external sources provided below to verify facts. Cite sources for any corrections."
-            except Exception as e:
-                logger.warning(f"External search failed: {e}")
-        
-        prompt = f"""TASK: Perform final validation of the complete LTV table.
-RETURN FORMAT: JSON array with one object per row, same order.
-
-VALIDATION RULES:
-- Verify each row against ESRB data and external sources (if enabled).
-- Check for consistency across countries.
-- confidence must be one of: "high", "medium", "low"
-  - high: All fields verified and consistent
-  - medium: Most fields verified but some uncertainty
-  - low: Significant uncertainty or inconsistencies
-- Update any fields that can be corrected or filled based on external sources.
-
-FIELDS (all required):
-- Country
-- confidence ("high"/"medium"/"low")
-- Limit_FTB_OOO (verify or correct, or null)
-- Limit_SSB_BTL (verify or correct, or null)
-- Other_Limits (verify or correct, or null)
-- Exception_Quota (verify or correct, or null)
-- Legal_Form (verify or correct)
-- Implementation_Status (verify or correct)
-- Notes (verify or correct, or null)
-- corrections (array of strings describing any corrections made)
-- evidence (short quote supporting the validation)
-
-{search_note}
-{search_results_text}
-
-INPUT:
-{table_text}"""
-        
-        try:
-            llm = self._get_llm(temperature=0.0)
-            res = (llm | StrOutputParser()).invoke([HumanMessage(content=prompt)])
-            parsed = safe_json_loads_list(res, default=[{} for _ in table_rows])
-            if len(parsed) < len(table_rows):
-                parsed.extend([{}] * (len(table_rows) - len(parsed)))
-            return parsed[:len(table_rows)]
-        except Exception as e:
-            logger.error(f"Error in validate_ltv_table: {e}")
-            return [{} for _ in table_rows]
     
     def get_rag_context(self, query: str, top_k: int = 5) -> str:
         """

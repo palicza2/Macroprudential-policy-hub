@@ -23,10 +23,9 @@ df = build_dti_lti_comparison_df_structured(
     analyzer, 
     validate_with_ai=False, 
     final_validation_with_search=False,
-    search_config=None
 )
 
-print(f"\n=== Final Result ===")
+print("\n=== Final Result ===")
 print(f"Total rows: {len(df)}")
 print(f"Countries: {sorted(df['Country'].unique().tolist()) if not df.empty and 'Country' in df.columns else []}")
 

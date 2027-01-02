@@ -5,7 +5,7 @@ Builds structured comparison table using new data model.
 
 import logging
 from pathlib import Path
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict
 
 import pandas as pd
 
@@ -97,9 +97,7 @@ def apply_expert_corrections(df: pd.DataFrame) -> pd.DataFrame:
 def build_dti_lti_comparison_df_structured(
     bbm_full: pd.DataFrame,
     analyzer,
-    validate_with_ai: bool = True,
-    final_validation_with_search: bool = True,
-    search_config: Optional[Dict[str, Any]] = None
+    validate_with_ai: bool = True
 ) -> pd.DataFrame:
     """
     Build structured DTI/LTI comparison DataFrame using new data model.
@@ -108,7 +106,6 @@ def build_dti_lti_comparison_df_structured(
         bbm_full: Full BBM dataframe
         analyzer: LLMAnalyzer instance
         validate_with_ai: Whether to validate extracted rules with AI
-        final_validation_with_search: Whether to perform final validation with external search
         
     Returns:
         DataFrame with structured DTI/LTI rules
@@ -193,9 +190,7 @@ def build_dti_lti_comparison_df_structured(
         rules = validate_rules_with_ai(
             rules,
             analyzer,
-            descriptions,
-            use_external_search=False,  # First pass: ESRB only
-            search_config=search_config
+            descriptions
         )
     
     if not rules:

@@ -115,8 +115,8 @@ def normalize_institutional_setup(inst: Any) -> Optional[Dict[str, Any]]:
 
 def rate_range(low: float, high: float) -> str:
     """Rates in percent, never rounded to one decimal: 0.45-1.75%, 1-2%, 0.5%."""
-    low, high = f"{round(low, 2):g}", f"{round(high, 2):g}"
-    return f"{high}%" if low == high else f"{low}-{high}%"
+    bottom, top = f"{round(low, 2):g}", f"{round(high, 2):g}"
+    return f"{top}%" if bottom == top else f"{bottom}-{top}%"
 
 
 def osii_status_from_rates(
@@ -221,7 +221,7 @@ def profile_from_supabase_rows(
         "ccyb": {
             "rate": ccyb_rate,
             "date": now.iloc[0]["date"].strftime("%Y-%m-%d"),
-            "status": "Active" if ccyb_rate > 0 else "Inactive",
+            "status": "Active" if (ccyb_rate or 0) > 0 else "Inactive",
             "announced": [
                 {"rate": _safe_float(row["rate"]), "date": row["date"].strftime("%Y-%m-%d")}
                 for _, row in ccyb_announced(decisions.assign(iso2=iso2)).iterrows()

@@ -109,3 +109,5 @@ tr:hover td { background: #f8fafc; }
 .dot--announced {
     background: #f59e0b;
 }
+
+a.term { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }

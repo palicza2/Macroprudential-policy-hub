@@ -96,7 +96,7 @@ def ccyb_schedule(ccyb_df: pd.DataFrame) -> pd.DataFrame:
     key = "country" if "country" in df.columns else "iso2"
     kept = []
     for _, group in df.sort_values(["_decided", "date"], kind="stable").groupby(key):
-        rows = []
+        rows: list = []
         for row in group.to_dict("records"):
             applies = [r for r in rows if r["date"] <= row["date"]]
             if row["_confirms"] and applies and applies[-1]["rate"] == row["rate"]:
@@ -111,7 +111,7 @@ def ccyb_in_force(ccyb_df: pd.DataFrame, today=None) -> pd.DataFrame:
     """
     The CCyB rate that applies today, one row per country.
 
-    `credit_gap` comes from the newest decision, which is usually a later confirmation.
+    `credit_gap` and its date come from the newest decision, which is usually a later confirmation.
     """
     today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
     schedule = ccyb_schedule(ccyb_df)
@@ -122,7 +122,10 @@ def ccyb_in_force(ccyb_df: pd.DataFrame, today=None) -> pd.DataFrame:
     if {"credit_gap", "decision_date"} <= set(ccyb_df.columns):
         newest = ccyb_df.assign(_decided=pd.to_datetime(ccyb_df["decision_date"], errors="coerce"))
         newest = newest.sort_values(["_decided", "date"], kind="stable").groupby(key).tail(1)
-        now["credit_gap"] = now[key].map(newest.set_index(key)["credit_gap"])
+        newest = newest.set_index(key)
+        for column in ("credit_gap", "credit_gap_date"):
+            if column in newest.columns:
+                now[column] = now[key].map(newest[column])
     return now
 
 
