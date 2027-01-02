@@ -58,6 +58,25 @@ def plotly_script_tag() -> str:
     )
 
 
+def draw_when_visible(plot: str) -> str:
+    """Hold a chart back until it has a size.
+
+    In a hidden tab Plotly measures every text as 0 wide and remembers it, so legends and axis labels overlap
+    even after a redraw. Scripts in a <template> run only when its content is put on the page.
+    """
+    return (
+        '<div style="height:100%; width:100%;"><template>' + plot + "</template><script>"
+        "(function(box) {"
+        " new ResizeObserver(function(entries, observer) {"
+        " if (!box.offsetWidth || !box.offsetHeight) return;"
+        " observer.disconnect();"
+        ' box.replaceChildren(document.importNode(box.querySelector("template").content, true));'
+        " }).observe(box);"
+        " })(document.currentScript.parentElement);"
+        "</script></div>"
+    )
+
+
 # The chart fills the frame exactly. The title is page text because Plotly titles do not wrap on narrow screens.
 PLOT_PAGE = """<!DOCTYPE html>
 <html lang="en">
@@ -78,10 +97,10 @@ PLOT_PAGE = """<!DOCTYPE html>
     <h1>{title}</h1>
     <div id="chart">{plot}</div>
     <script>
-        // The frame can load or change size while its tab is hidden
+        // The frame can change size after the chart is drawn
         new ResizeObserver(function() {{
             var plot = document.getElementById("plot");
-            if (plot.offsetWidth && plot.offsetHeight) Plotly.Plots.resize(plot);
+            if (plot && plot.offsetWidth && plot.offsetHeight) Plotly.Plots.resize(plot);
         }}).observe(document.getElementById("chart"));
     </script>
 </body>
@@ -98,7 +117,7 @@ def write_plot_html(base_dir: Path, plots_dir: Path, name: str, fig: Any) -> str
     plot = fig.to_html(full_html=False, include_plotlyjs=False, div_id="plot")
     path = plots_dir / f"{name}.html"
     path.write_text(
-        PLOT_PAGE.format(title=html.escape(title), plotly_script=plotly_script_tag(), plot=plot),
+        PLOT_PAGE.format(title=html.escape(title), plotly_script=plotly_script_tag(), plot=draw_when_visible(plot)),
         encoding="utf-8",
     )
     return rel_path(base_dir, path)

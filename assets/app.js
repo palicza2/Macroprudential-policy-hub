@@ -22,7 +22,7 @@ function activateTab(tabName, updateHash, clickedLink) {
         section.classList.toggle('active', section.id === 'tab-' + tabName);
     });
 
-    // Charts drawn while their tab was hidden get a default width; fit them now.
+    // The window can change size while a tab is hidden; fit its charts now.
     if (window.Plotly) {
         document.querySelectorAll('.tab-content.active .js-plotly-plot').forEach(function(plot) {
             if (plot.offsetParent) window.Plotly.Plots.resize(plot);
