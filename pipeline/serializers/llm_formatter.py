@@ -28,6 +28,11 @@ def _level(item):
     return f"{low:g}-{_rate(high)}, depending on the bank" if low is not None and low < high else _rate(high)
 
 
+def has_capital_data(status):
+    """The ESRB capital files list every country they cover with a CCyB rate, also at 0%. Same rule in app.js."""
+    return bool(status.get('ccyb') or status.get('osii') or (status.get('syrb') or {}).get('rate') is not None)
+
+
 def syrb_facts(status):
     """One line per kind of SyRB, so a 0% general rate cannot hide a sectoral buffer."""
     syrb = status.get('syrb') or {}
@@ -80,8 +85,14 @@ def format_profile_for_llm(profile_data):
     text += "Current Status:\n"
     if status.get('ccyb'):
         text += f"- Countercyclical Capital Buffer (CCyB): {_rate(status['ccyb'].get('rate'))}\n"
-    text += "- SyRB means Systemic Risk Buffer\n"
-    text += "".join(f"- {line}\n" for line in syrb_facts(status))
+    if has_capital_data(status):
+        text += "- SyRB means Systemic Risk Buffer\n"
+        text += "".join(f"- {line}\n" for line in syrb_facts(status))
+    else:
+        text += (
+            "- Capital buffers (CCyB, SyRB, O-SII): NO DATA, because the ESRB files used here do not cover this country. "
+            "Say that this page has no data on its capital buffers. Never write that it has no buffers or that none are in force\n"
+        )
     if status.get('osii'):
         text += f"- Other Systemically Important Institutions (O-SII) buffer, highest rate: {_rate(status['osii'].get('rate'))}\n"
     if status.get('bbm'):
@@ -101,6 +112,8 @@ def format_profile_for_llm(profile_data):
             if k.startswith('ai_') or not v:
                 continue
             text += f"- {k}: {v}\n"
+    else:
+        text += "\nInstitutional Setup: NO DATA. Write only the first paragraph and do not say who decides.\n"
     text += "\nRecent Changes (Last 12 Months), each with the date it applies from:\n"
     for change in changes[:5]:
         date_str = change.get('date', 'N/A')

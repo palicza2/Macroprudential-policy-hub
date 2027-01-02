@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from typing import Dict
+
 import pandas as pd
 
+from utils.countries import NAMES
 from utils.dataframe import ccyb_in_force, is_in_force
 
 
@@ -19,6 +22,7 @@ def build_capital_overall_df(
     - GSII/O-SII: max rate per country (from capital-based measures workbook)
     - SyRB: max GENERAL SyRB per country, measures in force only
     - sSyRB: max SECTORAL SyRB per country, measures in force only
+    - TOTAL: all of these without sSyRB, which covers only some exposures. The ESRB leaves it out as well.
     """
     out = pd.DataFrame()
 
@@ -80,7 +84,7 @@ def build_capital_overall_df(
     out["GSII/O-SII"] = out["ISO2"].map(osii_series).fillna(0.0)
     out["SyRB"] = out["ISO2"].map(syrb_general).fillna(0.0)
     out["sSyRB"] = out["ISO2"].map(syrb_sectoral).fillna(0.0)
-    out["TOTAL"] = out[["CCoB", "CCyB", "GSII/O-SII", "SyRB", "sSyRB"]].sum(axis=1)
+    out["TOTAL"] = out[["CCoB", "CCyB", "GSII/O-SII", "SyRB"]].sum(axis=1)
     
     # Validáció: 3% feletti értékek ellenőrzése
     import logging
@@ -102,3 +106,29 @@ def build_capital_overall_df(
     out = out.sort_values(["TOTAL", "ISO2"], ascending=[False, True]).reset_index(drop=True)
     return out
 
+
+def totals_above_any_bank(capital_df: pd.DataFrame, osii_df: pd.DataFrame) -> Dict[str, float]:
+    """
+    Countries where no bank has the highest rate of every buffer, with the highest total of a single bank.
+
+    The ESRB gives each bank's combined requirement. Its overview can be a quarter old, so today's CCyB replaces the one in it.
+    """
+    if capital_df is None or osii_df is None or "combined_rate" not in osii_df.columns:
+        return {}
+    banks = osii_df.assign(rest=pd.to_numeric(osii_df["combined_rate"]) - pd.to_numeric(osii_df["bank_ccyb"]))
+    highest = capital_df["ISO2"].map(banks.groupby("iso2")["rest"].max()) + capital_df["CCyB"]
+    lower = capital_df["TOTAL"] - highest > 0.005
+    return dict(zip(capital_df["ISO2"][lower], highest[lower].round(2)))
+
+
+def capital_note(capital_df: pd.DataFrame, osii_df: pd.DataFrame) -> str:
+    """How to read the total, for the page."""
+    note = (
+        "TOTAL adds the highest rate of each buffer that covers all exposures, so it is the most a bank can face. "
+        "Sectoral buffers (sSyRB) cover only some exposures. They are shown next to the total (diamonds in the chart) and are not part of it."
+    )
+    lower = totals_above_any_bank(capital_df, osii_df)
+    if lower:
+        listed = ", ".join(f"{NAMES.get(iso2, iso2)} ({rate:g}%)" for iso2, rate in sorted(lower.items()))
+        note += f" Where no bank has the highest rate of every buffer, the highest total of a single bank is lower: {listed}."
+    return note

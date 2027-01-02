@@ -7,8 +7,8 @@ from prompts import SYSTEM_CONTEXT_LAST_12M, current_month_note
 
 
 COUNT_RULES = (
-    "DATA counts countries at the end of each month. Use ONLY DATA: give the first and "
-    "latest count, whether it rose, fell or stayed the same between them, and the months in which it changed. Do not guess at reasons, objectives or risks, and "
+    "DATA counts countries at the end of each month, and on the latest day if the last month is not over. Use ONLY DATA: give the first and "
+    "latest count with their dates as written there, whether it rose, fell or stayed the same between them, and the months in which it changed. Do not guess at reasons, objectives or risks, and "
     "do not name countries. Start with a strong topic sentence. Write ONE paragraph of 3-4 sentences."
 )
 
@@ -117,7 +117,7 @@ def build_chart_tasks(
             id="bbm_analysis",
             data=active_bbm_str,
             temp=0.3,
-            prompt="Describe the borrower-based measures in force: which types are most common and which countries combine several. Give a date only if DATA lists it. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
+            prompt="Describe the borrower-based measures in force: how many countries use each type, from the most to the least common, and which countries combine the most types. If you name only some of the countries of a group, say that they are examples. Start with a strong topic sentence. Write ONE paragraph of 5-6 sentences.",
         ),
         LLMTask(
             id="bbm_diffusion_analysis",
@@ -144,9 +144,9 @@ def build_chart_tasks(
             data=capital_overall_str,
             temp=0.25,
             prompt=(
-                "Compare the capital buffer stacks of the countries: CCoB, CCyB, GSII/O-SII, SyRB and sSyRB in %, with their TOTAL. "
+                "Compare the capital buffer stacks of the countries: CCoB, CCyB, GSII/O-SII and SyRB in %, with their TOTAL. "
                 "The table shows today's rates, so say nothing about changes over time. TOTAL adds the highest rate of each buffer, "
-                "so it is an upper bound: sectoral buffers (sSyRB) apply only to some exposures. "
+                "so it is an upper bound. Sectoral buffers (sSyRB) apply only to some exposures and are not part of TOTAL: never add them to it, and if you mention one, say so. "
                 "Name the highest and lowest totals; when you explain a total, give every component above zero. Write ONE paragraph of 5-6 sentences."
             ),
         ),

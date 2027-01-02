@@ -34,16 +34,23 @@ def get_base64(path):
     if not path or not path.exists(): return None
     return base64.b64encode(path.read_bytes()).decode('utf-8')
 
-def df_to_string(df, rows=50):
+def df_to_string(df):
+    """The whole table: a cut would make the model describe the first countries as if they were all."""
     if df is None or df.empty: return NO_DATA
-    # Megemeltük a limitet 50-re, hogy minden ország beleférjen
-    return df.head(rows).to_markdown(index=False)
+    return df.to_markdown(index=False)
 
 def month_end_facts(df, months=13):
-    """Count at both ends of the period and every month it changed, worked out here so the model cannot misread a table."""
+    """
+    Count at both ends of the period and every month it changed, worked out here so the model cannot misread a table.
+
+    A month that is not over yet is given as its latest day, next to the last `months` full months.
+    """
     if df is None or df.empty or "date" not in df.columns: return ""
     df = df.assign(date=pd.to_datetime(df["date"])).sort_values("date")
-    df = df.groupby(df["date"].dt.strftime("%Y-%m")).last().drop(columns="date").tail(months).astype(int)
+    latest = df["date"].iloc[-1]
+    running = not latest.is_month_end
+    df = df.groupby(df["date"].dt.strftime("%Y-%m")).last().drop(columns="date").tail(months + running).astype(int)
+    end = f"on {latest:%Y-%m-%d}" if running else f"at the end of {df.index[-1]}"
     lines = []
     for name, counts in df.items():
         first, last = counts.iloc[0], counts.iloc[-1]
@@ -53,7 +60,7 @@ def month_end_facts(df, months=13):
             for month, before, after in zip(counts.index[1:], counts.iloc[:-1], counts.iloc[1:]) if before != after
         ]
         lines.append(
-            f"{name}: {first} countries at the end of {counts.index[0]}, {last} at the end of {counts.index[-1]} ({trend}). "
+            f"{name}: {first} countries at the end of {counts.index[0]}, {last} {end} ({trend}). "
             f"Months in which the count changed: {'; '.join(changes) or 'none'}."
         )
     return "\n".join(lines)
@@ -61,9 +68,10 @@ def month_end_facts(df, months=13):
 def capital_facts(df):
     """Each country's total with all of its parts, highest first."""
     if df is None or df.empty: return ""
-    parts = ["CCoB", "CCyB", "GSII/O-SII", "SyRB", "sSyRB"]
+    parts = ["CCoB", "CCyB", "GSII/O-SII", "SyRB"]
     return "\n".join(
         f"{row['ISO2']}: TOTAL {row['TOTAL']:g}% = " + " + ".join(f"{p} {row[p]:g}%" for p in parts if row[p] > 0)
+        + (f"; not in the total: sSyRB {row['sSyRB']:g}% on some exposures" if row["sSyRB"] > 0 else "")
         for _, row in df.sort_values("TOTAL", ascending=False).iterrows()
     )
 
@@ -139,6 +147,20 @@ def bbm_table(df):
         table["applies from"] = pd.to_datetime(table["applies from"], errors="coerce").dt.strftime("%Y-%m-%d")
     # A line break inside a cell would cut the row in two
     return df_to_string(table.map(lambda v: " ".join(v.split()) if isinstance(v, str) else v))
+
+def bbm_type_facts(df):
+    """Which countries have which type of borrower-based measure in force, counted here."""
+    if df is None or df.empty: return NO_DATA
+    names = {"DTI": "Debt-to-income (DTI)"}
+    pairs = df[["country", "measure_type"]].dropna().drop_duplicates()
+    pairs = pairs.assign(measure_type=pairs["measure_type"].replace(names)).sort_values(["country", "measure_type"])
+    by_type = sorted(pairs.groupby("measure_type")["country"], key=lambda g: (-len(g[1]), g[0]))
+    by_country = sorted(pairs.groupby("country")["measure_type"], key=lambda g: (-len(g[1]), g[0]))
+    lines = [f"{pairs['country'].nunique()} countries have at least one measure in force.", "COUNTRIES BY TYPE OF MEASURE"]
+    lines += [f"{name}: {len(found)} {'country' if len(found) == 1 else 'countries'}: {', '.join(found)}" for name, found in by_type]
+    lines += ["TYPES OF MEASURE BY COUNTRY"]
+    lines += [f"{name}: {len(found)} {'type' if len(found) == 1 else 'types'}: {', '.join(found)}" for name, found in by_country]
+    return "\n".join(lines)
 
 def osii_by_country_table(df):
     """Highest O-SII/G-SII rate and number of banks per country, in percent."""
@@ -908,7 +930,7 @@ INPUT:
         )
         ccyb_decisions_str = ccyb_decision_facts(data_inputs.get('ccyb_decisions_df'), ccyb_df)
         active_syrb_str = df_to_string(data_inputs.get('active_syrb_df'))
-        active_bbm_str = bbm_table(data_inputs.get('active_bbm_df'))
+        active_bbm_str = bbm_type_facts(data_inputs.get('active_bbm_df'))
         bbm_decisions_str = bbm_table(data_inputs.get('bbm_decisions_df'))
         ltv_table_str = df_to_string(data_inputs.get('ltv_table_df'))
         capital_overall_str = capital_facts(data_inputs.get('capital_overall_df')) or NO_DATA

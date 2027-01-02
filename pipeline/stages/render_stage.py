@@ -10,9 +10,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional, TYPE_CHECKING
 
+from capital_overall import capital_note
 from render import render_report, df_to_html_table, render_capital_overall_table
 from country_profiles.profile_mapper import (
-    merge_profiles,
+    merge_all_profiles,
     profile_from_supabase_rows,
 )
 
@@ -355,14 +356,7 @@ class RenderStage:
             supabase_countries_data = self._fetch_countries_data_from_supabase()
             pipeline_profiles = ctx.countries_data or {}
             if supabase_countries_data:
-                merged = {}
-                names = set(pipeline_profiles) | set(supabase_countries_data)
-                for name in names:
-                    merged[name] = merge_profiles(
-                        pipeline_profiles.get(name),
-                        supabase_countries_data.get(name),
-                    )
-                countries_data = merged
+                countries_data = merge_all_profiles(pipeline_profiles, supabase_countries_data)
                 logger.info(
                     "Merged %s pipeline + %s Supabase country profiles",
                     len(pipeline_profiles),
@@ -396,6 +390,7 @@ class RenderStage:
             all_sii_table_html=all_sii_table_html,
             osii_by_country=osii_by_country,
             ccyb_note=ccyb_announced_note(data.get("ccyb_df")),
+            capital_note=capital_note(capital_overall_df, data.get("osii_df")),
             supabase_url=supabase_url,
             supabase_key=supabase_key,
             reuse_plots=reuse_plots,

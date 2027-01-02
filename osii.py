@@ -157,7 +157,7 @@ def build_osii_table_html(osii_by_country: Dict[str, pd.DataFrame], selected_cou
                 <tr class="{status_class}">
                     <td class="bank-name"><strong>{bank_name}</strong></td>
                     <td class="lei-code">{lei_code}</td>
-                    <td class="buffer-type">{row.get('buffer_type', 'N/A')}</td>
+                    <td class="buffer-type">{row['buffer_type'] if pd.notna(row.get('buffer_type')) else '-'}</td>
                     <td class="rate-cell">{gsii_display}</td>
                     <td class="rate-cell">{osii_display}</td>
                     <td class="status-cell"><span class="status-badge status-{status.lower().replace(' ', '-')}">{status}</span></td>
@@ -274,7 +274,7 @@ def build_all_sii_institutions_table_html(osii_df: Optional[pd.DataFrame]) -> st
         if len(lei_code) > 12 and lei_code != '-':
             lei_code = lei_code[:4] + "..." + lei_code[-4:]
         
-        buffer_type = row.get('buffer_type', 'N/A')
+        buffer_type = row['buffer_type'] if pd.notna(row.get('buffer_type')) else '-'
         country = row.get('country', 'N/A')
         iso2 = row.get('iso2', '')
         
