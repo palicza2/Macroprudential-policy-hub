@@ -137,8 +137,7 @@ class InstitutionTests(unittest.TestCase):
         self.assertEqual(inst, {"legal_basis": "MNB Act", "source_url": "https://www.mnb.hu/", "key_regulations": [], "ai_description": "text"})
 
     def test_model_is_not_asked_for_them(self):
-        analyzer = llm_analysis.LLMAnalyzer.__new__(llm_analysis.LLMAnalyzer)
-        analyzer.config = {"model_name": "m"}
+        analyzer = llm_analysis.LLMAnalyzer({"model_name": "m"})
         with patch.object(llm_analysis, "_cache") as cache:
             cache.get.return_value = '{"description": "<p>The MNB decides.</p>", "confidence_score": 1.0}'
             text = analyzer.generate_institutional_description("Hungary", {"legal_basis": "MNB Act"})

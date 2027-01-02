@@ -29,6 +29,7 @@ def run_tasks(
     
     for t in tasks:
         logger.info(f"  🧠 Elemzés: {t.id}...")
+        answer = {}  # the last raw answer of the model, for the cache
 
         # An empty table would make the model write from memory
         if t.data.strip() == NO_DATA:
@@ -53,19 +54,14 @@ def run_tasks(
             temperature=t.temp
         ) if cacheable else None
         
-        if cached_response:
-            logger.debug(f"  ✅ Cache hit for {t.id}")
-            results[t.id] = analyzer._clean_text(cached_response, is_global=t.clean_global)
-            continue
-        
-        # Cache miss - make API call with exponential backoff retry
+        # Make API call with exponential backoff retry
         @retry_with_backoff(
             max_retries=default_retries + 1,  # +1 because first attempt is not a retry
             initial_delay=sleep_s,
             max_delay=60.0,
             exceptions=(Exception,)
         )
-        def _call_llm():
+        def _call_llm(correction):
             img_path = plot_paths.get(t.img) if t.img else None
             img_b64 = None
             if img_path and hasattr(img_path, "exists") and img_path.exists():
@@ -76,28 +72,33 @@ def run_tasks(
                 except Exception:
                     img_b64 = None
 
-            content = [{"type": "text", "text": full_prompt}]
+            content = [{"type": "text", "text": full_prompt + correction}]
             if img_b64:
                 content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}})
 
             llm = analyzer._get_llm(temperature=t.temp)
-            res = (llm | StrOutputParser()).invoke([HumanMessage(content=content)])
-            
-            # Cache the response
-            if cacheable:
+            answer["new"] = (llm | StrOutputParser()).invoke([HumanMessage(content=content)])
+            return analyzer._clean_text(answer["new"], is_global=t.clean_global)
+
+        def _ask(correction):
+            if cached_response and not correction:
+                logger.debug(f"  ✅ Cache hit for {t.id}")
+                return analyzer._clean_text(cached_response, is_global=t.clean_global)
+            return _call_llm(correction)
+
+        try:
+            results[t.id] = analyzer.guard.write(t.id, t.source or t.data, _ask, required=t.required)
+            # Only a text that passed the number check is worth keeping
+            passed = not any(e["text"] == t.id and e["outcome"] != "corrected" for e in analyzer.guard.entries)
+            if cacheable and passed and answer.get("new"):
                 _cache.set(
                     prompt=t.prompt,
-                    response=res,
+                    response=answer["new"],
                     data=t.data,
                     img_key=img_key,
                     model=model_name,
                     temperature=t.temp
                 )
-            
-            return analyzer._clean_text(res, is_global=t.clean_global)
-        
-        try:
-            results[t.id] = _call_llm()
         except Exception as exc:
             logger.warning(f"LLM task failed ({t.id}) after retries: {exc}")
             results[t.id] = "N/A"

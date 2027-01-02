@@ -72,11 +72,12 @@ The model is **Gemini 2.5 Flash Lite**, called through LangChain during the buil
 - If a country text denies a systemic risk buffer that is in force, the figures are shown instead.
 - When the model quotes an ESRB description, for example to propose a new borrower limit, the code checks that the quote is really there. Without a valid quote the result is not used. This shows that the passage exists, not that the model understood it correctly.
 - Descriptions of institutions show the stored legal basis and a link to the authority. The model is not asked to rate itself.
+- Every number in an AI text (rates, counts, dates, law numbers) is compared in code with the input of that text, and with the country it belongs to where the input shows it. A main text with a wrong number is written again, and if the error stays, nothing is published. Texts on single countries and news are left out instead (`utils/number_check.py`).
 - An optional LangGraph step checks claims against the data and, if set up, a web search. It is **off by default** (`RUN_GROUNDING`).
 
 **Limits**
 
-- AI texts can still contain mistakes. No automatic check compares every number in them with the tables, and there is no evaluation set yet.
+- AI texts can still contain mistakes. The number check does not see a right number with a wrong meaning, such as "lowered" for "raised" or a wrong "highest", and there is no evaluation set yet.
 - `knowledge_graph/` contains an experimental knowledge graph with retrieval (RAG). It is **switched off**: no text or figure on the site uses it.
 
 ## Supabase (optional)

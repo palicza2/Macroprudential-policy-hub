@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import llm_runner
-from llm_analysis import capital_facts, ccyb_decisions_table, month_end_facts
+from llm.number_guard import NumberGuard
+from llm_analysis import capital_facts, month_end_facts
 from llm_tasks import LLMTask, build_chart_tasks
 from pipeline.serializers.llm_formatter import denies_active_syrb, format_profile_for_llm, has_profile_data
 from syrb import syrb_in_force
@@ -71,7 +72,7 @@ class ChartCommentTests(unittest.TestCase):
         self.assertEqual([t.id for t in tasks if t.img and not t.data], [])
 
     def test_image_without_data_is_not_cached(self):
-        analyzer = MagicMock(config={"model_name": "m"})
+        analyzer = MagicMock(config={"model_name": "m"}, guard=NumberGuard())
         analyzer._clean_text.side_effect = lambda text, is_global: text
         with patch.object(llm_runner, "_cache") as cache, patch.object(llm_runner, "StrOutputParser") as parser:
             cache.get.return_value = "old"
@@ -91,11 +92,6 @@ class ChartCommentTests(unittest.TestCase):
     def test_capital_total_lists_every_part(self):
         df = pd.DataFrame([{"ISO2": "LU", "CCoB": 2.5, "CCyB": 0.5, "GSII/O-SII": 1.0, "SyRB": 0.0, "sSyRB": 0.0, "TOTAL": 4.0}])
         self.assertEqual(capital_facts(df), "LU: TOTAL 4% = CCoB 2.5% + CCyB 0.5% + GSII/O-SII 1%")
-
-    def test_later_ccyb_decision_is_marked(self):
-        table = ccyb_decisions_table(pd.DataFrame({"COUNTRY": ["PL", "HR"], "IMPLEMENTATION": ["2020-01-01", "2100-01-01"]}))
-        self.assertRegex(table, r"PL .*in force")
-        self.assertRegex(table, r"HR .*does not apply yet")
 
     def test_older_buffer_in_force_is_kept(self):
         df = pd.DataFrame({

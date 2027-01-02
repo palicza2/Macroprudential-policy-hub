@@ -1,7 +1,7 @@
 """Checks that stop the pipeline before incomplete output is cached or published."""
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 REQUIRED_TABLES = ("ccyb_df", "syrb_df", "bbm_df", "osii_df", "latest_ccyb_df", "latest_syrb_df")
 
@@ -32,3 +32,13 @@ def check_analyses(analyses: Dict[str, Any]) -> None:
     bad = sorted(set(missing + failed))
     if bad:
         raise QualityGateError(f"{len(bad)} AI texts are missing: {', '.join(bad[:10])}")
+
+
+def check_ai_numbers(blocking: List[Dict[str, Any]]) -> None:
+    """Fail if a main AI text still has a number that its input does not state."""
+    if blocking:
+        listed = "; ".join(
+            f"{e['text']}: '{e['number']}'" + (f" for {e['country']}" if e["country"] else "") + f" {e['reason']}"
+            for e in blocking[:10]
+        )
+        raise QualityGateError(f"{len(blocking)} wrong numbers in AI texts: {listed}")

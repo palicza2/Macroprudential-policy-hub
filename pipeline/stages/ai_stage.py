@@ -10,6 +10,7 @@ from llm_analysis import LLMAnalyzer
 from grounding_validator import GroundingValidator
 from ccyb import prepare_ccyb_decisions
 from syrb import prepare_syrb_tables
+from utils.number_check import check_numbers
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +32,18 @@ class AIStage:
         self.run_grounding = run_grounding
         self.analyzer = LLMAnalyzer(llm_config)
     
+    def _keep_checked(self, before: Dict[str, Any], after: Dict[str, Any]) -> Dict[str, Any]:
+        """The validator rewrites texts and may add numbers from a web search: then the checked text stays."""
+        kept = dict(after)
+        for text_id, source in self.analyzer.guard.sources.items():
+            if text_id not in before or after.get(text_id) == before[text_id]:
+                continue
+            problems = check_numbers(after.get(text_id), source)
+            if problems:
+                logger.warning("Revision of %s not used: %s", text_id, "; ".join(map(str, problems)))
+                kept[text_id] = before[text_id]
+        return kept
+
     def process(
         self,
         ccyb_full,
@@ -66,7 +79,7 @@ class AIStage:
         if self.run_grounding:
             logger.info("3b. Grounded Validation...")
             validator = GroundingValidator(self.llm_config, self.search_config, self.analyzer._clean_text)
-            analyses = validator.run(analyses, analysis_inputs, data)
+            analyses = self._keep_checked(analyses, validator.run(analyses, analysis_inputs, data))
         
         # Knowledge Graph AI Analysis - TEMPORARILY DISABLED
         analyses['knowledge_graph_analysis'] = "Knowledge graph analysis is temporarily disabled for performance optimization."

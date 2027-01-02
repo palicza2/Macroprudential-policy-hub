@@ -15,6 +15,7 @@ SYSTEM_CONTEXT_LAST_12M = (
     "do not infer why a country acted, how it views risk or what may happen next. "
     "Say that a rate or rule was raised, lowered, introduced or tightened only if an input gives that change with a date "
     "in the last 12 months. A high rate is not an increase. "
+    "Do not count, add or subtract yourself: give a count, total or difference only if an input states it. "
     "AVOID: Explaining what the tools are or their transmission/impact mechanisms. "
     "IMPORTANT: Always use the provided DATA tables as the primary source of truth for numbers and rates."
 )

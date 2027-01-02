@@ -17,7 +17,11 @@ from llm_tasks import NO_DATA, build_chart_tasks, build_section_tasks, build_glo
 from llm_runner import run_tasks, run_task
 from knowledge_graph import KnowledgeGraphRAG
 from llm.cache import LLMCache
+from llm.number_guard import NumberGuard
+from utils.dataframe import ccyb_in_force
+from utils.countries import country_name
 from utils.evidence import quote_in_source
+from utils.number_check import check_numbers
 from utils.json_parser import safe_json_loads_list, safe_json_loads_dict
 
 load_dotenv()
@@ -63,11 +67,78 @@ def capital_facts(df):
         for _, row in df.sort_values("TOTAL", ascending=False).iterrows()
     )
 
-def ccyb_decisions_table(df):
-    """The decisions with a plain statement of whether each rate applies today."""
+def _plain_rate(text):
+    """2.00% -> 2%"""
+    number = pd.to_numeric(str(text).rstrip("%"), errors="coerce")
+    return "" if pd.isna(number) else f"{number:g}%"
+
+def ccyb_decision_facts(df, ccyb_df=None, today=None):
+    """
+    One sentence per CCyB decision, with the counts worked out here.
+
+    From a table with several date columns the model wrote the decision date as the day a rate was implemented.
+    """
     if df is None or df.empty: return NO_DATA
-    later = pd.to_datetime(df["IMPLEMENTATION"], errors="coerce") > pd.Timestamp.now()
-    return df_to_string(df.assign(APPLIES=later.map({True: "announced, does not apply yet", False: "in force"})))
+    today = pd.Timestamp(today) if today is not None else pd.Timestamp.now().normalize()
+    df = df.assign(_start=pd.to_datetime(df["IMPLEMENTATION"], errors="coerce")).dropna(subset=["_start"])
+    df = df.sort_values("_start", kind="stable")
+
+    def sentence(row, applies):
+        new, old = _plain_rate(row.get("NEW_RATE")), _plain_rate(row.get("PREVIOUS_RATE"))
+        change = pd.to_numeric(str(row.get("CHANGE")).rstrip("%"), errors="coerce")
+        if pd.isna(change) or not old:
+            what = f"a CCyB rate of {new}"
+        elif change == 0:
+            what = f"an unchanged CCyB rate of {new}"
+        else:
+            verb = "an increase" if change > 0 else "a cut"
+            what = f"{verb} of the CCyB rate from {old} to {new} ({abs(change):g} percentage points)"
+        text = f"{country_name(row['COUNTRY'])}: {what}"
+        decided = pd.to_datetime(row.get("ANNOUNCEMENT"), errors="coerce")
+        if pd.notna(decided):
+            text += f", decided on {decided:%Y-%m-%d}"
+        text += (f", applies since {row['_start']:%Y-%m-%d} and is in force today" if applies
+                 else f", applies only from {row['_start']:%Y-%m-%d} and is NOT in force today")
+        reasons = row.get("JUSTIFICATION")
+        reasons = reasons.strip() if isinstance(reasons, str) else ""
+        return text + (f". Reasons given: {reasons}." if reasons else ". No reasons given.")
+
+    def group(rows, applies, title):
+        # Named one by one: "5 decisions by 4 countries" alone was read as five countries
+        steps = rows.groupby("COUNTRY", sort=False).size()
+        named = ", ".join(country_name(c) + (f" ({n} steps)" if n > 1 else "") for c, n in steps.items())
+        head = f"{title}: {len(steps)} {'country' if len(steps) == 1 else 'countries'}: {named or 'none'}"
+        return "\n".join([head] + [f"- {sentence(row, applies)}" for _, row in rows.iterrows()])
+
+    later = df["_start"] > today
+    rates = ccyb_in_force(ccyb_df, today)
+    # Without the total the model took the countries listed here for all countries with a CCyB
+    total = "" if rates.empty else f" In total {(rates['rate'] > 0).sum()} of {len(rates)} countries have a CCyB above 0% in force today."
+    return (
+        f"These are only the latest {len(df)} CCyB decisions, in the order in which the rates start to apply, "
+        f"not all countries with a CCyB.{total}\n"
+        + group(df[~later], True, "RATE CHANGED BY A RECENT DECISION, IN FORCE TODAY") + "\n"
+        + group(df[later], False, "ANNOUNCED, NOT IN FORCE TODAY")
+    )
+
+BBM_COLUMNS = {
+    "country": "country", "iso2": "country", "measure_type": "measure", "type": "measure",
+    "status": "status", "date": "applies from", "description": "details", "details": "details",
+}
+
+def bbm_table(df):
+    """Borrower-based measures with the start date as the only date: the full table also holds the decision date."""
+    if df is None or df.empty: return NO_DATA
+    table = {}
+    for column in df.columns:
+        name = BBM_COLUMNS.get(str(column).lower())
+        if name and name not in table:
+            table[name] = df[column]
+    table = pd.DataFrame(table)
+    if "applies from" in table:
+        table["applies from"] = pd.to_datetime(table["applies from"], errors="coerce").dt.strftime("%Y-%m-%d")
+    # A line break inside a cell would cut the row in two
+    return df_to_string(table.map(lambda v: " ".join(v.split()) if isinstance(v, str) else v))
 
 def osii_by_country_table(df):
     """Highest O-SII/G-SII rate and number of banks per country, in percent."""
@@ -82,6 +153,7 @@ class LLMAnalyzer:
     def __init__(self, config, rag_retriever=None):
         self.config = config
         self.rag_retriever = rag_retriever  # Optional RAG retriever for knowledge graph context
+        self.guard = NumberGuard()
 
     def _get_llm(self, temperature):
         api_key_env = self.config.get("api_key_env", "GOOGLE_API_KEY")
@@ -198,10 +270,20 @@ class LLMAnalyzer:
             # Ellenőrizzük a hosszt
             if len(results) < len(text_list):
                 results.extend([""] * (len(text_list) - len(results)))
-            return results[:len(text_list)]
+            return [self._checked_keywords(found, str(text)[:500]) for found, text in zip(results, text_list)]
         except Exception as e:
             logger.error(f"Error in extract_keywords: {e}")
             return [""] * len(text_list)
+
+    @staticmethod
+    def _checked_keywords(keywords, text):
+        """Leave out a keyword with a number that its own item does not state."""
+        parts = re.split(r",\s+", keywords)
+        kept = [part for part in parts if not check_numbers(part, text)]
+        if len(kept) == len(parts):
+            return keywords
+        logger.warning("Keywords with a number that is not in the ESRB text were left out: %s", [p for p in parts if p not in kept])
+        return ", ".join(kept)
 
     def extract_ltv_fields(self, text_list):
         if not text_list:
@@ -697,16 +779,34 @@ INPUT:
             logger.error(f"Error in classify_news_tags: {e}")
             return [[] for _ in text_list]
 
-    def summarize_text(self, text: str, instruction: str = "") -> str:
+    def _write_checked(self, text_id, prompt, source, temperature, read, country=""):
+        """Ask for one text whose numbers must be in `source`; "" if the model keeps a wrong one. `read` turns the answer into the text."""
+        cache_key = dict(prompt=prompt, model=self.config.get("model_name", ""), temperature=temperature)
+        cached, answer = _cache.get(**cache_key), {}
+
+        def ask(correction):
+            if cached and not correction:
+                return read(cached)
+            llm = self._get_llm(temperature=temperature)
+            answer["new"] = (llm | StrOutputParser()).invoke([HumanMessage(content=prompt + correction)])
+            return read(answer["new"])
+
+        text = self.guard.write(text_id, source, ask, required=False, country=country)
+        if text and answer:
+            _cache.set(response=answer["new"], **cache_key)
+        return text
+
+    def summarize_text(self, text: str, instruction: str = "", text_id: str = "summary", country: str = "") -> str:
         """
         Summarize a single text using LLM.
         
         Args:
             text: Text to summarize
             instruction: Optional instruction for the summarization task
+            text_id, country: Names for the log and the run report
         
         Returns:
-            Summarized text
+            Summarized text, or "" if it failed or kept a number that is not in the text
         """
         if not text:
             return ""
@@ -718,18 +818,8 @@ TEXT:
 
 Return a concise summary."""
         
-        # Check cache
-        model_name = self.config.get("model_name", "")
-        cached_response = _cache.get(prompt=prompt, model=model_name, temperature=0.3)
-        if cached_response:
-            return self._clean_text(cached_response, is_global=False)
-        
         try:
-            llm = self._get_llm(temperature=0.3)
-            res = (llm | StrOutputParser()).invoke([HumanMessage(content=prompt)])
-            # Cache the response
-            _cache.set(prompt=prompt, response=res, model=model_name, temperature=0.3)
-            return self._clean_text(res, is_global=False)
+            return self._write_checked(text_id, prompt, text[:2000], 0.3, self._clean_text, country)
         except Exception as e:
             logger.error(f"Error in summarize_text: {e}")
             return ""
@@ -747,29 +837,27 @@ Return a concise summary."""
         if not setup_data:
             return ""
         setup_str = "\n".join(f"- {k}: {v}" for k, v in setup_data.items() if v is not None and str(v).strip())
+        extra = f"ADDITIONAL CONTEXT: {profile_context[:2000]}" if profile_context else ""
         prompt = f"""TASK: Write a 2-3 paragraph description of the institutional setup of macroprudential policy for {country}.
 Use ONLY the data below. Do not add facts that are not in it. If the data is sparse, write less.
 
 STRUCTURED DATA:
 {setup_str}
-{f"ADDITIONAL CONTEXT: {profile_context[:800]}" if profile_context else ""}
+{extra}
 
 OUTPUT: Return valid JSON only, with this exact key:
 - "description": string, 2-3 paragraphs of prose (HTML allowed: <b>, <p>)"""
-        model_name = self.config.get("model_name", "")
-        cached_response = _cache.get(prompt=prompt, model=model_name, temperature=0.2)
-        if cached_response:
-            res = cached_response
-        else:
-            try:
-                llm = self._get_llm(temperature=0.2)
-                res = (llm | StrOutputParser()).invoke([HumanMessage(content=prompt)])
-                _cache.set(prompt=prompt, response=res, model=model_name, temperature=0.2)
-            except Exception as e:
-                logger.error(f"Error in generate_institutional_description: {e}")
-                return ""
-        out = safe_json_loads_dict(res, default={})
-        return self._clean_text(str(out.get("description") or ""), is_global=False)
+
+        def read(answer):
+            out = safe_json_loads_dict(answer, default={})
+            return self._clean_text(str(out.get("description") or ""), is_global=False)
+
+        try:
+            return self._write_checked(
+                f"institutional_setup_{country.lower().replace(' ', '_')}", prompt, f"{setup_str}\n{extra}", 0.2, read, country)
+        except Exception as e:
+            logger.error(f"Error in generate_institutional_description: {e}")
+            return ""
 
     def summarize_news_items(self, text_list):
         if not text_list:
@@ -801,7 +889,11 @@ INPUT:
             if len(parsed) < len(text_list):
                 parsed.extend([""] * (len(text_list) - len(parsed)))
             cleaned = [str(s).strip() if isinstance(s, str) else "" for s in parsed[:len(text_list)]]
-            return cleaned
+            # The page shows the publisher's own summary where this one is empty
+            return [
+                summary if self.guard.usable(f"news_item_{i}", summary, str(text)[:800]) else ""
+                for i, (summary, text) in enumerate(zip(cleaned, text_list), 1)
+            ]
         except Exception as e:
             logger.error(f"Error in summarize_news_items: {e}")
             return ["" for _ in text_list]
@@ -814,10 +906,10 @@ INPUT:
             syrb_changes_text(data_inputs.get('syrb_df')),
             bbm_changes_text(data_inputs.get('bbm_df')),
         )
-        ccyb_decisions_str = ccyb_decisions_table(data_inputs.get('ccyb_decisions_df'))
+        ccyb_decisions_str = ccyb_decision_facts(data_inputs.get('ccyb_decisions_df'), ccyb_df)
         active_syrb_str = df_to_string(data_inputs.get('active_syrb_df'))
-        active_bbm_str = df_to_string(data_inputs.get('active_bbm_df'))
-        bbm_decisions_str = df_to_string(data_inputs.get('bbm_decisions_df'))
+        active_bbm_str = bbm_table(data_inputs.get('active_bbm_df'))
+        bbm_decisions_str = bbm_table(data_inputs.get('bbm_decisions_df'))
         ltv_table_str = df_to_string(data_inputs.get('ltv_table_df'))
         capital_overall_str = capital_facts(data_inputs.get('capital_overall_df')) or NO_DATA
         osii_data_str = osii_by_country_table(data_inputs.get('latest_osii_df'))
