@@ -1435,6 +1435,25 @@ h2::before {
     color: var(--text-main);
 }
 
+.bbm-limits {
+    margin: 0 0 8px;
+    padding-left: 18px;
+}
+
+.bbm-esrb-text {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.bbm-esrb-text summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.bbm-esrb-text p {
+    margin: 6px 0;
+}
+
 /* Capital Measure Cards */
 .capital-measure-card {
     background: var(--bg-card);

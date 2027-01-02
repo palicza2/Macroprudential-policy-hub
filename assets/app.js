@@ -252,7 +252,7 @@ function initPlotFilter() {
         var visibility = plot.data.map(function(trace) {
             if (tokens.length === 0) return true;
             var name = (trace.name || '').toUpperCase();
-            return tokens.some(function(token) { return name.indexOf(token) !== -1; }) ? true : 'legendonly';
+            return tokens.some(function(token) { return trace.meta === token || (token.length > 2 && name.indexOf(token) !== -1); }) ? true : 'legendonly';
         });
 
         window.Plotly.restyle(plot, { visible: visibility });
@@ -590,7 +590,8 @@ async function loadCountryProfile(country, profileData) {
         ccyb: activeMeasures.ccyb,
         syrb: activeMeasures.syrb,
         bbm: mergedBBM,
-        osii: activeMeasures.osii
+        osii: activeMeasures.osii,
+        limits: activeMeasures.limits
     });
     
     // Update AI inflection points
@@ -1025,7 +1026,7 @@ function renderActiveMeasuresTabbed(measures) {
     // Borrower-Based tab
     var borrowerContainer = document.getElementById('active-measures-borrower');
     if (borrowerContainer) {
-        renderBBMMeasures(measures.bbm || [], borrowerContainer);
+        renderBBMMeasures(measures.bbm || [], borrowerContainer, measures.limits || {});
     }
     
     // Capital-Based tab
@@ -1072,7 +1073,7 @@ function normalizeBBMItem(bbm) {
     return { type: type, status: status, date: date, description: description, _raw: bbm };
 }
 
-function renderBBMMeasures(bbmMeasures, container) {
+function renderBBMMeasures(bbmMeasures, container, limits) {
     container.innerHTML = '';
     
     var normalized = (bbmMeasures || []).map(normalizeBBMItem);
@@ -1144,7 +1145,8 @@ function renderBBMMeasures(bbmMeasures, container) {
         var typeMeasures = groupedByCardKey[cardDef.key];
         if (!typeMeasures || typeMeasures.length === 0) return;
         
-        var summary = extractBBMSummary(typeMeasures);
+        var limit = limits[cardDef.key];
+        var recommended = limit && /recommend/i.test(limit.legal_form);
         var card = document.createElement('div');
         card.className = 'bbm-measure-card';
         card.innerHTML = '<div class="bbm-measure-header">' +
@@ -1152,80 +1154,35 @@ function renderBBMMeasures(bbmMeasures, container) {
                         '<span class="bbm-measure-icon">' + cardDef.icon + '</span>' +
                         '<span class="bbm-measure-name">' + cardDef.label + '</span>' +
                         '</div>' +
-                        '<span class="bbm-measure-status-badge active">ACTIVE</span>' +
+                        '<span class="bbm-measure-status-badge active">' + (recommended ? 'RECOMMENDED' : 'ACTIVE') + '</span>' +
                         '</div>' +
                         '<div class="bbm-measure-description">' +
-                        '<div class="bbm-summary">' + summary + '</div>' +
-                        (typeMeasures.length > 1 ? '<div class="bbm-count">(' + typeMeasures.length + ' active measure' + (typeMeasures.length > 1 ? 's' : '') + ')</div>' : '') +
+                        limitLines(limit) + esrbTexts(typeMeasures, !limit) +
                         '</div>';
         cardsWrap.appendChild(card);
     });
     container.appendChild(cardsWrap);
 }
 
-function extractBBMSummary(measures) {
-    if (!measures || measures.length === 0) return 'No details available.';
-    
-    // Ha csak egy measure van, használjuk annak leírását (rövidítve)
-    if (measures.length === 1) {
-        var desc = measures[0].description || '';
-        // Kivonjuk a lényeges részeket (számok, százalékok, kulcsszavak)
-        var summary = extractKeyInfo(desc);
-        return summary || (desc.length > 200 ? desc.substring(0, 200) + '...' : desc);
-    }
-    
-    // Több measure esetén összevonjuk
-    var keyPoints = [];
-    var allDescriptions = measures.map(function(m) { return m.description || ''; }).join(' ');
-    
-    // Kivonjuk a kulcsszavakat és számokat
-    var summary = extractKeyInfo(allDescriptions);
-    
-    // Ha van dátum információ, hozzáadjuk
-    var dates = measures.map(function(m) { return m.date; }).filter(Boolean);
-    if (dates.length > 0) {
-        var latestDate = dates.sort().reverse()[0];
-        summary += ' (Effective: ' + latestDate + ')';
-    }
-    
-    return summary || 'Multiple active ' + (measures[0].type || 'BBM') + ' measures in place.';
+// Limits come only from the expert tables. Nothing is read out of a text.
+function limitLines(limit) {
+    if (!limit) return '';
+    var line = function(label, value) {
+        return '<li><strong>' + escapeHtml(label) + ':</strong> ' + escapeHtml(value) + '</li>';
+    };
+    return '<ul class="bbm-limits">' +
+        limit.lines.map(function(l) { return line(l.label, l.value); }).join('') +
+        (limit.exceptions ? line('Lending allowed above the limit', limit.exceptions) : '') +
+        (limit.note ? '<li>' + escapeHtml(limit.note) + '</li>' : '') + '</ul>';
 }
 
-function extractKeyInfo(description) {
-    if (!description) return '';
-    
-    // Kivonjuk a számokat és százalékokat
-    var numbers = description.match(/\d+(?:\.\d+)?%?/g);
-    var keyNumbers = numbers ? numbers.slice(0, 3).join(', ') : '';
-    
-    // Kivonjuk a kulcsszavakat
-    var keywords = [];
-    var lowerDesc = description.toLowerCase();
-    
-    if (lowerDesc.includes('ltv') || lowerDesc.includes('loan-to-value')) keywords.push('LTV');
-    if (lowerDesc.includes('dti') || lowerDesc.includes('debt-to-income')) keywords.push('DTI');
-    if (lowerDesc.includes('lti') || lowerDesc.includes('loan-to-income')) keywords.push('LTI');
-    if (lowerDesc.includes('dsti') || lowerDesc.includes('debt-service')) keywords.push('DSTI');
-    if (lowerDesc.includes('maturity') || lowerDesc.includes('duration')) keywords.push('Maturity');
-    if (lowerDesc.includes('limit')) keywords.push('Limits');
-    if (lowerDesc.includes('ratio')) keywords.push('Ratios');
-    
-    // Összeállítjuk a summary-t
-    var summary = '';
-    if (keywords.length > 0) {
-        summary = keywords.join(', ') + ' measures';
-    }
-    if (keyNumbers) {
-        summary += (summary ? ': ' : '') + keyNumbers;
-    }
-    
-    // Ha nincs semmi, akkor az első mondatot vesszük
-    if (!summary) {
-        var firstSentence = description.split(/[.!?]/)[0];
-        summary = firstSentence.length > 150 ? firstSentence.substring(0, 150) + '...' : firstSentence;
-    }
-    
-    return summary || description.substring(0, 150) + '...';
+function esrbTexts(measures, open) {
+    var texts = measures.filter(function(m) { return m.description; }).map(function(m) {
+        return '<p>' + (m.date ? '<strong>From ' + escapeHtml(String(m.date).slice(0, 10)) + ':</strong> ' : '') +
+               escapeHtml(m.description) + '</p>';
+    });
+    if (texts.length === 0) return open ? '<p>No details available.</p>' : '';
+    return '<details class="bbm-esrb-text"' + (open ? ' open' : '') + '><summary>ESRB text</summary>' + texts.join('') + '</details>';
 }
 
 function renderCapitalMeasures(measures, container) {
@@ -1331,7 +1288,7 @@ function createCapitalMeasureCard(config) {
                     '<div class="capital-measure-rate">' + rateDisplay + '</div>' +
                     '</div>' +
                     '</div>' +
-                    (config.date ? '<div class="capital-measure-detail">Effective Date: ' + config.date + '</div>' : '') +
+                    (config.date ? '<div class="capital-measure-detail">Effective Date: ' + String(config.date).slice(0, 10) + '</div>' : '') +
                     (config.creditGap !== null && config.creditGap !== undefined ? '<div class="capital-measure-detail">Credit Gap: ' + config.creditGap.toFixed(2) + '%</div>' : '') +
                     (config.count ? '<div class="capital-measure-detail">Active Measures: ' + config.count + '</div>' : '') +
                     customContent;

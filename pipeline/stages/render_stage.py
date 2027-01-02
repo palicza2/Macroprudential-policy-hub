@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional, TYPE_CHECKING
 
+from bbm.gold import normalize_iso2, profile_limits
 from capital_overall import capital_note
 from render import render_report, df_to_html_table, render_capital_overall_table
 from country_profiles.profile_mapper import (
@@ -365,6 +366,10 @@ class RenderStage:
             else:
                 logger.warning("Supabase fetch returned empty data, using pipeline country profiles")
         
+        limits = profile_limits(bbm_data.get("ltv_table"), bbm_data.get("dti_expert_table"))
+        for profile in (countries_data or {}).values():
+            profile.setdefault("active_measures", {})["limits"] = limits.get(normalize_iso2(profile.get("iso2") or ""), {})
+
         # Supabase credentials for frontend
         supabase_url = self.supabase_config.get("url", "") if self.use_supabase else ""
         supabase_key = self.supabase_config.get("anon_key", "") if self.use_supabase else ""
