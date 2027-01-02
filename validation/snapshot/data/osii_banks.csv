@@ -1,0 +1,207 @@
+country,iso2,bank_name,buffer_type,rate_numeric,osii_rate,gsii_rate,status
+Austria,AT,Erste Group Bank AG,O-SII,1.75,1.75,,Active
+Austria,AT,Raiffeisen Bank International AG,O-SII,1.75,1.75,,Active
+Austria,AT,UniCredit Bank Austria AG,O-SII,1.75,1.75,,Active
+Austria,AT,BAWAG P.S.K. Bank für Arbeit und Wirtschaft und Österreichische Postsparkasse Aktiengesellschaft 5),O-SII,0.9,0.9,,Active
+Austria,AT,RAIFFEISEN-HOLDING NIEDERÖSTERREICH-WIEN registrierte Genossenschaft mit beschränkter Haftung,O-SII,0.9,0.9,,Active
+Austria,AT,Raiffeisenlandesbank Oberösterreich AG,O-SII,0.9,0.9,,Active
+Austria,AT,Raiffeisenlandesbank Niederösterreich-Wien,O-SII,0.9,0.9,,Active
+Austria,AT,Erste Bank der oesterreichischen Sparkassen AG,O-SII,0.9,0.9,,Active
+Austria,AT,VOLKSBANK WIEN AG,O-SII,0.45,0.45,,Active
+Austria,AT,Steiermärkische Bank und Sparkassen AG,O-SII,0.45,0.45,,Active
+Austria,AT,HYPO NOE Landesbank für Niederösterreich und Wien AG,O-SII,0.0,,,Active
+Austria,AT,Hypo Vorarlberg Bank AG,O-SII,0.0,,,Active
+Austria,AT,Hypo Tirol Bank AG,O-SII,0.0,,,Active
+Austria,AT,Oberösterreichische Landesbank AG,O-SII,0.0,,,Active
+Austria,AT,Addiko Bank AG,O-SII,0.0,,,Active
+Belgium,BE,BNP Paribas Fortis SA,O-SII,1.5,1.5,,Active
+Belgium,BE,Belfius Banque SA,O-SII,1.5,1.5,,Active
+Belgium,BE,Euroclear Holding SA,O-SII,1.5,1.5,,Active
+Belgium,BE,ING Belgium SA,O-SII,1.5,1.5,,Active
+Belgium,BE,KBC Group,O-SII,1.5,1.5,,Active
+Belgium,BE,Crelan SA,O-SII,0.75,0.75,,Active
+Belgium,BE,Investeringsmaatschappij Argenta,O-SII,0.75,0.75,,Active
+Belgium,BE,The Bank of New York Mellon,O-SII,0.75,0.75,,Active
+Bulgaria,BG,United Bulgarian Bank AD,O-SII,1.0,1.0,,Active
+Bulgaria,BG,Eurobank Bulgaria AD,O-SII,1.0,1.0,,Active
+Bulgaria,BG,DSK Bank AD,O-SII,1.0,1.0,,Active
+Bulgaria,BG,UniCredit Bulbank AD,O-SII,1.0,1.0,,Active
+Bulgaria,BG,First Investment Bank AD,O-SII,0.75,0.75,,Active
+Bulgaria,BG,Central Cooperative Bank AD,O-SII,0.5,0.5,,Active
+Croatia,HR,"Privredna banka Zagreb d.d., Zagreb",O-SII,2.25,2.25,,Active
+Croatia,HR,"Zagrebačka banka d.d., Zagreb",O-SII,2.25,2.25,,Active
+Croatia,HR,Erste&Steiermärkische Bank d.d. Rijeka,O-SII,2.0,2.0,,Active
+Croatia,HR,"OTP banka Hrvatska d.d., Zagreb",O-SII,1.5,1.5,,Active
+Croatia,HR,"Raiffeisenbank Austria d.d., Zagreb",O-SII,1.5,1.5,,Active
+Croatia,HR,"Hrvatska poštanska banka d.d., Zagreb",O-SII,1.0,1.0,,Active
+Croatia,HR,Addiko Bank d.d.,O-SII,0.25,0.25,,Active
+Cyprus,CY,Bank of Cyprus Public Company Ltd,O-SII,2.25,2.25,,Active
+Cyprus,CY,Eurobank Limited,O-SII,2.0,2.0,,Active
+Cyprus,CY,Alpha Bank Cyprus Ltd,O-SII,0.5,0.5,,Active
+Czech Republic,CZ,"Česká spořitelna, a.s.",O-SII,2.5,2.5,,Active
+Czech Republic,CZ,"Československá obchodní banka, a.s.",O-SII,2.5,2.5,,Active
+Czech Republic,CZ,"Komerční banka, a.s.",O-SII,2.0,2.0,,Active
+Czech Republic,CZ,"UniCredit Bank Czech Republic and Slovakia, a.s.",O-SII,1.5,1.5,,Active
+Czech Republic,CZ,"Raiffeisenbank, a.s.",O-SII,0.5,0.5,,Active
+Czech Republic,CZ,J&T FINANCE GROUP SE,O-SII,0.5,0.5,,Active
+Denmark,DK,Danske Bank A/S,O-SII,3.0,3.0,,Active
+Denmark,DK,Nykredit Realkredit A/S,O-SII,2.0,2.0,,Active
+Denmark,DK,Jyske Bank A/S,O-SII,1.5,1.5,,Active
+Denmark,DK,A/S Arbejdernes Landsbank,O-SII,1.0,1.0,,Active
+Denmark,DK,DLR Kredit A/S,O-SII,1.0,1.0,,Active
+Denmark,DK,Nordea Kredit Realkreditaktieselskab   A/S,O-SII,1.0,1.0,,Active
+Denmark,DK,Sydbank A/S,O-SII,1.0,1.0,,Active
+Denmark,DK,Spar Nord Bank A/S,O-SII,1.0,1.0,,Active
+Denmark,DK,Saxo Bank A/S,O-SII,1.0,1.0,,Active
+Estonia,EE,AS SEB Pank,O-SII,2.0,2.0,,Active
+Estonia,EE,Luminor Bank AS,O-SII,2.0,2.0,,Active
+Estonia,EE,Swedbank AS,O-SII,2.0,2.0,,Active
+Estonia,EE,AS LHV Pank,O-SII,2.0,2.0,,Active
+Estonia,EE,Bigbank AS,O-SII,0.5,0.5,,Active
+Estonia,EE,Coop Pank AS,O-SII,0.5,0.5,,Active
+Finland,FI,Nordea Bank Abp,O-SII,2.5,2.5,,Active
+Finland,FI,OP Cooperative,O-SII,1.5,1.5,,Active
+Finland,FI,Municipality Finance Plc,O-SII,0.5,0.5,,Active
+France,FR,BNP Paribas,O-SII,1.5,1.5,1.5,Active
+France,FR,Groupe Crédit Agricole,O-SII,1.5,1.5,1.5,Active
+France,FR,Groupe BPCE,O-SII,1.0,1.0,1.0,Active
+France,FR,SOCIETE GENERALE,O-SII,1.0,1.0,1.0,Active
+France,FR,Groupe Crédit Mutuel,O-SII,0.5,0.5,,Active
+France,FR,HSBC Continental Europe,O-SII,0.25,0.25,,Active
+France,FR,La Banque Postale,O-SII,0.25,0.25,,Active
+Germany,DE,Deutsche Bank AG,O-SII,2.0,2.0,1.0,Active
+Germany,DE,COMMERZBANK AG,O-SII,1.25,1.25,,Active
+Germany,DE,J.P. Morgan SE,O-SII,1.25,1.25,,Active
+Germany,DE,DZ Bank AG Dt. Zentral-Genossenschaftsbank,O-SII,1.0,1.0,,Active
+Germany,DE,Goldman Sachs Bank Europe SE,O-SII,1.0,1.0,,Active
+Germany,DE,Kreditanstalt für Wiederaufbau,O-SII,1.0,1.0,,Active
+Germany,DE,Landesbank Baden-Württemberg,O-SII,0.75,0.75,,Active
+Germany,DE,UniCredit Bank AG,O-SII,0.75,0.75,,Active
+Germany,DE,Bayerische Landesbank,O-SII,0.5,0.5,,Active
+Germany,DE,DekaBank,O-SII,0.25,0.25,,Active
+Germany,DE,ING-DiBa AG,O-SII,0.25,0.25,,Active
+Germany,DE,Landesbank Hessen-Thüringen GZ,O-SII,0.25,0.25,,Active
+Germany,DE,Morgan Stanley Europe SE,O-SII,0.25,0.25,,Active
+Germany,DE,Volkswagen Financial Services AG,O-SII,0.25,0.25,,Active
+Germany,DE,NRW.BANK,O-SII,0.25,0.25,,Active
+Greece,GR,Eurobank Ergasias Services & Holdings S.A.,O-SII,1.25,1.25,,Active
+Greece,GR,Alpha Bank S.A.,O-SII,1.0,1.0,,Active
+Greece,GR,National Bank of Greece S.A.,O-SII,1.0,1.0,,Active
+Greece,GR,Piraeus Financial Holdings S.A.,O-SII,1.0,1.0,,Active
+Hungary,HU,OTP Bank Nyrt.,O-SII,2.0,2.0,,Active
+Hungary,HU,Kereskedelmi és Hitelbank Zrt.,O-SII,1.0,1.0,,Active
+Hungary,HU,MBH Bank Nyrt.,O-SII,1.0,1.0,,Active
+Hungary,HU,UniCredit Bank Hungary Zrt.,O-SII,1.0,1.0,,Active
+Hungary,HU,CIB Bank Zrt.,O-SII,0.5,0.5,,Active
+Hungary,HU,Erste Bank Hungary Zrt.,O-SII,0.5,0.5,,Active
+Hungary,HU,Raiffeisen Bank Zrt.,O-SII,0.5,0.5,,Active
+Iceland,IS,Arion Banki,O-SII,3.0,3.0,,Active
+Iceland,IS,Islandsbanki,O-SII,3.0,3.0,,Active
+Iceland,IS,Landsbankinn,O-SII,3.0,3.0,,Active
+Iceland,IS,Kvika banki,O-SII,0.0,,,Active
+Iceland,IS,indó sparisjóður,O-SII,0.0,,,Active
+Iceland,IS,Sparisjodur Austurlands,O-SII,0.0,,,Active
+Iceland,IS,Sparisjodur Hofdhverfinga,O-SII,0.0,,,Active
+Iceland,IS,Sparisjodur Strandamanna,O-SII,0.0,,,Active
+Iceland,IS,Sparisjodur Sudur-Thingeyinga,O-SII,0.0,,,Active
+Ireland,IE,AIB Group plc,O-SII,1.5,1.5,,Active
+Ireland,IE,Bank of Ireland Group PLC,O-SII,1.5,1.5,,Active
+Ireland,IE,Citibank Europe PLC,O-SII,1.0,1.0,,Active
+Ireland,IE,Barclays Bank Ireland PLC,O-SII,1.0,1.0,,Active
+Ireland,IE,Bank of America Europe DAC,O-SII,0.5,0.5,,Active
+Ireland,IE,Permanent TSB Group Holdings plc,O-SII,0.5,0.5,,Active
+Italy,IT,Gruppo Intesa Sanpaolo,O-SII,1.25,1.25,,Active
+Italy,IT,UniCredit Group,O-SII,1.25,1.25,,Active
+Italy,IT,Gruppo Banco BPM,O-SII,0.5,0.5,,Active
+Italy,IT,Gruppo BPER Banca,O-SII,0.5,0.5,,Active
+Italy,IT,Gruppo Monte  dei Paschi di Siena,O-SII,0.5,0.5,,Active
+Italy,IT,Gruppo bancario cooperativo ICCREA,O-SII,0.25,0.25,,Active
+Italy,IT,Gruppo bancario Banca Nazionale del Lavoro,O-SII,0.25,0.25,,Active
+Latvia,LV,Swedbank Baltics AS,O-SII,2.0,2.0,,Active
+Latvia,LV,"AS ""SEB banka""",O-SII,1.5,1.5,,Active
+Latvia,LV,"Akciju sabiedrība ""Citadele banka""",O-SII,1.25,1.25,,Active
+Liechtenstein,LI,Liechtensteinische Landesbank AG,O-SII,2.0,2.0,,Active
+Liechtenstein,LI,LGT Bank AG (LGT Group),O-SII,2.0,2.0,,Active
+Liechtenstein,LI,VP Bank AG,O-SII,2.0,2.0,,Active
+Lithuania,LT,AB SEB bankas,O-SII,2.0,2.0,,Active
+Lithuania,LT,Revolut Bank UAB,O-SII,2.0,2.0,,Active
+Lithuania,LT,Swedbank AB,O-SII,2.0,2.0,,Active
+Lithuania,LT,AB Artea bankas,O-SII,1.0,1.0,,Active
+Luxembourg,LU,BGL BNP Paribas,O-SII,1.0,1.0,,Active
+Luxembourg,LU,Banque Internationale à Luxembourg,O-SII,0.5,0.5,,Active
+Luxembourg,LU,"Banque et Caisse d’Épargne de l’État, Luxembourg",O-SII,0.5,0.5,,Active
+Luxembourg,LU,Clearstream Banking S.A.,O-SII,0.5,0.5,,Active
+Luxembourg,LU,Intesa Sanpaolo Bank Luxembourg S.A.,O-SII,0.5,0.5,,Active
+Luxembourg,LU,Société Générale Luxembourg,O-SII,0.5,0.5,,Active
+Malta,MT,Bank of Valletta plc,O-SII,2.0,2.0,,Active
+Malta,MT,HSBC Bank Malta p.l.c.,O-SII,1.25,1.25,,Active
+Malta,MT,MDB Group Ltd,O-SII,1.0,1.0,,Active
+Malta,MT,APS Bank plc,O-SII,0.5,0.5,,Active
+Netherlands,NL,ING Bank N.V.,O-SII,2.0,2.0,1.0,Active
+Netherlands,NL,Coöperatieve Rabobank U.A.,O-SII,1.5,1.5,,Active
+Netherlands,NL,ABN AMRO Bank N.V.,O-SII,1.25,1.25,,Active
+Netherlands,NL,BNG Bank N.V.,O-SII,0.25,0.25,,Active
+Netherlands,NL,ASN Bank N.V.,O-SII,0.25,0.25,,Active
+Norway,NO,DNB ASA,O-SII,2.0,2.0,,Active
+Norway,NO,Kommunalbanken AS,O-SII,1.0,1.0,,Active
+Norway,NO,Nordea Eiendomskreditt AS,O-SII,1.0,1.0,,Active
+Norway,NO,Sparebank 1 Sør-Norge ASA,O-SII,1.0,1.0,,Active
+Poland,PL,Powszechna Kasa Oszczedności Bank Polski SA,O-SII,2.0,2.0,,Active
+Poland,PL,Erste Bank Polska,O-SII,1.5,1.5,,Active
+Poland,PL,Bank Polska Kasa Opieki SA,O-SII,1.0,1.0,,Active
+Poland,PL,ING Bank Ślaski SA,O-SII,1.0,1.0,,Active
+Poland,PL,mBank SA,O-SII,0.5,0.5,,Active
+Poland,PL,BNP Paribas Bank Polska SA,O-SII,0.25,0.25,,Active
+Poland,PL,Bank Handlowy w Warszawie SA,O-SII,0.25,0.25,,Active
+Poland,PL,Bank Polskiej Spółdzielczości SA,O-SII,0.25,0.25,,Active
+Poland,PL,SGB-Bank SA,O-SII,0.25,0.25,,Active
+Poland,PL,Bank Millennium SA,O-SII,0.25,0.25,,Active
+Portugal,PT,"Banco Comercial Português, S.A.",O-SII,1.0,1.0,,Active
+Portugal,PT,Santander Totta SGPS,O-SII,0.75,0.75,,Active
+Portugal,PT,"Caixa Geral de Depósitos, S.A.",O-SII,0.75,0.75,,Active
+Portugal,PT,Banco BPI,O-SII,0.5,0.5,,Active
+Portugal,PT,LSF Nani Investments S.à.r.l.,O-SII,0.5,0.5,,Active
+Portugal,PT,"Caixa Económica Montepio Geral, Caixa Económica Bancária, S.A.",O-SII,0.25,0.25,,Active
+Portugal,PT,"Caixa Central - Caixa Central de Crédito Agrícola Mútuo, S.A.",O-SII,0.25,0.25,,Active
+Romania,RO,Banca Transilvania S.A.,O-SII,2.5,2.5,,Active
+Romania,RO,UniCredit Bank S.A.,O-SII,2.0,2.0,,Active
+Romania,RO,Banca Comercială Română S.A.,O-SII,1.5,1.5,,Active
+Romania,RO,BRD - Groupe Societe Generale S.A.,O-SII,1.5,1.5,,Active
+Romania,RO,CEC Bank S.A.,O-SII,1.0,1.0,,Active
+Romania,RO,Raiffeisen Bank S.A.,O-SII,1.0,1.0,,Active
+Romania,RO,Exim Banca Românească S.A.,O-SII,0.5,0.5,,Active
+Romania,RO,Garanti Bank S.A.,O-SII,0.0,,,Active
+Romania,RO,Techventures Bank S.A.,O-SII,0.0,,,Active
+Romania,RO,Banca Comercială Intesa SanPaolo Romania S.A.,O-SII,0.0,,,Active
+Romania,RO,Libra Internet Bank S.A.,O-SII,0.0,,,Active
+Romania,RO,Vista Bank Romania S.A.,O-SII,0.0,,,Active
+Romania,RO,Patria Bank S.A.,O-SII,0.0,,,Active
+Romania,RO,Credex Bank S.A.,O-SII,0.0,,,Active
+Romania,RO,ProCredit Bank S.A.,O-SII,0.0,,,Active
+Romania,RO,Banca Română de Credite şi Investiţii S.A.,O-SII,0.0,,,Active
+Romania,RO,Banca Cooperatista Creditcoop,O-SII,0.0,,,Active
+Slovakia,SK,"Slovenská sporiteľňa, a.s.",O-SII,2.0,2.0,,Active
+Slovakia,SK,"Všeobecná úverová banka, a.s.",O-SII,1.75,1.75,,Active
+Slovakia,SK,"Tatra banka, a.s.",O-SII,1.5,1.5,,Active
+Slovakia,SK,"Československá obchodná banka, a.s.",O-SII,1.0,1.0,,Active
+Slovakia,SK,"Prima banka Slovensko, a.s.",O-SII,0.25,0.25,,Active
+Slovenia,SI,"NOVA LJUBLJANSKA BANKA d.d., Ljubljana",O-SII,1.25,1.25,,Active
+Slovenia,SI,OTP banka d.d.,O-SII,1.0,1.0,,Active
+Slovenia,SI,SID - Slovenska izvozna in razvojna banka d.d.,O-SII,0.5,0.5,,Active
+Slovenia,SI,Intesa Sanpaolo,O-SII,0.25,0.25,,Active
+Slovenia,SI,UniCredit Banka Slovenija d.d.,O-SII,0.25,0.25,,Active
+Spain,ES,"Banco Santander, S.A.",O-SII,1.25,1.25,1.0,Active
+Spain,ES,"Banco Bilbao Vizcaya Argentaria, S.A.",O-SII,0.75,0.75,,Active
+Spain,ES,"CaixaBank, S.A.",O-SII,0.5,0.5,,Active
+Spain,ES,"Banco de Sabadell, S.A.",O-SII,0.25,0.25,,Active
+Sweden,SE,Nordea Hypotek AB,O-SII,1.0,1.0,,Active
+Sweden,SE,Skandinaviska Enskilda Banken AB (SEB),O-SII,1.0,1.0,,Active
+Sweden,SE,Svenska Handelsbanken AB,O-SII,1.0,1.0,,Active
+Sweden,SE,Swedbank AB,O-SII,1.0,1.0,,Active
+Sweden,SE,"Notes to the table: 
+
+1) The ECB is not notified of the CCoB, but the latter is included in the table to calculate the combined buffer requirements. The web links point to the places where each NDA publishes new measures. Since the table shows implemented rates, the rates in the web links may differ if they refer to announced rates. 
+2) The reported rate is the rate applied to domestic exposures located in the given country. The effective bank-specific CCyB rate can be higher or lower depending on the portfolio composition of individual banks, as it is affected by the CCyB rates of the countries where exposures are located, see Art. 130 CRD IV and Art. 140 CRD IV. For Croatia, Luxembourg, Malta, Poland, Slovakia and Sweden certain small and medium-sized investment firms are exempted from the CCyB+B185. 
+3) The left column reports the systemic risk buffer measures (SyRB) , while the right column refers to  sectoral SyRB (sSyRB).
+4) The combined buffer requirement is calculated according to Art. 128(1)(6) CRD IV but excludes mandatory or voluntary reciprocity of foreign macroprudential measures according to recommendation ESRB/2015/2. It consists of CET1 capital and comes in addition to a minimum requirement of 8% total capital (4.5% CET1 + 1.5% AT1 + 2% T2). The reported CBR excludes Pillar 2 measures and sectoral measures, such as sSyRBs (in light of the difficulty of calculating requirements at exposure level). The minimum combined buffer requirement at country level corresponds to a bank not subject to any individual bank-level buffer (G-SII, O-SII, SyRB) – i.e., subject only to the CCoB and CCyB, and broad-based country-level SyRB, if applicable. The effective bank-specific rates may differ from the rates in the table, as they are affected by the rate of the country where exposures are located (CCyB, SyRB). The ""Other Measures"" sheet complements the ""Overview of Measure"" sheet, in order to provide a comprehensive view of the macroprudential measures implemented in each Member States.  
+5) Empty cells indicate fully phased-in buffers.",O-SII,0.0,,,Active

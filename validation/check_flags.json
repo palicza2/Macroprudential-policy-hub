@@ -1,0 +1,38 @@
+{
+ "Denied systemic risk buffer": {
+  "code": "pipeline/serializers/llm_formatter.py at f9819b3",
+  "covered": [
+   "profile_austria.8",
+   "profile_belgium.2",
+   "profile_czech_republic.1",
+   "profile_czech_republic.4",
+   "profile_denmark.2",
+   "profile_estonia.1",
+   "profile_estonia.4",
+   "profile_estonia.6",
+   "profile_france.4",
+   "profile_germany.1",
+   "profile_germany.2",
+   "profile_germany.3",
+   "profile_hungary.3",
+   "profile_latvia.5",
+   "profile_liechtenstein.2",
+   "profile_netherlands.2",
+   "profile_netherlands.7",
+   "profile_romania.1",
+   "profile_slovakia.1",
+   "profile_slovakia.6",
+   "profile_slovenia.4",
+   "profile_spain.2",
+   "profile_spain.6",
+   "profile_sweden.2",
+   "profile_sweden.6"
+  ],
+  "flagged": []
+ },
+ "Quote is in the source": {
+  "code": "utils/evidence.py at 33d98dc",
+  "covered": [],
+  "flagged": []
+ }
+}

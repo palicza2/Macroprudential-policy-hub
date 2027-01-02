@@ -1,0 +1,2 @@
+# Keep the exact bytes, so the hashes in the snapshot stay valid on every system.
+* -text

@@ -1,0 +1,11 @@
+EFFECTIVE FROM,COUNTRY,TYPE,EXPOSURE_TYPE,RATE,DETAILS,STATUS
+2026-07-01,FI,General,General,1%,"SyRB, 1%, all countries",Is currently applicable
+2026-07-01,BE,Sectoral,Residential Real Estate (RRE),0% / Inactive,"de-activate, SyRB, 6%, 0%",Is currently applicable
+2026-06-30,MT,Sectoral,Real Estate (CRE & RRE),1.5%,"extend exposure level, real estate related activities",Is currently applicable
+2026-06-30,RO,General,General,0–2%,"SyRB, Member State, 2%",Is currently applicable
+2026-01-01,HU,Sectoral,Real Estate (CRE & RRE),0–1%,"activate, sSyRB, Hungarian residency, residential or commercial real estate collateral",Is currently applicable
+2025-12-08,BG,General,General,3%,"reset, SRB, 3%, Member State",Is currently applicable
+2025-11-17,PT,Sectoral,Residential Real Estate (RRE),4%,"reset, SyRB, sectoral systemic risk buffer, IRB retail exposures, residential immovable property",Is currently applicable
+"2025-07-01 (rate changed later, by 2026-09-30)",AT,Sectoral,Commercial Real Estate (CRE),2%,"activated, sectoral SyRB, CRE exposures",Is currently applicable
+2025-06-30,IT,Sectoral,Other,1%,"activate, sectoral SyRB, domestic credit, counterparty credit risks",Is currently applicable
+2025-06-19,FR,Sectoral,Other,0% / Inactive,"De-activation, sectoral SyRB buffer",Is currently applicable

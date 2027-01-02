@@ -1,0 +1,562 @@
+[
+ {
+  "text_id": "executive_summary",
+  "text_type": "overview",
+  "where": "Overview",
+  "sha256": "920c49866275b3a35ccf31f84937bea39121a6022c8788888e1bd29855ff2758",
+  "text": "<p><b>Countercyclical Capital Buffer (CCyB)</b>\nOver the past 12 months, six countries increased their CCyB rates. Portugal raised its rate from 0% to 0.75% effective January 1, 2026. Cyprus increased its rate from 1% to 1.5% effective January 14, 2026. Belgium's rate rose from 1% to 1.25% on July 1, 2026. Poland's CCyB moved from 1% to 2% on September 30, 2026. Greece increased its rate from 0.25% to 0.5% on October 1, 2026, and Spain's rate rose from 0.5% to 1% on October 1, 2026. No countries decreased their CCyB rates during this period. Several future CCyB rate increases have been announced, including Croatia's 2% from January 1, 2027, and 2.25% from October 1, 2027; Bulgaria's 2.25% from April 1, 2027; Czech Republic's 1.5% from July 1, 2027; and Lithuania's 1.25% from August 1, 2027.</p><p><b>Systemic Risk Buffer (SyRB)</b>\nIn the last 12 months, Belgium's Residential Real Estate (RRE) buffer ended on July 1, 2026, reducing the number of countries with sectoral SyRBs in force from 11 to 10. Hungary applied a 0-1% Real Estate (CRE & RRE) buffer from January 1, 2026. Malta renewed its Real Estate (CRE & RRE) buffer at 1.5% from June 30, 2026, extending it to more exposures. Romania renewed its General buffer at 0-2% from June 30, 2026, and Finland renewed its General buffer at 1% from July 1, 2026. As of December 2026, Denmark applied the highest systemic risk buffer rate at 7% for Commercial Real Estate (CRE) exposures.</p><p><b>Borrower-Based Measures (BBM)</b>\nIn the last 12 months, Lithuania applied its Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) measures from August 1, 2026. The Czech Republic applied its Debt-to-Income (DTI) and LTV measures from April 1, 2026. Malta applied its Debt Service Coverage Ratio (DSCR) measure from March 26, 2026. The number of European countries with at least one borrower-based measure in force decreased from 28 at the end of December 2025 to 27 by the end of December 2026, with a reduction occurring in March 2026.</p><p><b>Capital Buffers Today</b>\nAs of December 2026, Denmark had the highest total capital buffer stack at 15%, comprising a 2.5% CCoB, 2.5% CCyB, 3% G-SII/O-SII, and 7% sSyRB. Luxembourg had the lowest total capital buffer at 4%, consisting of a 2.5% CCoB, 0.5% CCyB, and 1% G-SII/O-SII.</p>"
+ },
+ {
+  "text_id": "ccyb_section_summary",
+  "text_type": "overview",
+  "where": "CCyB, top of section",
+  "sha256": "0f1984b53bd988f42da01cc7ef597378710a6d9e65302a7ef841add223e6cfcd",
+  "text": "<ul><li>Over the last 12 months, six countries raised their CCyB rates: Portugal (from 0% to 0.75% effective 2026-01-01), Cyprus (from 1% to 1.5% effective 2026-01-14), Belgium (from 1% to 1.25% effective 2026-07-01), Poland (from 1% to 2% effective 2026-09-30), Greece (from 0.25% to 0.5% effective 2026-10-01), and Spain (from 0.5% to 1% effective 2026-10-01). No countries decreased their CCyB rates during this period.</li>\n<li>Several CCyB rate increases have been announced for future implementation: Croatia (2% from 2027-01-01, and 2.25% from 2027-10-01), Bulgaria (2.25% from 2027-04-01), Czech Republic (1.5% from 2027-07-01), and Lithuania (1.25% from 2027-08-01).</li></ul>"
+ },
+ {
+  "text_id": "syrb_section_summary",
+  "text_type": "overview",
+  "where": "SyRB, top of section",
+  "sha256": "fe74df525b0820ea976a6757b6d5080bef61c89fda12d6f4dc9652b788f4457b",
+  "text": "<ul><li>Over the last 12 months, the number of countries with sectoral SyRBs in force decreased from 11 to 10, with Belgium's Residential Real Estate (RRE) buffer ending on July 1, 2026. Hungary applied a 0-1% Real Estate (CRE & RRE) buffer from January 1, 2026. Malta renewed its Real Estate (CRE & RRE) buffer at 1.5% from June 30, 2026, extending it to more exposures. Romania renewed its General buffer at 0-2% from June 30, 2026, and Finland renewed its General buffer at 1% from July 1, 2026.</li>\n<li>As of December 2026, Denmark applied the highest systemic risk buffer rate at 7% for Commercial Real Estate (CRE) exposures. Other notable sectoral buffers included Portugal's 4% for Residential Real Estate (RRE) and Austria's 2% for Commercial Real Estate (CRE). General buffers were in place in countries such as Bulgaria (3%), Norway (4.5%), and Sweden (3%).</li></ul>"
+ },
+ {
+  "text_id": "bbm_section_summary",
+  "text_type": "overview",
+  "where": "Borrower-based measures, top of section",
+  "sha256": "06b3db427ae90dc45034d9a175a856ec72d3d6d335ea076e46df7185156effde",
+  "text": "<ul><li>In the last 12 months, Lithuania applied its Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) measures from August 1, 2026. The Czech Republic applied its Debt-to-Income (DTI) and LTV measures from April 1, 2026. Malta applied its Debt Service Coverage Ratio (DSCR) measure from March 26, 2026.</li>\n<li>The number of European countries with at least one borrower-based measure in force decreased from 28 at the end of December 2025 to 27 by the end of December 2026, with a reduction occurring in March 2026.</li></ul>"
+ },
+ {
+  "text_id": "ccyb_diffusion_analysis",
+  "text_type": "chart_comment",
+  "where": "CCyB, number of countries over time",
+  "sha256": "51bcdb270b7c6fb35ed5b1ea59bfe2d2666e9bd5b5fef126d498ee744bf5b2b6",
+  "text": "At the end of 2026, 25 European countries had a countercyclical capital buffer (CCyB) above zero, an increase from 24 at the end of 2025. This count rose in January 2026. Over the last 12 months, six countries raised their CCyB rates: Portugal increased its rate from 0% to 0.75% on January 1, 2026; Cyprus raised its rate from 1% to 1.5% on January 14, 2026; Belgium increased its rate from 1% to 1.25% on July 1, 2026; Poland raised its rate from 1% to 2% on September 30, 2026; Greece increased its rate from 0.25% to 0.5% on October 1, 2026; and Spain raised its rate from 0.5% to 1% on October 1, 2026. No countries decreased their CCyB rates in this period."
+ },
+ {
+  "text_id": "ccyb_history_analysis",
+  "text_type": "chart_comment",
+  "where": "CCyB, rates over time",
+  "sha256": "cfaa805e0356488c8a34ad876b1637077de42efa486d869497a3170e89b18d96",
+  "text": "In the past twelve months, six countries raised their countercyclical capital buffer (CCyB) rates. Portugal increased its rate from 0% to 0.75% on January 1, 2026, followed by Cyprus from 1% to 1.5% on January 14, 2026. Belgium raised its rate from 1% to 1.25% on July 1, 2026, and Poland increased its rate from 1% to 2% on September 30, 2026. Greece and Spain both raised their rates on October 1, 2026, with Greece moving from 0.25% to 0.5% and Spain from 0.5% to 1%. No countries decreased their CCyB rates during this period. Looking ahead, several countries have announced future CCyB rate changes. Croatia will see its rate move to 2% from January 1, 2027, and then to 2.25% from October 1, 2027. Bulgaria's rate will be 2.25% from April 1, 2027, the Czech Republic's will be 1.5% from July 1, 2027, and Lithuania's will be 1.25% from August 1, 2027."
+ },
+ {
+  "text_id": "ccyb_level_analysis",
+  "text_type": "chart_comment",
+  "where": "CCyB, rates in force",
+  "sha256": "2c612b3e57ba97de8409bbda239b30de02522820ecae968cf3086f9e90dfdc50",
+  "text": "As of December 2026, the highest Countercyclical Capital Buffer (CCyB) rates are 2.5% in Denmark, Iceland, and Norway. The most common CCyB rate is 1%, applied by seven countries: France, Hungary, Latvia, Lithuania, Romania, Slovenia, and Spain. Five countries, Austria, Finland, Italy, Liechtenstein, and Malta, have a zero CCyB rate in force."
+ },
+ {
+  "text_id": "risk_analysis_text",
+  "text_type": "chart_comment",
+  "where": "CCyB, credit gap and rate",
+  "sha256": "67ed661d467e015bd45a58330c30413def37bc4ead2003923b8e6fd6d14b4bc8",
+  "text": "Poland, with a credit-to-GDP gap of 19.6, had a CCyB of 2%, while Germany's gap was 10.4 with a CCyB of 0.75%, France's gap was 3.3 with a CCyB of 1%, and Liechtenstein's gap was 0.3 with a CCyB of 0%. Norway, with a negative gap of -6.4, had a CCyB of 2.5%, and Iceland, with a gap of -16.4, also had a CCyB of 2.5%, while Denmark and the Netherlands, with gaps of -29.9 and -33.3 respectively, both had CCyBs of 2.5% and 2% respectively. Sweden had a gap of 0.0 and a CCyB of 2%. The three lowest gaps were Ireland at -98.8, Cyprus at -71.0, and Luxembourg at -49.8."
+ },
+ {
+  "text_id": "ccyb_decisions_analysis",
+  "text_type": "chart_comment",
+  "where": "CCyB, latest decisions table",
+  "sha256": "493c37c712f36adc7af29b4cb0bf19439411e5aec9b884b5472b6bf91ebd6ded",
+  "text": "Several countries have recently adjusted their countercyclical capital buffer (CCyB) rates, with many announced increases set to take effect in 2027. Croatia announced an increase to 2.25% effective October 1, 2027, citing a mature expansionary phase, strong credit growth, residential real estate prices, and elevated cyclical vulnerabilities. Similarly, Lithuania announced a new rate of 1.25% effective August 1, 2027, due to a build-up of cyclical systemic risks, broad-based credit growth, and buoyant real estate market activity. The Czech Republic announced a 1.50% rate effective July 1, 2027, based on its financial cycle indicator and expansionary phase, with bank loans to households for house purchase and consumption noted. Bulgaria announced a 2.25% rate effective April 1, 2027, citing favourable conditions for lending, credit activity, and claims on households for housing and consumer loans. In contrast, Belgium's CCyB rate of 1.25% has been in force since July 1, 2026, following the de-activation of a sectoral systemic risk buffer and an acceleration of the financial cycle. Greece's CCyB rate of 0.50% has been in force since October 1, 2026, to address cyclical systemic risks and credit growth to non-financial corporations. Spain's CCyB rate of 1.00% has been in force since October 1, 2026. Poland's CCyB rate of 2.00% has been in force since September 30, 2026, to ensure an adequate level of capital against the materialisation of cyclical risk and difficult-to-predict external shocks. Cyprus's CCyB rate of 1.50% has been in force since January 14, 2026, to address cyclical systemic risks."
+ },
+ {
+  "text_id": "syrb_trend_analysis",
+  "text_type": "chart_comment",
+  "where": "SyRB, number of countries over time",
+  "sha256": "e94ff27fe214cb68807060d02f2bbaf181e6f2d5756584343d2a74c3559b0dbd",
+  "text": "The number of European countries with a systemic risk buffer (SyRB) in force remained stable for general buffers while decreasing for sectoral buffers over the last 12 months. For general SyRBs, the count was 9 at the end of December 2025 and remained 9 at the end of December 2026, with no changes observed during this period. In contrast, the number of countries with sectoral SyRBs in force fell from 11 at the end of December 2025 to 10 at the end of December 2026. This decrease occurred in July 2026, when the count changed from 11 to 10."
+ },
+ {
+  "text_id": "syrb_sectoral_analysis",
+  "text_type": "chart_comment",
+  "where": "SyRB, rates by exposure",
+  "sha256": "3508b567eb3680c6fabbc724ece080547203ec1d81a75085b6d1da5b89102f91",
+  "text": "Denmark applies the highest systemic risk buffer rate at 7% for Commercial Real Estate (CRE), which has been in force since June 30, 2024. Several countries target real estate exposures, with Portugal applying a 4% rate for Residential Real Estate (RRE) since November 17, 2025, and Lithuania a 2% rate for RRE since October 9, 2024. Hungary and Malta apply rates of 0-1% and 1.5% respectively for both CRE and RRE, in force since January 1, 2026, and June 30, 2026. Liechtenstein also applies a 1% rate for Real Estate (CRE & RRE) since September 25, 2023. Bulgaria applies the highest general buffer rate at 3% since December 8, 2025, while Norway has a general buffer of 4.5% in force since December 31, 2024, and Sweden has a general buffer of 3% since December 6, 2024. Austria has a general buffer of 0.5-1% in force since January 1, 2025, and also applies a 2% buffer for CRE, which was in force by September 30, 2026."
+ },
+ {
+  "text_id": "syrb_active_analysis",
+  "text_type": "chart_comment",
+  "where": "SyRB, active measures table",
+  "sha256": "b68ab0797d037afa2a485fd859692e4d9e24a5af8ee2dbf6131a899e40a475bf",
+  "text": "As of December 2026, several countries have implemented SyRB measures, with some covering all exposures and others focusing on specific sectors. Finland applies a 1% SyRB to all exposures in all countries, while Romania has a general SyRB of 0-2% for all institutions. Bulgaria has a 3% SRB for all institutions, and Norway has a 4.5% SRB for all banks. Sweden has a 3% systemic risk buffer for three banks, and Iceland has a 2% SyRB for all institutions. Czech Republic has a 0.5% systemic risk buffer for all institutions, citing systemic risks and cyber risk. Croatia has a 1.5% Systemic Risk Buffer for all institutions. Austria has a general SyRB rate of 0.5-1% for an additional Austrian bank, and a sectoral SyRB of 2% for all institutions concerning Commercial Real Estate (CRE) exposures. Hungary has a sSyRB of 0-1% for exposures with Hungarian residency and real estate collateral. Portugal has a 4% SyRB for residential real estate (RRE) exposures. Germany has a sSyRB of 1% for the residential real estate market, addressing cyclical and non-cyclical risks. Lithuania has a 2% sectoral SyRB for RRE, aiming to enhance financial sector resilience. Denmark has a 7% Systemic Risk Buffer for real estate companies' lending, considering macroeconomic conditions, and a 3% SRB for credit institutions in the Faroe Islands. Italy has a 1% sectoral SyRB for domestic credit risk and counterparty credit risk. Slovenia has a 0.5% sectoral systemic risk buffer for RRE retail exposures and another 0.5% for other exposures to natural persons. Liechtenstein has a 1% systemic risk buffer for real estate exposures."
+ },
+ {
+  "text_id": "syrb_decisions_analysis",
+  "text_type": "chart_comment",
+  "where": "SyRB, latest decisions table",
+  "sha256": "a6507d802b4c4dd860a8d958e2326be34ee69265dfff87435719a20e3b5a2633",
+  "text": "In the past year, several countries have adjusted their systemic risk buffers. Hungary applied a 0-1% Real Estate (CRE & RRE) buffer from January 1, 2026. Malta renewed its Real Estate (CRE & RRE) buffer at 1.5% from June 30, 2026, extending it to more exposures. Romania also renewed its General buffer at the same rate from June 30, 2026. Belgium's Residential Real Estate (RRE) buffer ended on July 1, 2026, as it was set to 0%. Finally, Finland renewed its General buffer at 1% from July 1, 2026."
+ },
+ {
+  "text_id": "osii_analysis",
+  "text_type": "chart_comment",
+  "where": "O-SII and G-SII buffers",
+  "sha256": "7d8eac15930045b6a12fcba4f765d5c1fc809fba51d8b87394ed3615a537eb2b",
+  "text": "Denmark and Iceland have the highest top rates for capital buffers at 3%, covering 9 and 3 banks respectively. Conversely, Bulgaria, Luxembourg, Portugal, and Sweden have the lowest top rates at 1%, with 6, 6, 7, and 4 banks covered, respectively. Germany has the largest number of banks covered by capital buffers at 15, with a top rate of 2%. The Czech Republic, Finland, and Romania all have a top rate of 2.5%, covering 6, 3, and 7 banks, respectively."
+ },
+ {
+  "text_id": "capital_overall_analysis",
+  "text_type": "chart_comment",
+  "where": "Capital overall",
+  "sha256": "6c714a5fdbe3ccb919f01b9b8562694f00e523e9808154d0b3e6d1a904599eaf",
+  "text": "The highest total capital buffer stack is 15% for DK, comprising CCoB 2.5%, CCyB 2.5%, GSII/O-SII 3%, and sSyRB 7%. The lowest total is 4% for LU, consisting of CCoB 2.5%, CCyB 0.5%, and GSII/O-SII 1%. For DK, the sSyRB buffer applies only to some exposures. For LU, the total is composed of the CCoB, CCyB, and GSII/O-SII buffers. Other countries with high totals include NO (11.5%) and IS (10%). Countries like AT and FI have a total of 6% without a CCyB."
+ },
+ {
+  "text_id": "bbm_diffusion_analysis",
+  "text_type": "chart_comment",
+  "where": "Borrower-based measures, number of countries over time",
+  "sha256": "50771435592482a1dbfcb663a22ad4399187142f07b6d13f34fb4aec191f3a9e",
+  "text": "The number of European countries with at least one borrower-based measure in force changed over the last 12 months. At the end of December 2025, there were 28 countries. By the end of December 2026, this number fell to 27. The count decreased in March 2026, from 28 to 27."
+ },
+ {
+  "text_id": "bbm_analysis",
+  "text_type": "chart_comment",
+  "where": "Borrower-based measures, active measures",
+  "sha256": "23f6c8b4c6f51c939946b79cd417174bcddabfa2e00ca481f761827e095c1df2",
+  "text": "Loan-to-value (LTV) measures are the most common borrower-based measures in force, with several countries combining multiple measures. Bulgaria, for instance, introduced restrictions on LTV, debt-service-to-income (DSTI), and loan maturity simultaneously on October 1, 2024, to address credit growth and leverage. Similarly, Croatia enforced limits on LTV, DSTI, and loan maturity starting July 1, 2025, also targeting credit growth and leverage. Cyprus employs both LTV and DSTI measures, with the DSTI measure dating back to March 18, 2016, and the LTV measure amended in 2021. Austria transitioned its LTV, DSTI, and loan maturity limits to non-binding measures on July 1, 2025, all aimed at credit growth and leverage."
+ },
+ {
+  "text_id": "bbm_decisions_analysis",
+  "text_type": "chart_comment",
+  "where": "Borrower-based measures, latest decisions table",
+  "sha256": "db18e734eb7e12d1c8b7b425ac529d377f6f1e9502e9016f08f6a519895995d3",
+  "text": "Several countries have implemented or maintained borrower-based measures, with Lithuania, Czech Republic, Malta, Hungary, Austria, and Croatia all having active policies. On August 1, 2026, Lithuania's stressed Debt-Service-to-Income (DSTI) measure, featuring an interest rate floor, and its Loan-to-Value (LTV) measure, impacting down payments for first-time and subsequent buyers, were applicable. The Czech Republic's DTI ratio and LTV ratio for investment purposes, specifically for third and additional residential properties, were also applicable from April 1, 2026. Malta's Debt Service Coverage Ratio (DSCR) for Buy-to-Let real estate lending was applicable on March 26, 2026. Hungary's DSTI measure, including a nominal income threshold and de minimis limits for higher indebtedness, and its LTV limit for first-time home buyers, were applicable on September 2, 2025. Austria's non-binding Debt Service-to-Income (DSTI) limit was applicable from July 1, 2025, the same date Croatia's DSTI limit for housing and non-housing loans for primary residences, and its loan maturity limit for housing and non-housing loans with real estate collateral, were applicable."
+ },
+ {
+  "text_id": "ltv_analysis",
+  "text_type": "chart_comment",
+  "where": "Borrower-based measures, LTV table",
+  "sha256": "fb8a41affd6a78ca6c5f5b5e32f1a862c34e1ab691eaa23fa61932deffb1bd8b",
+  "text": "In December 2026, LTV limits for first-time buyers (FTB) and owner-occupiers (OOO) varied across countries, with Denmark at 95% (OOO) and the Netherlands at 100% (OOO), while Greece had an 80% (FTB) limit. Subsequent buyers (SSB) and buy-to-let (BTL) had different limits, such as Belgium's 80% (BTL) and Ireland's 90% (SSB) and 70% (BTL), with Ireland also having exception quotas for these segments. Romania applied a -10 percentage point reduction for investment loans compared to own-use loans. No data was provided for green loans."
+ },
+ {
+  "text_id": "profile_austria",
+  "text_type": "country_profile",
+  "where": "Country profile, Austria",
+  "sha256": "6f57ea316af9b05d7da07c5c2c8b9ee019eafab5fbe17d3dddd067db332be2d3",
+  "text": "Austria has implemented several macroprudential buffers and borrower-based measures. The Countercyclical Capital Buffer (CCyB) is currently set at 0%. A General Systemic Risk Buffer (SyRB) of 0.5-1% applies, depending on the bank. Additionally, a Sectoral SyRB on Commercial Real Estate (CRE) is in force at 2%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.75%. Borrower-based measures in place include Debt-Service-to-Income (DSTI), Maturity, and Loan-to-Value (LTV) limits.\n\nThe Financial Market Stability Board (FMSB) is the macroprudential authority, while the Financial Market Authority (FMA) is the designated authority. The FMSB makes recommendations, and the FMA sets the buffers by regulation. This regulation requires approval from the Minister of Finance. The Austrian National Bank (OeNB) provides analytical support and the FMSB secretariat, and the FMA is responsible for the implementation of these instruments."
+ },
+ {
+  "text_id": "profile_belgium",
+  "text_type": "country_profile",
+  "where": "Country profile, Belgium",
+  "sha256": "36d02debb041fba4ff869136071606afd40297fe5a5809623bd3f813373a2865",
+  "text": "Belgium currently has a Countercyclical Capital Buffer (CCyB) of 1.25%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. Borrower-based measures are also in place, specifically LTV.\n\nThe Nationale Bank van België / Banque Nationale de Belgique (NBB) is the designated authority responsible for macroprudential policy in Belgium. Decisions are made by the Board of Directors of the NBB, although capital measures require approval by Royal Decree. The NBB acts as both the macroprudential authority and the designated authority."
+ },
+ {
+  "text_id": "profile_bulgaria",
+  "text_type": "country_profile",
+  "where": "Country profile, Bulgaria",
+  "sha256": "ab09bc51504a01d4ffd362bf931aee9115e85341d93e2d41c4fa2f2fde537837",
+  "text": "Bulgaria currently maintains a Countercyclical Capital Buffer (CCyB) of 2%. The General Systemic Risk Buffer (SyRB) is set at 3%, with no sectoral SyRB in place. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%. Additionally, borrower-based measures are in force, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), Maturity, and stress testing.\n\nThe decision-making body for macroprudential policy in Bulgaria is the Governing Council of the Bulgarian National Bank (BNB) for banks, and the Financial Supervision Commission (FSC) for investment firms. This unified institutional model operates under the legal basis of the Law on Credit Institutions and the Law on the Bulgarian National Bank."
+ },
+ {
+  "text_id": "profile_croatia",
+  "text_type": "country_profile",
+  "where": "Country profile, Croatia",
+  "sha256": "ed802c9ae1be7a674e3c5961f6549378a6688ed963f1722e3740ae180386c8d0",
+  "text": "Croatia currently has a Countercyclical Capital Buffer (CCyB) of 1.5% in force. The General Systemic Risk Buffer (SyRB) is set at 1.5%, with no sectoral SyRB. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.25%. Borrower-based measures, including Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits, are also in effect.\n\nThe Vijeće za financijsku stabilnost (Financial Stability Council) is the macroprudential authority, and the Hrvatska narodna banka (HNB) is the designated authority. While the Council issues warnings and recommendations, the HNB is responsible for setting the capital buffers. The HNB Governor chairs the Council, and the HNB acts as the designated authority."
+ },
+ {
+  "text_id": "profile_cyprus",
+  "text_type": "country_profile",
+  "where": "Country profile, Cyprus",
+  "sha256": "681fc4b1e0f8033fe96c39cc0b0856263e7dc01be43a7edf4b17969f1def3a19",
+  "text": "Cyprus currently maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.25%. Borrower-based measures in force include Loan-to-Value (LTV) limits, Debt-Service-to-Income (DSTI) limits, and stress testing. There is no general Systemic Risk Buffer (SyRB) and no sectoral SyRB.\n\nThe Central Bank of Cyprus (CBC) acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model. The Board of the CBC is the decision-making body for macroprudential policy. The legal basis for these policies includes the Macroprudential Oversight of Institutions Law of 2015, as amended, and the Central Bank of Cyprus Laws."
+ },
+ {
+  "text_id": "profile_czech_republic",
+  "text_type": "country_profile",
+  "where": "Country profile, Czech Republic",
+  "sha256": "49da1b0dc5f5e53c785b307457cd7f99f0b44bb4007cfa5dae0b75f4f6268add",
+  "text": "In the Czech Republic, the Countercyclical Capital Buffer (CCyB) is set at 1.25%. The general Systemic Risk Buffer (SyRB) is 0.5%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Borrower-based measures currently in force include Loan-to-Value (LTV) and Debt-to-Income (DTI) ratios, a stress test, amortization, and maturity limits.\n\nThe Česká národní banka (CNB) is the designated macroprudential authority and has a unified institutional model. The Bank Board of the CNB is responsible for decision-making, operating under the legal basis of the Act on the CNB and the Banking Act."
+ },
+ {
+  "text_id": "profile_denmark",
+  "text_type": "country_profile",
+  "where": "Country profile, Denmark",
+  "sha256": "b343fbb906f7ca9b11908e330b884a1cbb67c9926cba4def0286e0ad629c9f69",
+  "text": "Denmark has implemented a Countercyclical Capital Buffer (CCyB) of 2.5%. Additionally, a Systemic Risk Buffer (SyRB) is in place for exposures in the Faroe Islands at 3%, and a sectoral SyRB on Commercial Real Estate (CRE) is set at 7%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 3%. Borrower-based measures, specifically Loan-to-Value (LTV) and Loan-to-Income (LTI) ratios, are also in force.\n\nThe macroprudential policy decisions in Denmark are made by a separate institutional setup. The Det Systemiske Risikoråd (Systemic Risk Council) recommends actions, while the Erhvervsministeren (Minister for Industry, Business and Financial Affairs) sets the buffers or explains deviations from the Council's recommendations. Danmarks Nationalbank is involved through membership on the Council and provides its secretariat. These measures are based on the Financial Business Act."
+ },
+ {
+  "text_id": "profile_estonia",
+  "text_type": "country_profile",
+  "where": "Country profile, Estonia",
+  "sha256": "59e9a5d53f6a900f605b653af048d70b623a877ad68f7bf039bb767440f0fbe7",
+  "text": "Estonia maintains a Countercyclical Capital Buffer (CCyB) of 1.5%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures are in place, specifically concerning Debt-Service-to-Income (DSTI), loan maturity, and Loan-to-Value (LTV) ratios.\n\nDecisions on Estonia's macroprudential policy are made by the Governor of Eesti Pank, through a decree. Eesti Pank operates under a unified institutional model, acting as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), with its powers derived from the Eesti Pank Act and the Credit Institutions Act."
+ },
+ {
+  "text_id": "profile_finland",
+  "text_type": "country_profile",
+  "where": "Country profile, Finland",
+  "sha256": "d81cc109b284145b6c3fd3186575217f0eeb0e2a545306edb032a8e729af916c",
+  "text": "Finland's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 0%. However, a General Systemic Risk Buffer (SyRB) of 1% is in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2.5%. Additionally, borrower-based measures are in place, encompassing Loan-to-Value (LTV), Maturity, Debt-Service-to-Income (DSTI), and stress testing.\n\nThe Finanssivalvonta (FIN-FSA) is the designated macroprudential authority in Finland. Decisions on macroprudential policy are made by the Board of the FIN-FSA. Before making a decision, the FIN-FSA consults with the Bank of Finland and the relevant ministries."
+ },
+ {
+  "text_id": "profile_france",
+  "text_type": "country_profile",
+  "where": "Country profile, France",
+  "sha256": "55b707c81d8acf7f227235e8dc587c46ab3b5caa89fd9bf9a838b62f5710fc10",
+  "text": "France has implemented a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1.5%. Borrower-based measures in force include Maturity and DSTI.\n\nDecisions on macroprudential policy in France are made by the Haut Conseil de Stabilité Financière (HCSF). The HCSF is chaired by the Minister of the Economy, and its decisions become binding through a decree issued by the Minister, following a proposal from the Governor of the Banque de France. The Banque de France provides the secretariat for the HCSF, while the ACPR is responsible for implementation."
+ },
+ {
+  "text_id": "profile_germany",
+  "text_type": "country_profile",
+  "where": "Country profile, Germany",
+  "sha256": "1bec7476005cf4e9984473e9f2ac6c1f08e5bb719e8fbca435761173081fb221",
+  "text": "Germany has implemented several macroprudential buffers and borrower-based measures. The Countercyclical Capital Buffer (CCyB) is set at 0.75%. A Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) is in force at 1%. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%.\n\nDecisions on these measures are made through a specific institutional setup. The Ausschuss für Finanzstabilität (Financial Stability Committee) issues recommendations, while the Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) is the designated authority that sets the buffers by general administrative act. The Bundesbank analyzes financial stability, and the legal basis for these actions is found in the Financial Stability Act (FinStabG) and the Banking Act (KWG), section 10d."
+ },
+ {
+  "text_id": "profile_greece",
+  "text_type": "country_profile",
+  "where": "Country profile, Greece",
+  "sha256": "c4505d9d66071f73f76ecdb58987ad97c50879fd3c2479af2dbb71f20d12c804",
+  "text": "In Greece, the macroprudential policy framework includes a Countercyclical Capital Buffer (CCyB) set at 0.5%. There is no general Systemic Risk Buffer (SyRB), nor any sectoral SyRB. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Additionally, borrower-based measures such as Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios are in force.\n\nThe Bank of Greece (BoG) is the designated authority responsible for macroprudential policy. Under a unified institutional model, the Executive Committee of the Bank of Greece makes the decisions. The BoG acts as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA), operating under the legal basis of Law 4261/2014 and the Bank of Greece Statute."
+ },
+ {
+  "text_id": "profile_hungary",
+  "text_type": "country_profile",
+  "where": "Country profile, Hungary",
+  "sha256": "c5aea0e0fda0b5b642899f399f497f7dc667dfc96ae8fa9034c064347ad31d77",
+  "text": "Hungary's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB), but a sectoral SyRB on Real Estate (CRE & RRE) is in force, with rates ranging from 0% to 1%, depending on the bank. The buffer for Other Systemically Important Institutions (O-SII) has a highest rate of 2%. Additionally, borrower-based measures such as Debt-Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios are in place.\n\nThe Magyar Nemzeti Bank (MNB) is both the macroprudential authority and the designated authority in Hungary, operating under a unified institutional model. Decisions on macroprudential policy are made by the Financial Stability Council of the MNB, operating within the strategic framework established by the Monetary Council. The legal basis for these actions is Article 13 of Act CXXXIX of 2013 on the Magyar Nemzeti Bank."
+ },
+ {
+  "text_id": "profile_iceland",
+  "text_type": "country_profile",
+  "where": "Country profile, Iceland",
+  "sha256": "fa8fbd8cdd0ab05f46e2a853c6d822430be4d1de72c685a1e32e6461808cf606",
+  "text": "Iceland currently maintains a Countercyclical Capital Buffer (CCyB) of 2.5%. The general Systemic Risk Buffer (SyRB) is set at 2%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 3%. Additionally, borrower-based measures, specifically Debt-to-Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios, are in effect.\n\nDecisions regarding Iceland's macroprudential policy are made by the Financial Stability Committee of the Central Bank of Iceland. The Central Bank of Iceland, also known as Seðlabanki Íslands, acts as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA) within a unified institutional model. These policies are underpinned by the Act on the Central Bank of Iceland (No. 92/2019) and the Act on Financial Undertakings (No. 161/2002)."
+ },
+ {
+  "text_id": "profile_ireland",
+  "text_type": "country_profile",
+  "where": "Country profile, Ireland",
+  "sha256": "f0e477d28ef0225eb682bc7c1b782256602ef2f77d7dfc0c7c7fa56e0d76c71f",
+  "text": "Ireland's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) set at 1.5%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.5%. Additionally, borrower-based measures such as Loan-to-Value (LTV), Loan-to-Income (LTI), and stress tests are in place.\n\nThe Central Bank of Ireland (CBI) is responsible for macroprudential policy decisions. The Governor, acting under delegated powers from the Central Bank Commission, makes these decisions. The CBI operates under a unified institutional model and its authority is derived from the European Union (Capital Requirements) Regulations 2014 (S.I. 158 of 2014) and the Central Bank Act 1942."
+ },
+ {
+  "text_id": "profile_italy",
+  "text_type": "country_profile",
+  "where": "Country profile, Italy",
+  "sha256": "65710544d96fefa141c98bd8ccf51a93f56c0b720b82aa74e4b190b1177145df",
+  "text": "Italy has a Sectoral SyRB on other sectoral exposures at 1%, which is already in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. The Countercyclical Capital Buffer (CCyB) is currently set at 0%.\n\nThe Comitato per le Politiche Macroprudenziali (CMP) is the decision-making body for Italy's macroprudential policy. The CMP is chaired by the Governor of the Banca d'Italia. The Banca d'Italia is the designated authority and implements the decisions made by the CMP."
+ },
+ {
+  "text_id": "profile_latvia",
+  "text_type": "country_profile",
+  "where": "Country profile, Latvia",
+  "sha256": "34645d04253ddd937290966a7c03bbc19711de6e4bdb447cb9fc0c8c7b0fbb37",
+  "text": "Latvia's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, the Other Systemically Important Institutions (O-SII) buffer has a highest rate of 2%. Additionally, borrower-based measures such as Loan-to-Value (LTV), Debt Service-to-Income (DSTI), Debt-to-Income (DTI), and Maturity are in place.\n\nThe macroprudential policy in Latvia is decided by the Council of Latvijas Banka. Latvijas Banka functions as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model. The legal basis for these policies is found in the Law on the Bank of Latvia and the Credit Institution Law."
+ },
+ {
+  "text_id": "profile_liechtenstein",
+  "text_type": "country_profile",
+  "where": "Country profile, Liechtenstein",
+  "sha256": "547df3b8016a0972585585f5162311128f0a281454a82f2838fd06fc7024f45c",
+  "text": "Liechtenstein currently has a Countercyclical Capital Buffer (CCyB) of 0%. There is no general Systemic Risk Buffer (SyRB), but a sectoral SyRB on Commercial Real Estate (CRE) and Residential Real Estate (RRE) is in force at a rate of 1%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, specifically Amortisation and Loan-to-Value (LTV) limits, are also in place.\n\nThe decision-making process for macroprudential policy involves multiple bodies. The Ausschuss für Finanzmarktstabilität (Financial Stability Council) makes recommendations. The government and the Finanzmarktaufsicht Liechtenstein (FMA) are the designated authorities responsible for deciding on the implementation of macroprudential instruments. This framework operates under a separate institutional model, with the FMA Act, Articles 4 and 33b, providing the legal basis."
+ },
+ {
+  "text_id": "profile_lithuania",
+  "text_type": "country_profile",
+  "where": "Country profile, Lithuania",
+  "sha256": "be03b879326787726899839da6f947f581696ebef0ef68bb5a9455ebb19c52a4",
+  "text": "Lithuania currently implements a Countercyclical Capital Buffer (CCyB) of 1%. Additionally, a Sectoral SyRB on Residential Real Estate (RRE) is in force at 2%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, including Loan-to-value (LTV) and Debt-service-to-income (DSTI), are also currently applicable.\n\nDecisions regarding Lithuania's macroprudential policy are made by the Board of Lietuvos bankas. Lietuvos bankas acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA), operating under a unified institutional model based on the Law on the Bank of Lithuania and the Law on Financial Institutions."
+ },
+ {
+  "text_id": "profile_luxembourg",
+  "text_type": "country_profile",
+  "where": "Country profile, Luxembourg",
+  "sha256": "5ce18906c66cf699dc84a8945147a68b2c7522eaf1e5eb6c3ea27480b22140fc",
+  "text": "Luxembourg has in place a Countercyclical Capital Buffer (CCyB) of 0.5%. Additionally, there is an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Borrower-based measures are also in force, specifically LTV.\n\nThe decision-making process for Luxembourg's macroprudential policy involves the Comité du risque systémique (CdRS) making recommendations, while the Commission de Surveillance du Secteur Financier (CSSF) holds the authority to decide. The CSSF consults the Banque centrale du Luxembourg (BCL) before making its decisions."
+ },
+ {
+  "text_id": "profile_malta",
+  "text_type": "country_profile",
+  "where": "Country profile, Malta",
+  "sha256": "b90f518d193538d37dd656bb9e3bed6b47308e6691f103371ee5511d44897649",
+  "text": "Malta's macroprudential policy currently features a Countercyclical Capital Buffer (CCyB) of 0%. However, a Sectoral SyRB on Commercial Real Estate (CRE) and Residential Real Estate (RRE) is in force at 1.5%. Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity, are also in place, with DSTI currently applicable.\n\nThe Central Bank of Malta (CBM) is both the macroprudential authority and the designated authority. Decisions regarding macroprudential policy are made by the Board of Directors of the CBM, operating within a unified institutional model based on the Central Bank of Malta Act and the Banking Act."
+ },
+ {
+  "text_id": "profile_netherlands",
+  "text_type": "country_profile",
+  "where": "Country profile, Netherlands",
+  "sha256": "cccf2675952380642687cb4967d16d266fb1b4c4b7f7cadb99063d68d3a40f18",
+  "text": "The Netherlands currently has a Countercyclical Capital Buffer (CCyB) of 2%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Borrower-based measures in force include restrictions on loan maturity and loan-to-value (LTV) ratios.\n\nThe Financieel Stabiliteitscomité (Financial Stability Committee, FSC) discusses risks and provides advice. De Nederlandsche Bank (DNB) is the designated authority and sets the capital buffers. The President of DNB chairs the FSC, and DNB is the central bank. The legal basis for these policies is found in the Bank Act 1998 and the Financial Supervision Act."
+ },
+ {
+  "text_id": "profile_norway",
+  "text_type": "country_profile",
+  "where": "Country profile, Norway",
+  "sha256": "e46e42f196a275a38c9732422f74ffd1af47d0f552d53235d4de81d436bb544c",
+  "text": "Norway's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 2.5%. The General SyRB is set at 4.5%, with no sectoral SyRB in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures are in place, encompassing a stress test, Loan-to-Value (LTV) limits, flexibility requirements, Debt-to-Income (DTI) limits, and amortization rules.\n\nDecisions on Norway's macroprudential policy are made by the Ministry of Finance for the systemic risk buffer. The Monetary Policy and Financial Stability Committee of Norges Bank is responsible for setting the CCyB, operating under a delegated power from the Ministry. Norges Bank also provides advice regarding the systemic risk buffer."
+ },
+ {
+  "text_id": "profile_poland",
+  "text_type": "country_profile",
+  "where": "Country profile, Poland",
+  "sha256": "c991db8725f428cc8aa178a62dc28ed26fecd91d5e1893624db444389383449e",
+  "text": "Poland's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) set at 2%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force. However, the buffer for Other Systemically Important Institutions (O-SII) has a highest rate of 2%. Additionally, borrower-based measures are in place, specifically concerning Maturity, Debt Service to Income (DSTI), and Loan-to-Value (LTV) ratios.\n\nDecisions on macroprudential policy are made by the Komitet Stabilności Finansowej (Financial Stability Committee, KSF). The KSF recommends actions through resolutions, and the Minister of Finance is the designated authority responsible for setting the CCyB by regulation. The President of Narodowy Bank Polski (NBP) chairs the KSF for macroprudential supervision."
+ },
+ {
+  "text_id": "profile_portugal",
+  "text_type": "country_profile",
+  "where": "Country profile, Portugal",
+  "sha256": "9ef4e14f3355ac414561da5cd8d701dac31b163a7f3a53cd3025970c7e461de1",
+  "text": "Portugal currently maintains a Countercyclical Capital Buffer (CCyB) of 0.75%. In addition to the CCyB, a Sectoral SyRB on Residential Real Estate (RRE) is in force at a rate of 4%. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%. Borrower-based measures in place include a stress test, and limits on Maturity, Debt Service-to-Income (DSTI), and Loan-to-Value (LTV).\n\nThe Banco de Portugal (BdP) is the designated authority responsible for macroprudential policy in Portugal. Decisions regarding these measures are made by the Board of Directors of the BdP, which acts as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) under a unified institutional model. The legal basis for these actions is found in the Legal Framework of Credit Institutions and the Organic Law of the BdP."
+ },
+ {
+  "text_id": "profile_romania",
+  "text_type": "country_profile",
+  "where": "Country profile, Romania",
+  "sha256": "764fc67d78f3f83b36da9760e241ca2ccedae367cfecbfe8503dc4793a9c69f5",
+  "text": "Romania's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. There is a General Systemic Risk Buffer (SyRB) that ranges from 0% to 2%, depending on the bank, and the Other Systemically Important Institutions (O-SII) buffer has a highest rate of 2.5%. Borrower-based measures, including Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits, are also in force.\n\nThe Comitetul Național pentru Supravegherea Macroprudențială (National Committee for Macroprudential Oversight, CNSM) is both the macroprudential authority and the designated authority. The General Board of the CNSM is the decision-making body for macroprudential policy. The National Bank of Romania is a member of the CNSM and implements the recommended buffers by order."
+ },
+ {
+  "text_id": "profile_slovakia",
+  "text_type": "country_profile",
+  "where": "Country profile, Slovakia",
+  "sha256": "ebaaf8866e4789251535593951d83d66667830a34d0643b685733b7c07e90e0e",
+  "text": "In Slovakia, macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) set at 1.5%. There is no general Systemic Risk Buffer (SyRB), nor any sectoral SyRB. However, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%. Additionally, borrower-based measures are in force, encompassing Debt-to-Income (DTI), Debt Service-to-Income (DSTI), Maturity, Loan-to-Value (LTV), and Amortisation requirements.\n\nThe Národná banka Slovenska (NBS) is the designated macroprudential authority in Slovakia, operating under a unified institutional model. Decisions regarding macroprudential policy are made by the Bank Board of the NBS. The legal basis for these actions is provided by the Act on the NBS and the Act on Financial Market Supervision."
+ },
+ {
+  "text_id": "profile_slovenia",
+  "text_type": "country_profile",
+  "where": "Country profile, Slovenia",
+  "sha256": "173587ee6be3790d8b72a169e0e4e137c4656a603615e16b50cf46143566dea3",
+  "text": "Slovenia currently maintains a Countercyclical Capital Buffer (CCyB) of 1%. In addition to the general SyRB being none, there are sectoral SyRBs in force: a 0.5% rate on other sectoral exposures and a 0.5% rate on Residential Real Estate (RRE). The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Borrower-based measures, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity, are also in effect.\n\nThe Odbor za finančno stabilnost (Financial Stability Board, OFS) shapes Slovenia's macroprudential policy. Banka Slovenije is the designated authority and sets the capital buffers. The Governor of Banka Slovenije chairs the OFS, reflecting a close relationship between the two bodies. The legal basis for these measures is found in the Macroprudential Supervision of the Financial System Act (ZMbNFS) and the Banking Act."
+ },
+ {
+  "text_id": "profile_spain",
+  "text_type": "country_profile",
+  "where": "Country profile, Spain",
+  "sha256": "eb8b1d8712ab1955e7761983762ef8385212fce4bbb3b3c29624ba0097433d2a",
+  "text": "Spain's macroprudential policy currently includes a Countercyclical Capital Buffer (CCyB) of 1%. The Other Systemically Important Institutions (O-SII) buffer has a highest rate of 1.25%. There is no general Systemic Risk Buffer (SyRB) or sectoral SyRB in force.\n\nDecisions on these measures are made by the Autoridad Macroprudencial Consejo de Estabilidad Financiera (AMCESFI), which issues opinions, warnings, and recommendations. The Banco de España is the designated authority and sets the capital buffers. The Banco de España is a member of AMCESFI."
+ },
+ {
+  "text_id": "profile_sweden",
+  "text_type": "country_profile",
+  "where": "Country profile, Sweden",
+  "sha256": "df56c7792d11c4d7d91a44c46312c2bd2615929fa7a70b9e139588e0667a0752",
+  "text": "Sweden currently has a Countercyclical Capital Buffer (CCyB) of 2%. The General Systemic Risk Buffer (SyRB) stands at 3%, with no sectoral SyRB in place. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1%.\n\nDecisions on these macroprudential tools are made by different bodies. The Executive Board of Sveriges Riksbank is responsible for the CCyB, effective from 1 April 2026. Finansinspektionen is designated to set the systemic risk buffer and the O-SII buffer."
+ },
+ {
+  "text_id": "profile_united_kingdom",
+  "text_type": "country_profile",
+  "where": "Country profile, United Kingdom",
+  "sha256": "8dfb26f647354ff24095548c3129024a4a3233201b079446dbf5973adb6667ce",
+  "text": "The United Kingdom currently has borrower-based measures in place, specifically a stress test and Loan-to-Income (LTI) limits. There is no general Systemic Risk Buffer (SyRB) in force, nor are there any sectoral SyRBs.\n\nDecisions on macroprudential policy in the United Kingdom are made by the Bank of England."
+ },
+ {
+  "text_id": "institution_austria",
+  "text_type": "institutional_description",
+  "where": "Country profile, Austria, institutional setup",
+  "sha256": "82d1b3ee8b2922bad1b4282c6241a001af10fcd9c2f322e46e04b7dff8e49f12",
+  "text": "<p>Austria's institutional setup for macroprudential policy is characterized by a 'separate' model, featuring the Financial Market Stability Board (FMSB) as the macroprudential authority and the Financial Market Authority (FMA) as the designated authority. The legal framework underpinning these arrangements is primarily established by the Financial Market Authority Act (FMABG), specifically section 13, and the Banking Act (BWG), sections 23a and following. This structure delineates distinct roles in the policy-making process.</p><p>Within this framework, the FMSB plays a crucial advisory role, making recommendations on macroprudential measures. The FMA, in turn, is responsible for implementing these recommendations by setting the specific buffers through regulations. However, a key element of the decision-making process is the requirement for the Minister of Finance to approve these regulations before they can come into effect. The Austrian National Bank (OeNB) contributes significantly by providing essential analysis and serving as the secretariat for the FMSB, while the FMA is tasked with the practical implementation of the macroprudential instruments.</p>"
+ },
+ {
+  "text_id": "institution_belgium",
+  "text_type": "institutional_description",
+  "where": "Country profile, Belgium, institutional setup",
+  "sha256": "12f40dd183d6ab3ee5a9af39978df9f0e6f0a5cbbd74592df1bbda3ac3dd86c1",
+  "text": "<p>In Belgium, the institutional setup for macroprudential policy is characterized by a unified model, with the Nationale Bank van België / Banque Nationale de Belgique (NBB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank is therefore responsible for both identifying systemic risks and implementing the necessary policy measures. The legal framework underpinning these responsibilities is primarily established by the Law of 25 April 2014 and the NBB Organic Law, alongside regulations such as CRR/CRD IV.</p><p>The decision-making body for macroprudential policy rests with the Board of Directors of the NBB. However, for the implementation of capital measures, an additional layer of approval is required, necessitating a Royal Decree. This structure highlights the central role of the NBB in Belgium's financial stability architecture, as it acts as the sole entity for both the designation and the operationalization of macroprudential tools.</p>"
+ },
+ {
+  "text_id": "institution_bulgaria",
+  "text_type": "institutional_description",
+  "where": "Country profile, Bulgaria, institutional setup",
+  "sha256": "60616e871379c285b4011480604a4e2166d7f6edfe898b1f97c8d294864754ec",
+  "text": "<p>Bulgaria operates a unified institutional model for macroprudential policy, with the Bulgarian National Bank (BNB) and the Financial Supervision Commission (FSC) serving as the designated and macroprudential authorities. The legal framework underpinning these arrangements is primarily established by the Law on Credit Institutions and the Law on the Bulgarian National Bank. Decision-making authority is divided, with the Governing Council of the BNB responsible for policies concerning banks, while the FSC holds this responsibility for investment firms. This division reflects the central bank's direct oversight of the banking sector.</p><p>The key regulations guiding macroprudential policy in Bulgaria include the Law on Credit Institutions, the Law on the BNB, and the CRR/CRD IV framework. The current implementation of macroprudential tools includes a Countercyclical Capital Buffer (CCyB) set at 2%, a General Systemic Risk Buffer (SyRB) of 3%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1%. Additionally, borrower-based measures such as Debt-to-Service-to-Income (DSTI), Loan-to-Value (LTV), and maturity limits are in place, alongside stress testing.</p>"
+ },
+ {
+  "text_id": "institution_croatia",
+  "text_type": "institutional_description",
+  "where": "Country profile, Croatia, institutional setup",
+  "sha256": "67229711ff387e7794252a833eed8548829ab20a52cd86ddc98bdd95369ac039",
+  "text": "<p>Croatia's institutional setup for macroprudential policy operates under a <b>separate</b> model, with the <b>Vijeće za financijsku stabilnost (Financial Stability Council)</b> serving as the macroprudential authority. The legal framework underpinning this structure is primarily established by the <b>Financial Stability Council Act (OG 159/2013)</b> and the <b>Credit Institutions Act</b>. While the Council is responsible for issuing warnings and recommendations to safeguard financial stability, the <b>Hrvatska narodna banka (HNB)</b>, the central bank, is designated as the authority responsible for implementing specific policy tools.</p><p>The relationship between the macroprudential authority and the central bank is closely integrated, with the <b>HNB Governor</b> chairing the Financial Stability Council. This ensures a direct link between the Council's assessments and the central bank's operational capacity. The HNB, as the designated authority, is empowered to set capital buffers, a key instrument in macroprudential policy. The Council's role is advisory and communicative, focusing on identifying risks and proposing actions, while the HNB holds the executive power to implement these measures, including the setting of capital buffers.</p>"
+ },
+ {
+  "text_id": "institution_cyprus",
+  "text_type": "institutional_description",
+  "where": "Country profile, Cyprus, institutional setup",
+  "sha256": "78408141bb326ecb1ab674bab4f70d3e799ad35adbff41cef9278f883ecf2378",
+  "text": "<p>In Cyprus, the institutional setup for macroprudential policy is characterized by a unified model, with the Central Bank of Cyprus (CBC) serving as both the designated macroprudential authority (NMA) and the designated domestic authority (NDA). This central role of the CBC is underpinned by the Macroprudential Oversight of Institutions Law of 2015, as amended, and the Central Bank of Cyprus Laws. The decision-making body responsible for macroprudential policy is the Board of the CBC, ensuring a direct link between monetary and macroprudential policy functions.</p><p>The legal framework for macroprudential oversight in Cyprus includes the aforementioned Macroprudential Oversight of Institutions Law and CBC Laws, alongside the CRR/CRD IV regulations. This comprehensive legal basis empowers the CBC to implement various macroprudential tools. Currently, Cyprus has implemented a Countercyclical Capital Buffer (CCyB) set at 1.5%. While there are no general or sectoral Systemic Risk Buffers (SyRB), the framework allows for an Other Systemically Important Institutions (O-SII) buffer, with the highest rate currently at 2.25%. Additionally, borrower-based measures such as Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios, along with stress testing, are utilized as part of the macroprudential toolkit.</p>"
+ },
+ {
+  "text_id": "institution_czech_republic",
+  "text_type": "institutional_description",
+  "where": "Country profile, Czech Republic, institutional setup",
+  "sha256": "cf43205a53731ac0247a4bf70bfc1668495f2712d5a90a8733807dcdcfead9fe",
+  "text": "<p>In the Czech Republic, macroprudential policy is managed under a unified institutional model, with the Česká národní banka (CNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-led approach is underpinned by the legal framework established by the Act on the CNB and the Banking Act. The primary decision-making body for macroprudential policy is the Bank Board of the CNB.</p><p>The CNB's authority to implement macroprudential measures is further reinforced by key regulations including the Act on CNB, the Banking Act, and the CRR/CRD IV framework. The current operational status includes a Countercyclical Capital Buffer (CCyB) set at 1.25%, a General Systemic Risk Buffer (SyRB) of 0.5%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2.5%. Additionally, borrower-based measures such as Loan-to-Value (LTV), Debt-to-Income (DTI), stress tests, amortization, and maturity restrictions are in place. Looking ahead, the CNB has announced an increase in the CCyB to 1.5%, effective from July 1, 2027.</p>"
+ },
+ {
+  "text_id": "institution_denmark",
+  "text_type": "institutional_description",
+  "where": "Country profile, Denmark, institutional setup",
+  "sha256": "07d0e0d7f481c4aae34ece5920e8d2c4fcfeea6baf7a29276274ec89219544a5",
+  "text": "<p>Denmark's institutional setup for macroprudential policy is characterized by a separate model, with Det Systemiske Risikoråd (Systemic Risk Council) serving as the macroprudential authority. The designated authority responsible for implementing macroprudential measures is Erhvervsministeren (Minister for Industry, Business and Financial Affairs). The legal basis for these policies is primarily the Financial Business Act, which also incorporates key regulations such as the CRR/CRD IV framework.</p><p>The decision-making process involves a clear division of roles: the Systemic Risk Council makes recommendations regarding macroprudential tools, such as capital buffers. Subsequently, the Minister for Industry, Business and Financial Affairs has the authority to implement these recommended buffers or to publicly explain the rationale if a recommendation is not followed. Danmarks Nationalbank plays a supporting role by having members on the Council and providing its secretariat, indicating a close working relationship between the Council and the central bank.</p>"
+ },
+ {
+  "text_id": "institution_estonia",
+  "text_type": "institutional_description",
+  "where": "Country profile, Estonia, institutional setup",
+  "sha256": "c1161cb0ec9825ab166337f6c3cb8bab9ef372c7e9e1e726a3ff78e97bbef157",
+  "text": "<p>Estonia operates a unified institutional model for macroprudential policy, with Eesti Pank serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Eesti Pank Act and the Credit Institutions Act, which provide the legal framework for its operations. The decision-making process for macroprudential measures rests with the Governor of Eesti Pank, who issues decrees to implement policy.</p><p>The key regulations guiding Eesti Pank's macroprudential functions include the Eesti Pank Act, the Credit Institutions Act, and the EU's Capital Requirements Regulation (CRR) and Capital Requirements Directive (CRD IV). This setup allows the central bank to act as a single point of responsibility for both setting and implementing macroprudential policy, ensuring a cohesive approach to financial stability. Current measures include a Countercyclical Capital Buffer (CCyB) of 1.5% and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%, alongside borrower-based measures such as Debt-to-Service-to-Income (DSTI), Maturity, and Loan-to-Value (LTV) limits.</p>"
+ },
+ {
+  "text_id": "institution_finland",
+  "text_type": "institutional_description",
+  "where": "Country profile, Finland, institutional setup",
+  "sha256": "2444e5a7145d2b8b925f05422f5142695f8898f6afe4a2efcfeba8beb25c9488",
+  "text": "<p>In Finland, the institutional setup for macroprudential policy is characterized by a unified model, with Finanssivalvonta (FIN-FSA) serving as both the macroprudential authority and the designated authority. The legal foundation for these activities is primarily established in chapter 10 of the Act on Credit Institutions (610/2014). The decision-making body responsible for macroprudential policy is the Board of the FIN-FSA.</p><p>Before making decisions, the FIN-FSA engages in a consultative process, seeking input from the Bank of Finland and relevant ministries. This collaborative approach ensures that macroprudential policy decisions are informed by a broad perspective. Key regulations underpinning this framework include the Act on Credit Institutions (610/2014) and the CRR/CRD IV.</p>"
+ },
+ {
+  "text_id": "institution_france",
+  "text_type": "institutional_description",
+  "where": "Country profile, France, institutional setup",
+  "sha256": "4d63df3c943caa148121ab9737e5acc60f99727476c90fc541c42a66a0765981",
+  "text": "<p>France operates a unified institutional model for macroprudential policy, with the Haut Conseil de Stabilité Financière (HCSF) serving as both the macroprudential authority and the designated authority. The legal framework for the HCSF is established by the Monetary and Financial Code and a specific ORDINANCE on HCSF. The decision-making body is the HCSF itself, which is chaired by the Minister of the Economy. Importantly, decisions are made on a proposal from the Governor of the Banque de France, and a decree issued by the Minister of the Economy is required to make these decisions legally binding.</p><p>The Banque de France plays a crucial role in supporting the HCSF's operations by providing the secretariat, in conjunction with the Treasury. The implementation of macroprudential policies is carried out by the Autorité de contrôle prudentiel et de résolution (ACPR). Key regulations underpinning these policies include the Monetary and Financial Code and the CRR/CRD IV framework. Current macroprudential measures in place include a Countercyclical Capital Buffer (CCyB) set at 1%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 1.5%. Borrower-based measures such as maturity and Debt Service-to-Income (DSTI) limits are also utilized.</p>"
+ },
+ {
+  "text_id": "institution_germany",
+  "text_type": "institutional_description",
+  "where": "Country profile, Germany, institutional setup",
+  "sha256": "dc5b2193e3d81f0a689dac46ff0b9dd1ffde69937568466945ef6d7933535efc",
+  "text": "<p>Germany's institutional setup for macroprudential policy operates under a separate model, with the Ausschuss für Finanzstabilität (Financial Stability Committee) serving as the macroprudential authority. The Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) is designated as the responsible authority for implementing these policies. The legal framework underpinning this system is established by the Financial Stability Act (FinStabG) and section 10d of the Banking Act (KWG). Key regulations guiding this framework include the FinStabG, KWG, and the CRR/CRD IV.</p><p>Within this structure, the Financial Stability Committee plays a crucial role by issuing recommendations. However, the actual setting of macroprudential buffers, such as the Countercyclical Capital Buffer (currently at 0.75%) and the Sectoral Systemic Risk Buffer on Residential Real Estate (at 1%), is carried out by BaFin through general administrative acts. The Bundesbank contributes to financial stability analysis, supporting the work of BaFin, which acts as the designated authority.</p>"
+ },
+ {
+  "text_id": "institution_greece",
+  "text_type": "institutional_description",
+  "where": "Country profile, Greece, institutional setup",
+  "sha256": "3db294a259c1325984a72b117b1f672d80afbb8c8c1727bdbbbe8a53a005ef15",
+  "text": "<p>In Greece, the institutional setup for macroprudential policy is characterized by a unified model, with the Bank of Greece (BoG) serving as both the designated authority (NDA) and the macroprudential authority (NMA). This central bank's dual role is established by the legal basis of Law 4261/2014 and the Bank of Greece Statute. The Executive Committee of the Bank of Greece is the primary decision-making body responsible for macroprudential policy.</p><p>The key regulations underpinning this framework include Law 4261/2014, the BoG Statute, and the CRR/CRD IV. The Bank of Greece actively implements various macroprudential tools. As of the provided data, the Countercyclical Capital Buffer (CCyB) is set at 0.5%, having recently increased from 0.25% effective October 1, 2026. While there are no general or sectoral Systemic Risk Buffers (SyRB) in place, the highest rate for the Other Systemically Important Institutions (O-SII) buffer is 1.25%. Additionally, borrower-based measures such as Loan-to-Value (LTV) and Debt-Service-to-Income (DSTI) ratios are utilized.</p>"
+ },
+ {
+  "text_id": "institution_hungary",
+  "text_type": "institutional_description",
+  "where": "Country profile, Hungary, institutional setup",
+  "sha256": "1f06d4ad8481208b4192734edd70b86dfd53a7b7b4edaace490ddc3b6555f169",
+  "text": "<p>In Hungary, the institutional setup for macroprudential policy is characterized by a unified model, with the Magyar Nemzeti Bank (MNB) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank's authority in this domain is legally grounded in Article 13 of the Act CXXXIX of 2013 on the Magyar Nemzeti Bank. The MNB's key regulations guiding its macroprudential functions include the MNB Act itself, alongside the CRR/CRD IV framework.</p><p>The decision-making body responsible for macroprudential policy is the Financial Stability Council of the MNB. This council operates within the broader strategic framework established by the Monetary Council. The MNB's role as both NMA and NDA signifies a concentrated approach to financial stability, where the central bank holds comprehensive responsibility for identifying, assessing, and mitigating systemic risks. This integrated structure aims to ensure a cohesive and effective approach to safeguarding the financial system.</p>"
+ },
+ {
+  "text_id": "institution_iceland",
+  "text_type": "institutional_description",
+  "where": "Country profile, Iceland, institutional setup",
+  "sha256": "fdca0620ea2418c7f712cfc5568836fd6f3ef945543aede57824b77c28846baa",
+  "text": "<p>Iceland's institutional setup for macroprudential policy is characterized by a unified model, with Seðlabanki Íslands (the Central Bank of Iceland) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank's authority is underpinned by the legal framework established by the Act on the Central Bank of Iceland (No. 92/2019) and the Act on Financial Undertakings (No. 161/2002). The primary decision-making body for macroprudential policy is the Financial Stability Committee of the Central Bank of Iceland.</p><p>The Central Bank of Iceland's dual role as both NMA and NDA signifies a concentrated approach to managing systemic risk. Key regulations guiding its actions include the aforementioned Acts. The current macroprudential toolkit in use includes a Countercyclical Capital Buffer (CCyB) set at 2.5%, a General Systemic Risk Buffer (SyRB) of 2%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 3%. Additionally, borrower-based measures such as Debt-to-Service-to-Income (DSTI) and Loan-to-Value (LTV) ratios are employed.</p>"
+ },
+ {
+  "text_id": "institution_ireland",
+  "text_type": "institutional_description",
+  "where": "Country profile, Ireland, institutional setup",
+  "sha256": "ee8ba1133d1ec425599bcfbf8486cce74b26e01871c2c5bbb4065ef0785bf1ac",
+  "text": "<p>Ireland operates a unified institutional model for macroprudential policy, with the Central Bank of Ireland (CBI) serving as both the macroprudential authority and the designated authority. This central role of the CBI is underpinned by its legal basis, which includes the European Union (Capital Requirements) Regulations 2014 (S.I. 158 of 2014) and the Central Bank Act 1942. The CBI's authority extends to implementing key regulations such as S.I. 158 of 2014, the Central Bank Act 1942, and CRR/CRD IV.</p><p>Decision-making within this framework rests with the Governor of the Central Bank, acting under powers delegated by the Central Bank Commission. The CBI's integrated approach means it functions as both the National Macroprudential Authority (NMA) and the Designated National Authority (NDA). Current macroprudential tools in place include a Countercyclical Capital Buffer (CCyB) set at 1.5%, and an Other Systemically Important Institutions (O-SII) buffer, also at a highest rate of 1.5%. Additionally, borrower-based measures such as Loan-to-Value (LTV) and Loan-to-Income (LTI) ratios, alongside stress testing, are employed.</p>"
+ },
+ {
+  "text_id": "institution_italy",
+  "text_type": "institutional_description",
+  "where": "Country profile, Italy, institutional setup",
+  "sha256": "945e5140390528551bd6bb8befac5cc75484c3fdd37bf14e70f41153daefe3d7",
+  "text": "<p>Italy's institutional setup for macroprudential policy follows a separate model, with the Comitato per le Politiche Macroprudenziali (CMP) serving as the macroprudential authority. The Banca d'Italia is the designated authority responsible for implementing these policies. The legal framework underpinning this structure includes Legislative Decree 207/2023 for the CMP and the Consolidated Law on Banking, Legislative Decree 385/1993, for the Banca d'Italia. The CMP, chaired by the Governor of the Banca d'Italia, acts as the decision-making body, while the Banca d'Italia is tasked with the actual implementation of the decided measures.</p><p>The relationship between the CMP and the Banca d'Italia is characterized by coordination, with the Banca d'Italia being the designated entity and the CMP overseeing the broader policy direction. Key regulations governing this system include Legislative Decree 207/2023, Legislative Decree 385/1993, and the CRR/CRD IV framework. While the CMP coordinates, the Banca d'Italia plays a crucial role in operationalizing macroprudential tools, as evidenced by its implementation responsibilities.</p>"
+ },
+ {
+  "text_id": "institution_latvia",
+  "text_type": "institutional_description",
+  "where": "Country profile, Latvia, institutional setup",
+  "sha256": "5caa4e93b4e795ddb70d84cd70e59e3474e657658493d09af85cb6fd48525616",
+  "text": "<p>Latvia operates a unified institutional model for macroprudential policy, with Latvijas Banka serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Law on the Bank of Latvia and the Credit Institution Law, which provide the legal framework for its operations. The ultimate decision-making power rests with the Council of Latvijas Banka, ensuring that the central bank is fully integrated into the macroprudential policy landscape.</p><p>The key regulations guiding Latvia's macroprudential framework include the Law on Bank of Latvia, the Credit Institution Law, and the CRR/CRD IV package. This setup allows for a cohesive and centralized management of systemic risks within the financial sector. Currently, Latvia has implemented a Countercyclical Capital Buffer (CCyB) at 1%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is set at 2%. Additionally, borrower-based measures such as Loan-to-Value (LTV), Debt Service-to-Income (DSTI), Debt-to-Income (DTI), and Maturity limits are in place to manage financial stability.</p>"
+ },
+ {
+  "text_id": "institution_liechtenstein",
+  "text_type": "institutional_description",
+  "where": "Country profile, Liechtenstein, institutional setup",
+  "sha256": "2df45c45959c97f45b8b5113fdac35c5573a50f3011199d451119077cc84db04",
+  "text": "<p>Liechtenstein's institutional setup for macroprudential policy is characterized by a separate model, with the Ausschuss für Finanzmarktstabilität (Financial Stability Council) serving as the macroprudential authority. The designated authorities are the Ministry of General Government Affairs and Finance and the Finanzmarktaufsicht Liechtenstein (FMA). The legal basis for this framework is found in the FMA Act, specifically Articles 4 and 33b.  Notably, Liechtenstein does not have a national central bank, which shapes its institutional arrangements.</p><p>The decision-making process for macroprudential instruments involves a clear division of roles. The Financial Stability Council makes recommendations, while the ultimate decision on implementing these instruments rests with the government and the FMA. Key regulations underpinning this framework include the FMA Act and the CRR/CRD IV.  Currently, Liechtenstein has a Countercyclical Capital Buffer (CCyB) of 0%. While there is no general Systemic Risk Buffer (SyRB), a Sectoral SyRB on Real Estate (CRE & RRE) of 1% is in force. The highest rate for the Other Systemically Important Institutions (O-SII) buffer is 2%, and borrower-based measures such as amortization and LTV are also part of the regulatory toolkit.</p>"
+ },
+ {
+  "text_id": "institution_lithuania",
+  "text_type": "institutional_description",
+  "where": "Country profile, Lithuania, institutional setup",
+  "sha256": "7b4d625f4a96b57338015669e14bc3f06937ffbc4f67342e1a71cb58adea8554",
+  "text": "<p>Lithuania operates a unified institutional model for macroprudential policy, with Lietuvos bankas serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the Law on the Bank of Lithuania and the Law on Financial Institutions, which provide the legal framework for its operations. The ultimate decision-making body for macroprudential policy rests with the Board of Lietuvos bankas.</p><p>The key regulations guiding macroprudential policy in Lithuania include the Law on Bank of Lithuania and the CRR/CRD IV framework. Currently, Lithuania has implemented a Countercyclical Capital Buffer (CCyB) of 1%, and a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) set at 2%. Additionally, a buffer for Other Systemically Important Institutions (O-SII) is in place, with the highest rate at 2%. The country also utilizes borrower-based measures such as Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and Maturity limits.</p>"
+ },
+ {
+  "text_id": "institution_luxembourg",
+  "text_type": "institutional_description",
+  "where": "Country profile, Luxembourg, institutional setup",
+  "sha256": "abef89f5ab96623cccfdb032b51894e54f87f8237450d9c3317c04542322a366",
+  "text": "<p>Luxembourg's institutional setup for macroprudential policy operates under a separate model, with the Comité du risque systémique (CdRS) and the Banque centrale du Luxembourg (BCL) acting as macroprudential authorities. The designated authority responsible for implementing these policies is the Commission de Surveillance du Secteur Financier (CSSF). The legal framework underpinning this structure includes the Law of 1 April 2015, which established the Systemic Risk Committee, and Article 59-7 of the Law of 5 April 1993 on the financial sector. Key regulations governing this area also encompass the CRR/CRD IV.</p><p>In terms of decision-making, the CdRS plays a recommendatory role, while the CSSF holds the ultimate decision-making power. Prior to making its decisions, the CSSF is required to consult with the BCL, highlighting a collaborative approach between the supervisory authority and the central bank in safeguarding financial stability.</p>"
+ },
+ {
+  "text_id": "institution_malta",
+  "text_type": "institutional_description",
+  "where": "Country profile, Malta, institutional setup",
+  "sha256": "ca188942c8c467bdacd0b665d85cc862f7764c71ef9e9073426194e1fd48bac7",
+  "text": "<p>Malta operates a unified institutional model for macroprudential policy, with the Central Bank of Malta (CBM) serving as both the designated macroprudential authority (NMA) and the designated authority (NDA). This central role is underpinned by the Central Bank of Malta Act and the Banking Act, which provide the legal framework for its operations. The ultimate decision-making body for macroprudential policy rests with the Board of Directors of the CBM.</p><p>The CBM's authority extends to implementing key regulations such as the CBM Act, the Banking Act, and the CRR/CRD IV framework. While the Countercyclical Capital Buffer (CCyB) is currently set at 0%, Malta has implemented a Sectoral Systemic Risk Buffer (SyRB) of 1.5% on Commercial Real Estate (CRE) and Residential Real Estate (RRE). Additionally, the highest rate for the Other Systemically Important Institutions (O-SII) buffer stands at 2%. The country also has borrower-based measures in place, including Debt-Service-to-Income (DSTI), Loan-to-Value (LTV), and Maturity limits.</p>"
+ },
+ {
+  "text_id": "institution_netherlands",
+  "text_type": "institutional_description",
+  "where": "Country profile, Netherlands, institutional setup",
+  "sha256": "f60660a80726abeb8a89ce5e4fe7692a5bd9e61155b00dcebce40f19b7f5088f",
+  "text": "<p>In the Netherlands, the institutional setup for macroprudential policy is characterized by a separate model, with the Financieel Stabiliteitscomité (Financial Stability Committee, FSC) acting as the macroprudential authority. The legal basis for its operations is established by Article 9h of the Bank Act 1998 (Bankwet 1998) and Article 3:62a of the Financial Supervision Act (Wft). While the FSC is responsible for discussing risks and providing advice, the designated authority, De Nederlandsche Bank (DNB), holds the power to set capital buffers.</p><p>The relationship between the central bank and the macroprudential framework is close, as the President of DNB, who heads the central bank, also chairs the FSC. This structure ensures a direct link between monetary policy considerations and macroprudential oversight. Key regulations underpinning this framework include the Bankwet 1998, the Wft, and the CRR/CRD IV directives. The current implementation of macroprudential tools includes a Countercyclical Capital Buffer (CCyB) set at 2%, and the highest rate for the Other Systemically Important Institutions (O-SII) buffer is also 2%. Additionally, borrower-based measures such as maturity and Loan-to-Value (LTV) limits are in place.</p>"
+ },
+ {
+  "text_id": "institution_norway",
+  "text_type": "institutional_description",
+  "where": "Country profile, Norway, institutional setup",
+  "sha256": "6345c5c90c5993d6b194849eca8e855b29c1f1a6827f9c5587c64b68732dab8d",
+  "text": "<p>Norway operates a unified institutional model for macroprudential policy, with the Finansdepartementet (Ministry of Finance) serving as both the macroprudential authority and the designated authority. The legal framework underpinning these policies includes the Financial Institutions Act, specifically section 14-3, and the Regulation of 3 September 2021 concerning the countercyclical capital buffer and the systemic risk buffer. This regulatory structure also incorporates the CRR/CRD IV framework.</p><p>Decision-making authority is divided: the Ministry of Finance is responsible for setting the systemic risk buffer, while the Monetary Policy and Financial Stability Committee of Norges Bank makes decisions regarding the countercyclical capital buffer (CCyB). Norges Bank plays a crucial advisory role concerning the systemic risk buffer and exercises its authority over the CCyB through a power delegated by the Ministry. This setup highlights a collaborative relationship between the Ministry of Finance and Norges Bank in managing financial stability.</p>"
+ },
+ {
+  "text_id": "institution_poland",
+  "text_type": "institutional_description",
+  "where": "Country profile, Poland, institutional setup",
+  "sha256": "2bb727d3e48da6e04c833ed757f2683fb442e273a74b53f71a0a5266d4ac648e",
+  "text": "<p>Poland's institutional setup for macroprudential policy operates under a <b>separate</b> model, with the <b>Komitet Stabilności Finansowej (Financial Stability Committee, KSF)</b> serving as the primary macroprudential authority. The legal foundation for this framework is the Act of 5 August 2015 on macroprudential supervision of the financial system and crisis management. Within this structure, the <b>Minister Finansów (Minister of Finance)</b> is the designated authority responsible for implementing certain measures.</p><p>The decision-making process involves a clear division of roles: the KSF makes recommendations through resolutions, while the Minister of Finance formally enacts specific regulations, such as setting the Countercyclical Capital Buffer (CCyB) by regulation. The relationship with the central bank is significant, as the President of Narodowy Bank Polski (NBP) chairs the KSF, underscoring the central bank's leadership role in macroprudential supervision. Key regulations guiding this framework include the aforementioned Act of 5 August 2015 and the CRR/CRD IV.</p>"
+ },
+ {
+  "text_id": "institution_portugal",
+  "text_type": "institutional_description",
+  "where": "Country profile, Portugal, institutional setup",
+  "sha256": "a3f01a9da54d55b384c10ec9b81a7b989a641e98b83720b9f6cb3b5016e64665",
+  "text": "<p>In Portugal, the institutional setup for macroprudential policy is characterized by a unified model, with the Banco de Portugal (BdP) serving as both the macroprudential authority and the designated authority. This central bank is empowered to make decisions through its Board of Directors. The legal framework underpinning these responsibilities is established by the Legal Framework of Credit Institutions and the Organic Law of the BdP, alongside the CRR/CRD IV regulations.</p><p>The BdP's role as both the National Macroprudential Authority (NMA) and the Designated Authority (NDA) signifies a consolidated approach to financial stability. This structure allows for a streamlined decision-making process and the implementation of various macroprudential tools. These tools include the Countercyclical Capital Buffer (CCyB), currently set at 0.75%, and a Sectoral Systemic Risk Buffer (SyRB) on Residential Real Estate (RRE) at 4%. Additionally, Portugal employs an Other Systemically Important Institutions (O-SII) buffer, with the highest rate at 1%, and borrower-based measures such as stress tests, and limits on Loan-to-Value (LTV), Debt-Service-to-Income (DSTI), and loan maturity.</p>"
+ },
+ {
+  "text_id": "institution_romania",
+  "text_type": "institutional_description",
+  "where": "Country profile, Romania, institutional setup",
+  "sha256": "db2dfca78f4e12b3c3fe0377c8f313925b0af3b213d2554956d6f92e65cbd091",
+  "text": "<p>Romania's institutional setup for macroprudential policy is characterized by a unified model, with the Comitetul Național pentru Supravegherea Macroprudențială (National Committee for Macroprudential Oversight, CNSM) serving as both the macroprudential authority and the designated authority. This framework is established under the legal basis of Law No. 12/2017 on the macroprudential oversight of the national financial system. The decision-making body within this structure is the General Board of the CNSM.</p><p>The National Bank of Romania plays a crucial role in the implementation of macroprudential policy. While the CNSM makes recommendations, the National Bank of Romania is a member of the CNSM and is responsible for putting these recommended buffers into force through its own orders. Key regulations underpinning this system include Law No. 12/2017 and the CRR/CRD IV framework. Romania currently applies a Countercyclical Capital Buffer (CCyB) of 1%, a General Systemic Risk Buffer (SyRB) ranging from 0% to 2% depending on the bank, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2.5%. Borrower-based measures such as Loan-to-Value (LTV), Debt Service-to-Income (DSTI), and Maturity limits are also utilized.</p>"
+ },
+ {
+  "text_id": "institution_slovakia",
+  "text_type": "institutional_description",
+  "where": "Country profile, Slovakia, institutional setup",
+  "sha256": "cd5baf8c69efa93ec5f6f728f1d65b4502b5b8155b43000bf803ec9009c70956",
+  "text": "<p>In Slovakia, the institutional setup for macroprudential policy is characterized by a unified model, with the Národná banka Slovenska (NBS) serving as both the macroprudential authority (NMA) and the designated authority (NDA). This central bank-centric approach is underpinned by the legal framework established by the Act on the NBS and the Act on Financial Market Supervision. The Bank Board of the NBS is the primary decision-making body responsible for formulating and implementing macroprudential measures.</p><p>The NBS, acting as both NMA and NDA, leverages key regulations such as the Act on NBS and the CRR/CRD IV framework to manage systemic risks. The current macroprudential toolkit employed by Slovakia includes a Countercyclical Capital Buffer (CCyB) set at 1.5%, and an Other Systemically Important Institutions (O-SII) buffer with a highest rate of 2%. Additionally, borrower-based measures such as Debt-to-Income (DTI), Debt Service-to-Income (DSTI), Maturity, Loan-to-Value (LTV), and Amortization rules are in place to further enhance financial stability.</p>"
+ },
+ {
+  "text_id": "institution_slovenia",
+  "text_type": "institutional_description",
+  "where": "Country profile, Slovenia, institutional setup",
+  "sha256": "ec7a44458c0be1b3c328c8f344d0b3f7f6665814ebed8c645c20a8117fc0d079",
+  "text": "<p>In Slovenia, the institutional setup for macroprudential policy operates under a separate model, with the Odbor za finančno stabilnost (Financial Stability Board, OFS) serving as the macroprudential authority. The legal framework underpinning this system is established by the Macroprudential Supervision of the Financial System Act (ZMbNFS) and the Banking Act. While the OFS is responsible for shaping macroprudential policy, the Banka Slovenije is designated as the authority responsible for its implementation, specifically in setting capital buffers. The relationship between the central bank and the macroprudential authority is closely integrated, as the Governor of Banka Slovenije chairs the OFS, and Banka Slovenije itself is the designated authority.</p><p>The decision-making process involves the OFS formulating the overall policy direction, while Banka Slovenije translates these policies into concrete measures by setting capital buffers. Key regulations guiding this framework include the ZMbNFS, the Banking Act, and the CRR/CRD IV. This structure ensures a coordinated approach to maintaining financial stability, with the OFS providing strategic guidance and Banka Slovenije executing the operational aspects of macroprudential supervision.</p>"
+ },
+ {
+  "text_id": "institution_spain",
+  "text_type": "institutional_description",
+  "where": "Country profile, Spain, institutional setup",
+  "sha256": "1e9e8a79dfcc40749653f6eca633a1656c98235e9f22112c0b720bcfa41a8eea",
+  "text": "<p>Spain's institutional setup for macroprudential policy is characterized by a separate model, with the Autoridad Macroprudencial Consejo de Estabilidad Financiera (AMCESFI) acting as the macroprudential authority. The Banco de España is the designated authority. This framework is established under the legal basis of Royal Decree 102/2019 and Law 10/2014, with key regulations also including CRR/CRD IV.</p><p>Within this structure, AMCESFI is responsible for issuing opinions, warnings, and recommendations concerning macroprudential policy. The Banco de España, which is a member of AMCESFI and serves as the designated authority, holds the power to set capital buffers. Currently, Spain has implemented a Countercyclical Capital Buffer (CCyB) of 1%. While there are no General or Sectoral Systemic Risk Buffers (SyRB) in place, the O-SII buffer has a highest rate of 1.25%.</p>"
+ },
+ {
+  "text_id": "institution_sweden",
+  "text_type": "institutional_description",
+  "where": "Country profile, Sweden, institutional setup",
+  "sha256": "b9619c77a311ec35372dd58205a06c9c5e0200987bdfdb51d504e9f48d2cce9b",
+  "text": "<p>Sweden operates a unified institutional model for macroprudential policy, with Sveriges Riksbank designated as the primary macroprudential authority. The legal framework underpinning these policies is primarily established by the Capital Buffers Act (2014:966), specifically chapters 4, 5, and 7, alongside the Sveriges Riksbank Act (2022:1568). Key regulations also include CRR/CRD IV.</p><p>Decision-making authority is split between institutions. Since April 1, 2026, the Executive Board of the Riksbank is responsible for setting the Countercyclical Capital Buffer (CCyB). Conversely, Finansinspektionen, the supervisor, holds the authority to set the systemic risk buffer (SyRB) and the Other Systemically Important Institutions (O-SII) buffer. This division means the central bank, as the National Macroprudential Authority (NMA), sets the CCyB, while Finansinspektionen manages the other buffers.</p>"
+ }
+]
