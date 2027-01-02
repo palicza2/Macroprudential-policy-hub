@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T23:02:04.052280+00:00",
+  "updated_at": "2027-01-02T00:32:42.803446+00:00",
   "bronze": {
     "ccyb": "df22921eb56e745f",
     "measures": "79d7d74140746cc3",
     "capital": "9e7ebc0db3970636"
   },
   "parser": "ccca129fc57a8d7c",
-  "silver": "6895d677c4dae6a7",
+  "silver": "702bf845dbf6e7ea",
   "viz_code": "66c19f1a1a915461",
-  "llm_code": "880872a7cc497d06",
+  "llm_code": "ed22fb68493dbeb5",
   "figures": "8ba0ab8772b1c21c",
-  "supabase_silver": "6895d677c4dae6a7",
+  "supabase_silver": "702bf845dbf6e7ea",
   "supabase_code": "a2486a8525cd6783",
-  "news_fetched_at": "2026-12-28T18:49:39.825814+00:00",
+  "news_fetched_at": "2027-01-02T00:32:42.805742+00:00",
   "skipped": {
     "etl": true,
-    "viz": true,
+    "viz": false,
     "llm": false,
-    "supabase": true,
-    "news": true
+    "supabase": false,
+    "news": false
   }
 }
